@@ -1,0 +1,72 @@
+{
+  "models": {
+    "baseline": {
+      "image": "pca",
+      "trace": "raw",
+      "power": 0,
+      "weight": 1,
+      "fusion": "concat",
+      "solver": "single"
+    },
+    "open": {
+      "image": "hog",
+      "trace": "raw",
+      "power": 0,
+      "weight": 1,
+      "fusion": "concat",
+      "solver": "multi"
+    },
+    "alternative": {
+      "image": "hog",
+      "trace": "smooth",
+      "power": 0,
+      "weight": 1.25,
+      "fusion": "concat",
+      "solver": "multi"
+    },
+    "explanation": {
+      "image": "pca",
+      "trace": "basis",
+      "power": 1,
+      "weight": 1,
+      "fusion": "concat",
+      "solver": "single"
+    }
+  },
+  "evidence": {
+    "open": {
+      "decisions": [
+        "b94751ea818987b949c1dcb4bc2f5a6daaff25a06064b3422ca4284c3f17dd16",
+        "ccf983eab20e9153bb99ec2f9413b8c45da7be51f464f11ee6f8146bf1c680e0",
+        "987af8f55b0359abbfc46be6b9eff9f8f5108478ab9e095fe917926b4ff7a78d",
+        "4e6332a52b12154c92517e1dd6eb59e0af9341ff1bf5847f7689562f647323ee",
+        "78ca1e96c1d5f30515f0b4a7aad14e7b526d0c8fbece6d92b5960f0052bf6b5f",
+        "a6aa0ee49a40027fdc27782fe6c52d1e9bc901714dc8533bc2390230ff156517"
+      ],
+      "selection": "dba543401b3266f5e3142917ed6d8f66e5db67a8faf0a087b1aa96b51bcbc7a6"
+    },
+    "alternative": {
+      "decisions": [
+        "30cb135ef621419db6b63dc12835710940879e8597ea800e8e4cc5a4fc6b6780",
+        "6e26f62f4891d92fcd8f3c624b8d4f5cc9526e49184d096c58d26f37bd19fe63",
+        "96367b2f2608c68fa52ab9550215da297bea93e58d0c5845e28718b14c89070d",
+        "137a1cef246eaae7c7ae78e2b40a818a570ce6d7d145f5e5cbd87c50ef19a283",
+        "03dec5d47f8b5504e7ee1dc7b20651754dde4c0b9c38d9c3845a7fc9ff2e1a90",
+        "cd10e2884f369b2be7ff360f27602fdf72eceecec33fd0a8917547cf041c7f97"
+      ],
+      "selection": "6bc9629c139a3fdf70ce44198be54ddb937a4d8fcb1bcb859d1dafa6f6350240"
+    },
+    "explanation": {
+      "decisions": [
+        "6ba570af8d244ed13febc624ac616e3291c40ff877f77c6a36e6c5f629247f27",
+        "a3638d9db81ce92410057b9d07eefac6a702a39aac9b11771b6c4b85023c0f72",
+        "76bc7ddadc31b302479835fda3fe965acae0cb3e94df4b75a7bcd06ffcd9b2eb",
+        "c1e0f179429ae5a9fd5c745eeb92254e63f60f638ad695009cf9ce996454860a",
+        "3627f6f80b0b6e9f55f67c8eccb75d81f3228e9ab76b9c81f6e14ec9534a735b",
+        "84fb5a643a9bd10537913db1e268d01407d5a76182868b78eada9b0c3c757605"
+      ],
+      "selection": "f4ee9350b0ca7da325627c6ee45ed0c5859f052ac417e980f11727c4d95aa041"
+    }
+  },
+  "evaluation": "a7640fe326abac6ddacef0a43805ad93e6b70f9963cfcf752de994bbb893af07"
+}

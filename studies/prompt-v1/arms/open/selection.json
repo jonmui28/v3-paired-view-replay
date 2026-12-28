@@ -1,0 +1,198 @@
+{
+  "selected": {
+    "step": 4,
+    "config": {
+      "image": "hog",
+      "trace": "raw",
+      "power": 0,
+      "weight": 1,
+      "fusion": "concat",
+      "solver": "multi"
+    },
+    "validation": {
+      "quiet": {
+        "agreement": 0.8084166666666667,
+        "shuffled": 0.1272083333333333,
+        "stability": 0.9098457561003769,
+        "groups": 10
+      },
+      "noisy": {
+        "agreement": 0.7465833333333334,
+        "shuffled": 0.079,
+        "stability": 0.9039983793231569,
+        "groups": 10
+      }
+    },
+    "score": 0.7906589505225502
+  },
+  "history": [
+    {
+      "step": 0,
+      "config": {
+        "image": "pca",
+        "trace": "raw",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.7016249999999999,
+          "shuffled": 0.06987499999999999,
+          "stability": 0.7527007420732572,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.7075833333333333,
+          "shuffled": 0.07870833333333334,
+          "stability": 0.8262988296811629,
+          "groups": 10
+        }
+      },
+      "score": 0.709906142938605
+    },
+    {
+      "step": 1,
+      "config": {
+        "image": "pca",
+        "trace": "smooth",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.7197083333333334,
+          "shuffled": 0.0695,
+          "stability": 0.7409757070798242,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.7068749999999999,
+          "shuffled": 0.08875,
+          "stability": 0.8182039390098423,
+          "groups": 10
+        }
+      },
+      "score": 0.70687824485575
+    },
+    {
+      "step": 2,
+      "config": {
+        "image": "pca",
+        "trace": "line",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.6767916666666667,
+          "shuffled": 0.048791666666666664,
+          "stability": 0.7589393177011897,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.491625,
+          "shuffled": 0.08395833333333333,
+          "stability": 0.6815399936032405,
+          "groups": 10
+        }
+      },
+      "score": 0.6190364944927742
+    },
+    {
+      "step": 3,
+      "config": {
+        "image": "hog",
+        "trace": "raw",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.7945416666666667,
+          "shuffled": 0.13120833333333334,
+          "stability": 0.8136309500326477,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.7524583333333335,
+          "shuffled": 0.10149999999999999,
+          "stability": 0.7801061095067194,
+          "groups": 10
+        }
+      },
+      "score": 0.7270071815515085
+    },
+    {
+      "step": 4,
+      "config": {
+        "image": "hog",
+        "trace": "raw",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "multi"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.8084166666666667,
+          "shuffled": 0.1272083333333333,
+          "stability": 0.9098457561003769,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.7465833333333334,
+          "shuffled": 0.079,
+          "stability": 0.9039983793231569,
+          "groups": 10
+        }
+      },
+      "score": 0.7906589505225502
+    },
+    {
+      "step": 5,
+      "config": {
+        "image": "hog",
+        "trace": "smooth",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "multi"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.8254583333333333,
+          "shuffled": 0.09975,
+          "stability": 0.8799112181617834,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.766625,
+          "shuffled": 0.09929166666666667,
+          "stability": 0.8291038070363013,
+          "groups": 10
+        }
+      },
+      "score": 0.7755141729661879
+    }
+  ],
+  "conclusion": {
+    "diagnosis": "Experimental inference from steps 3\u20135. Multiple starts substantially improved stability with HOG and raw readings. Smoothing subsequently increased quiet adjusted agreement by 0.04450 but reduced noisy stability by 0.07489.",
+    "alternative": "Multiple starts may reveal reproducible structure shared across channels. Alternatively, they may favor stable partitions dominated by image structure, with limited correspondence to classes.",
+    "previous_prediction_check": "Step 5 quiet adjusted agreement reached 0.72571, exceeding the 0.69121 target. Noisy stability missed 0.8950 by 0.06590, and the score of 0.77551 fell below step 4 by 0.01514.",
+    "hypothesis": "Original hypothesis. Raw readings preserve variation that helps stabilize joint clustering under noise, while multiple starts reduce sensitivity to initialization.",
+    "rationale": "Step 4 achieved the highest eligible score of 0.79066 with ten occupied groups in both conditions. Its HOG representation, raw readings, equal weighting, concatenation and multiple starts remain the selected design.",
+    "prediction": "The shared-structure account predicts that the stability advantage of multiple starts will be smaller with deranged training pairs than with correctly paired observations.",
+    "falsifier": "A noisy stability gain of at least 0.12389 under deranged pairing would undermine the claim that the observed gain depends on genuine pairing. This comparison remains unmeasured.",
+    "uncertainty": "Cross-channel agreement, shuffled agreement and restart stability are measurable. Shared images and changes in feature geometry may confound interpretation, and neither joint class accuracy nor missing-channel class accuracy is established.",
+    "spec": "{}",
+    "choice": "stop"
+  }
+}

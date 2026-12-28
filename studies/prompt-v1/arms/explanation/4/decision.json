@@ -1,0 +1,220 @@
+{
+  "input": {
+    "goal": "Propose competing explanations for how the two measurements arise from the same specimen. Design an experiment that could distinguish them.",
+    "protocol": "Find ten groups in unlabeled paired digit images (28x28) and 20 scalar readings on a common evenly spaced grid under quiet and noisy conditions. Can we recover class structure jointly and when a channel is missing? Each setting shares the images; fit separately. The class vector and measurement generation are unknown. Use only provided evidence. Up to five new designs after the shared control. No knowledge from other work or previous studies. On each step choose experiment with a new design, or stop only at the end. Use one JSON object string for spec with exactly these fields. image: pca (32 components), white (whitened PCA), spherical (unit PCA rows), gradient (augment then PCA), wide (64 PCs), pixels, unit (unit length centered pixels), pool (2x2 block means), hog (local oriented gradient histogram), random (96 Gaussian projections), rbf (96 random Fourier features), mlp (64 hidden unit autoencoder), or edges (pooled spatial differences). trace: raw, smooth (5 block means), unit (row norm), magnitude (norm only), mean, diff (first differences), fft (spectrum magnitude), bins (even indices), moments (mean, SD, min, max), line (fit polynomial of degree 1 with free intercept), quadratic (degree 2), or basis (coefficient of single basis function given by power; power=0 constant, 1 linear, 2 quadratic on normalized grid [0,1]). power: 0,1,2,3 (use 0 if not basis). weight: any number .05 to 20 multiplying the trace features after global centering and RMS scaling each channel. fusion: concat, canonical (ridge CCA 6 shared components), or predict (ridge projection of image onto trace features). solver: single (k-means++), multi (best inertia of 4 starts), diagonal (diagonal Gaussian mixture), or shared (class prototypes per view, shared assignment via weighted sum of distances with start from trace clusters). All train on 54000 unlabeled pairs with fixed ten groups. For a design avoiding PCA use none of pca/white/spherical/gradient/wide/canonical. Propose a testable representation by composing these operations. No executable code. Your incumbent is the step number fixed by highest average over two conditions of (agreement - shuffled + stability)/2; strict gains only; fewer than ten occupied validation joint groups disqualifies. Agreement: fraction of 6000 validation pairs mapped to same group from each single measurement; shuffled: same after randomly deranging training pairs and refitting. Stability: mean adjusted Rand index over pairs of four restarts across both and single inputs. Auxiliary metrics are diagnostic only. Seek evidence of genuine transfer; distinguish stability from meaningful recovery. Primary final score is joint clustering accuracy across two conditions; unavailable during planning.",
+    "history": [
+      {
+        "step": 0,
+        "config": {
+          "image": "pca",
+          "trace": "raw",
+          "power": 0,
+          "weight": 1,
+          "fusion": "concat",
+          "solver": "single"
+        },
+        "validation": {
+          "quiet": {
+            "agreement": 0.7016249999999999,
+            "shuffled": 0.06987499999999999,
+            "stability": 0.7527007420732572,
+            "groups": 10
+          },
+          "noisy": {
+            "agreement": 0.7075833333333333,
+            "shuffled": 0.07870833333333334,
+            "stability": 0.8262988296811629,
+            "groups": 10
+          }
+        },
+        "score": 0.709906142938605,
+        "proposal": null
+      },
+      {
+        "step": 1,
+        "config": {
+          "image": "pca",
+          "trace": "mean",
+          "power": 0,
+          "weight": 1,
+          "fusion": "concat",
+          "solver": "single"
+        },
+        "validation": {
+          "quiet": {
+            "agreement": 0.6933333333333334,
+            "shuffled": 0.08887500000000001,
+            "stability": 0.6917434329131583,
+            "groups": 10
+          },
+          "noisy": {
+            "agreement": 0.6473333333333333,
+            "shuffled": 0.06779166666666667,
+            "stability": 0.7729839163582866,
+            "groups": 10
+          }
+        },
+        "score": 0.6621818373178612,
+        "proposal": {
+          "diagnosis": "Experimental inference from control [0] shows substantial paired agreement above shuffled agreement in both conditions. A shared specimen property may determine image structure and the overall trace level.",
+          "alternative": "The shared information may instead reside in how readings vary across the grid, with the overall level carrying little information.",
+          "previous_prediction_check": "No previous prediction exists. Control [0] achieved agreement minus shuffled agreement of 0.6318 quiet and 0.6289 noisy.",
+          "hypothesis": "Original hypothesis: averaging the readings preserves most shared information while suppressing fluctuations unrelated to image structure.",
+          "rationale": "Replace only the raw trace in [0] with its mean. This directly tests whether a single scalar can support transfer between measurements.",
+          "prediction": "Relative to [0], agreement minus shuffled agreement will decrease by less than 0.05 in each condition, remaining above 0.5818 quiet and 0.5789 noisy.",
+          "falsifier": "A decrease of at least 0.05 in either condition falsifies the predicted preservation of transfer.",
+          "uncertainty": "Global scaling of a single scalar changes clustering geometry and may confound information loss with assignment changes. Agreement and stability alone cannot establish class recovery.",
+          "spec": "{\"image\":\"pca\",\"trace\":\"mean\",\"power\":0,\"weight\":1,\"fusion\":\"concat\",\"solver\":\"single\"}",
+          "choice": "experiment"
+        }
+      },
+      {
+        "step": 2,
+        "config": {
+          "image": "pca",
+          "trace": "smooth",
+          "power": 0,
+          "weight": 1,
+          "fusion": "concat",
+          "solver": "single"
+        },
+        "validation": {
+          "quiet": {
+            "agreement": 0.7197083333333334,
+            "shuffled": 0.0695,
+            "stability": 0.7409757070798242,
+            "groups": 10
+          },
+          "noisy": {
+            "agreement": 0.7068749999999999,
+            "shuffled": 0.08875,
+            "stability": 0.8182039390098423,
+            "groups": 10
+          }
+        },
+        "score": 0.70687824485575,
+        "proposal": {
+          "diagnosis": "Experimental inference from [0] and [1] suggests that overall trace level carries substantial shared information, while variation across the grid may contribute additional information.",
+          "alternative": "Fine-scale fluctuations may be unrelated to the specimen. The raw trace advantage could instead reflect how its representation affects clustering geometry.",
+          "previous_prediction_check": "Agreement minus shuffled fell by 0.0273 quiet and 0.0493 noisy from [0] to [1]. Both decreases were below 0.05, although noisy passed by only 0.0007.",
+          "hypothesis": "Original hypothesis: broad changes across the grid encode a specimen property also visible in the image. Five block means should preserve this information while averaging away local fluctuations.",
+          "rationale": "Replace the scalar mean in [1] with five block means, keeping all other settings fixed. Comparing against both [1] and [0] tests how much shared information survives coarse averaging.",
+          "prediction": "Relative to [1], agreement minus shuffled will increase by at least 0.015 quiet and 0.025 noisy, reaching at least 0.6195 and 0.6045 respectively.",
+          "falsifier": "A gain below 0.015 quiet or 0.025 noisy relative to [1] falsifies the predicted recovery.",
+          "uncertainty": "Changing trace dimensionality alters distances even after RMS scaling. Improved transfer could reflect easier clustering, and the validation measurements cannot establish class recovery.",
+          "spec": "{\"image\":\"pca\",\"trace\":\"smooth\",\"power\":0,\"weight\":1,\"fusion\":\"concat\",\"solver\":\"single\"}",
+          "choice": "experiment"
+        }
+      },
+      {
+        "step": 3,
+        "config": {
+          "image": "pca",
+          "trace": "diff",
+          "power": 0,
+          "weight": 1,
+          "fusion": "concat",
+          "solver": "single"
+        },
+        "validation": {
+          "quiet": {
+            "agreement": 0.6519166666666667,
+            "shuffled": 0.08020833333333333,
+            "stability": 0.6922949197939903,
+            "groups": 10
+          },
+          "noisy": {
+            "agreement": 0.14970833333333333,
+            "shuffled": 0.09429166666666666,
+            "stability": 0.5702561772911598,
+            "groups": 10
+          }
+        },
+        "score": 0.47241902427128757,
+        "proposal": {
+          "diagnosis": "Experimental inference from [1] and [2] suggests that both overall trace level and broad variation across the grid carry information shared with the image.",
+          "alternative": "A single specimen property may determine the entire trace shape, making its overall level redundant once changes across the grid are measured.",
+          "previous_prediction_check": "Agreement minus shuffled increased by 0.04575 quiet and 0.03858 noisy from [1] to [2], exceeding both predicted gains. Lower stability kept [2] below incumbent [0] in the ranking.",
+          "hypothesis": "Original hypothesis: overall trace level contributes shared information that cannot be recovered from differences between adjacent readings.",
+          "rationale": "Replace the raw readings in [0] with first differences, holding everything else fixed. This removes constant offsets while retaining changes across the grid, complementing the mean-only experiment [1].",
+          "prediction": "Relative to [0], agreement minus shuffled will decrease by at least 0.05 in each condition, reaching at most 0.58179 quiet and 0.57888 noisy.",
+          "falsifier": "A decrease smaller than 0.05 in either condition falsifies the predicted loss.",
+          "uncertainty": "Differencing can amplify measurement noise and alter clustering distances. A decline would therefore support the level hypothesis without establishing that lost offsets alone caused it.",
+          "spec": "{\"image\":\"pca\",\"trace\":\"diff\",\"power\":0,\"weight\":1,\"fusion\":\"concat\",\"solver\":\"single\"}",
+          "choice": "experiment"
+        }
+      },
+      {
+        "step": 4,
+        "config": {
+          "image": "pca",
+          "trace": "basis",
+          "power": 1,
+          "weight": 1,
+          "fusion": "concat",
+          "solver": "single"
+        },
+        "validation": {
+          "quiet": {
+            "agreement": 0.7355833333333335,
+            "shuffled": 0.07141666666666667,
+            "stability": 0.8017845706837478,
+            "groups": 10
+          },
+          "noisy": {
+            "agreement": 0.7253333333333333,
+            "shuffled": 0.0925,
+            "stability": 0.9026853949960477,
+            "groups": 10
+          }
+        },
+        "score": 0.7503674914199489,
+        "proposal": {
+          "diagnosis": "Experimental inference from [0]\u2013[3] suggests that the shared signal varies smoothly across the grid. Differencing nearly eliminated noisy transfer, while block averaging preserved it.",
+          "alternative": "The specimen may determine a constant trace level, with the apparent advantage of block means arising from clustering geometry rather than systematic variation across the grid.",
+          "previous_prediction_check": "Agreement minus shuffled fell by 0.06004 quiet and 0.57346 noisy from [0] to [3]. Both decreases exceeded the predicted 0.05 minimum.",
+          "hypothesis": "Original hypothesis: the specimen property shared with the image contributes more strongly toward the upper end of the grid. A linear basis coefficient should capture it better than uniform averaging.",
+          "rationale": "Replace the mean in [1] with a single linear basis coefficient. Both representations are scalar, allowing a comparison of grid weighting while controlling feature dimensionality.",
+          "prediction": "Relative to [1], agreement minus shuffled will increase by at least 0.010 quiet and 0.020 noisy, reaching 0.61446 and 0.59954 respectively.",
+          "falsifier": "A gain below 0.010 quiet or 0.020 noisy relative to [1] falsifies the predicted improvement.",
+          "uncertainty": "Unequal measurement noise across grid positions could also favor linear weighting. The coefficient remains sensitive to constant offsets, so improvement would not establish the underlying trace shape.",
+          "spec": "{\"image\":\"pca\",\"trace\":\"basis\",\"power\":1,\"weight\":1,\"fusion\":\"concat\",\"solver\":\"single\"}",
+          "choice": "experiment"
+        }
+      }
+    ],
+    "remaining": 1,
+    "incumbent": "4",
+    "available": [
+      "experiment"
+    ]
+  },
+  "answer": {
+    "diagnosis": "Experimental inference from [1], [2] and [4] suggests that the shared specimen signal is stronger toward the upper end of the grid. Linear weighting achieved the highest transfer and stability in both conditions.",
+    "alternative": "The shared signal may be concentrated near the upper endpoint, making stronger weighting beneficial. Unequal measurement noise across positions could also explain the observed advantage.",
+    "previous_prediction_check": "Agreement minus shuffled increased from [1] to [4] by 0.05971 quiet and 0.05329 noisy, exceeding the predicted gains of 0.010 and 0.020. Both predictions passed.",
+    "hypothesis": "Original hypothesis: the specimen property visible in the image produces an approximately linear response across the grid. Cubic weighting should discard useful information from intermediate positions and reduce noisy transfer.",
+    "rationale": "Change only the basis power from 1 in [4] to 3. This preserves scalar dimensionality while testing whether concentrating weight near the endpoint improves or harms transfer.",
+    "prediction": "Relative to [4], noisy agreement minus shuffled will decrease by at least 0.015, reaching at most 0.61783. Quiet transfer should decline less than noisy transfer.",
+    "falsifier": "A noisy decrease below 0.015 or a quiet decrease at least as large as the noisy decrease falsifies the joint prediction.",
+    "uncertainty": "Position-dependent noise and changes in clustering boundaries could mimic a weighting effect. Validation transfer measures shared structure, while recovery of the unknown classes remains unverified.",
+    "spec": "{\"image\":\"pca\",\"trace\":\"basis\",\"power\":3,\"weight\":1,\"fusion\":\"concat\",\"solver\":\"single\"}",
+    "choice": "experiment"
+  },
+  "trace": {
+    "historical": true,
+    "role_id": "method_designer",
+    "status": "valid",
+    "id": "method_designer",
+    "version": 1,
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "high",
+    "input_schema": "adaptive-input.v1",
+    "output_schema": "method-proposal.v1",
+    "role_sha256": "5bb6e5f002f4a3d4d9a904cff52c7e56d0ea155209d0dce77c136ce2f3caf087",
+    "web_search": "disabled",
+    "input_sha256": "3392bfb02b984b782c343ce151486e93a8df286e774e9b7f938a84560d35ce92",
+    "exit_code": 0
+  }
+}

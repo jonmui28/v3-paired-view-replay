@@ -1,0 +1,10 @@
+{
+  "baseline": {
+    "image": "pca",
+    "trace": "raw",
+    "power": 0,
+    "weight": 1,
+    "fusion": "concat",
+    "solver": "single"
+  }
+}

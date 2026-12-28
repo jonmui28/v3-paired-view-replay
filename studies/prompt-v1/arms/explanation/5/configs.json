@@ -1,0 +1,10 @@
+{
+  "model": {
+    "image": "pca",
+    "trace": "basis",
+    "power": 3,
+    "weight": 1,
+    "fusion": "concat",
+    "solver": "single"
+  }
+}

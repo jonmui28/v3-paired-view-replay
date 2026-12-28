@@ -1,0 +1,198 @@
+{
+  "selected": {
+    "step": 4,
+    "config": {
+      "image": "pca",
+      "trace": "basis",
+      "power": 1,
+      "weight": 1,
+      "fusion": "concat",
+      "solver": "single"
+    },
+    "validation": {
+      "quiet": {
+        "agreement": 0.7355833333333335,
+        "shuffled": 0.07141666666666667,
+        "stability": 0.8017845706837478,
+        "groups": 10
+      },
+      "noisy": {
+        "agreement": 0.7253333333333333,
+        "shuffled": 0.0925,
+        "stability": 0.9026853949960477,
+        "groups": 10
+      }
+    },
+    "score": 0.7503674914199489
+  },
+  "history": [
+    {
+      "step": 0,
+      "config": {
+        "image": "pca",
+        "trace": "raw",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.7016249999999999,
+          "shuffled": 0.06987499999999999,
+          "stability": 0.7527007420732572,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.7075833333333333,
+          "shuffled": 0.07870833333333334,
+          "stability": 0.8262988296811629,
+          "groups": 10
+        }
+      },
+      "score": 0.709906142938605
+    },
+    {
+      "step": 1,
+      "config": {
+        "image": "pca",
+        "trace": "mean",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.6933333333333334,
+          "shuffled": 0.08887500000000001,
+          "stability": 0.6917434329131583,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.6473333333333333,
+          "shuffled": 0.06779166666666667,
+          "stability": 0.7729839163582866,
+          "groups": 10
+        }
+      },
+      "score": 0.6621818373178612
+    },
+    {
+      "step": 2,
+      "config": {
+        "image": "pca",
+        "trace": "smooth",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.7197083333333334,
+          "shuffled": 0.0695,
+          "stability": 0.7409757070798242,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.7068749999999999,
+          "shuffled": 0.08875,
+          "stability": 0.8182039390098423,
+          "groups": 10
+        }
+      },
+      "score": 0.70687824485575
+    },
+    {
+      "step": 3,
+      "config": {
+        "image": "pca",
+        "trace": "diff",
+        "power": 0,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.6519166666666667,
+          "shuffled": 0.08020833333333333,
+          "stability": 0.6922949197939903,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.14970833333333333,
+          "shuffled": 0.09429166666666666,
+          "stability": 0.5702561772911598,
+          "groups": 10
+        }
+      },
+      "score": 0.47241902427128757
+    },
+    {
+      "step": 4,
+      "config": {
+        "image": "pca",
+        "trace": "basis",
+        "power": 1,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.7355833333333335,
+          "shuffled": 0.07141666666666667,
+          "stability": 0.8017845706837478,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.7253333333333333,
+          "shuffled": 0.0925,
+          "stability": 0.9026853949960477,
+          "groups": 10
+        }
+      },
+      "score": 0.7503674914199489
+    },
+    {
+      "step": 5,
+      "config": {
+        "image": "pca",
+        "trace": "basis",
+        "power": 3,
+        "weight": 1,
+        "fusion": "concat",
+        "solver": "single"
+      },
+      "validation": {
+        "quiet": {
+          "agreement": 0.7340416666666667,
+          "shuffled": 0.07870833333333332,
+          "stability": 0.8264480382071508,
+          "groups": 10
+        },
+        "noisy": {
+          "agreement": 0.6724166666666667,
+          "shuffled": 0.09120833333333334,
+          "stability": 0.7680539062091518,
+          "groups": 10
+        }
+      },
+      "score": 0.7077609027707423
+    }
+  ],
+  "conclusion": {
+    "diagnosis": "Experimental inference from [0]\u2013[5] supports a shared specimen property captured particularly well by a linearly weighted trace. Method [4] achieved the highest ranking score, 0.75037, with ten occupied groups in both conditions.",
+    "alternative": "A constant specimen-dependent trace level combined with position-dependent measurement noise could also explain the advantage of linear weighting.",
+    "previous_prediction_check": "From [4] to [5], agreement minus shuffled decreased by 0.05163 noisy and 0.00883 quiet. Both predictions passed because the noisy decrease exceeded 0.015 and the quiet decrease was smaller.",
+    "hypothesis": "Original hypothesis \u2014 A specimen property visible in the image produces a broadly increasing response across the grid, with intermediate readings contributing useful information.",
+    "rationale": "Linear weighting [4] outperformed uniform averaging [1] and cubic weighting [5] under the fixed ranking rule. The pronounced noisy decline under cubic weighting suggests that concentrating weight near the endpoint sacrifices useful averaging.",
+    "prediction": "A distinguishing experiment would measure whether the difference between upper and lower block means predicts image features above a shuffled-pair baseline. The increasing-response hypothesis predicts positive transfer after removing constant offsets.",
+    "falsifier": "A held-out prediction improvement of zero or less over shuffled pairing in both conditions would falsify the proposed detectable image association with the block contrast.",
+    "uncertainty": "Position-dependent noise and clustering geometry remain possible confounds. Cross-measurement agreement and restart stability are measurable, while the physical response law and true class recovery remain unverified.",
+    "spec": "{}",
+    "choice": "stop"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "alternative": {
+    "image": "hog",
+    "trace": "smooth",
+    "power": 0,
+    "weight": 1.25,
+    "fusion": "concat",
+    "solver": "multi"
+  }
+}
