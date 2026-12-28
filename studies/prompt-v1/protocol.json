@@ -1,0 +1,75 @@
+{
+  "task": "Find ten groups in unlabeled paired digit images (28x28) and 20 scalar readings on a common evenly spaced grid under quiet and noisy conditions. Can we recover class structure jointly and when a channel is missing? Each setting shares the images; fit separately. The class vector and measurement generation are unknown. Use only provided evidence. Up to five new designs after the shared control. No knowledge from other work or previous studies. On each step choose experiment with a new design, or stop only at the end.",
+  "language": "Use one JSON object string for spec with exactly these fields. image: pca (32 components), white (whitened PCA), spherical (unit PCA rows), gradient (augment then PCA), wide (64 PCs), pixels, unit (unit length centered pixels), pool (2x2 block means), hog (local oriented gradient histogram), random (96 Gaussian projections), rbf (96 random Fourier features), mlp (64 hidden unit autoencoder), or edges (pooled spatial differences). trace: raw, smooth (5 block means), unit (row norm), magnitude (norm only), mean, diff (first differences), fft (spectrum magnitude), bins (even indices), moments (mean, SD, min, max), line (fit polynomial of degree 1 with free intercept), quadratic (degree 2), or basis (coefficient of single basis function given by power; power=0 constant, 1 linear, 2 quadratic on normalized grid [0,1]). power: 0,1,2,3 (use 0 if not basis). weight: any number .05 to 20 multiplying the trace features after global centering and RMS scaling each channel. fusion: concat, canonical (ridge CCA 6 shared components), or predict (ridge projection of image onto trace features). solver: single (k-means++), multi (best inertia of 4 starts), diagonal (diagonal Gaussian mixture), or shared (class prototypes per view, shared assignment via weighted sum of distances with start from trace clusters). All train on 54000 unlabeled pairs with fixed ten groups. For a design avoiding PCA use none of pca/white/spherical/gradient/wide/canonical. Propose a testable representation by composing these operations. No executable code.",
+  "rule": "Your incumbent is the step number fixed by highest average over two conditions of (agreement - shuffled + stability)/2; strict gains only; fewer than ten occupied validation joint groups disqualifies. Agreement: fraction of 6000 validation pairs mapped to same group from each single measurement; shuffled: same after randomly deranging training pairs and refitting. Stability: mean adjusted Rand index over pairs of four restarts across both and single inputs. Auxiliary metrics are diagnostic only. Seek evidence of genuine transfer; distinguish stability from meaningful recovery. Primary final score is joint clustering accuracy across two conditions; unavailable during planning.",
+  "baseline": {
+    "image": "pca",
+    "trace": "raw",
+    "power": 0,
+    "weight": 1,
+    "fusion": "concat",
+    "solver": "single"
+  },
+  "instructions": {
+    "open": "Choose any representation you can justify and test.",
+    "alternative": "Develop and test a representation that avoids PCA.",
+    "explanation": "Propose competing explanations for how the two measurements arise from the same specimen. Design an experiment that could distinguish them."
+  },
+  "pca": [
+    "pca",
+    "white",
+    "spherical",
+    "wide",
+    "gradient"
+  ],
+  "options": {
+    "image": [
+      "pca",
+      "white",
+      "spherical",
+      "gradient",
+      "wide",
+      "pixels",
+      "unit",
+      "pool",
+      "hog",
+      "random",
+      "rbf",
+      "mlp",
+      "edges"
+    ],
+    "trace": [
+      "raw",
+      "smooth",
+      "unit",
+      "magnitude",
+      "mean",
+      "diff",
+      "fft",
+      "bins",
+      "moments",
+      "line",
+      "quadratic",
+      "basis"
+    ],
+    "power": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "fusion": [
+      "concat",
+      "canonical",
+      "predict"
+    ],
+    "solver": [
+      "single",
+      "multi",
+      "diagonal",
+      "shared"
+    ]
+  },
+  "evaluation": "10 matched seeds and identical unseen noise (seed 173904), original 10,000 MNIST test images. Baseline plus 3 winners locked before grading. Joint mean across two settings, test Hungarian mapping by cell. Secondary: missing-view scores; by cluster, predict second half of trace from prefix-only assignment using training-group mean, compare to a constant training-mean predictor and raw prefix nearest neighbor (centroid). Replayed development images. No agent tuning on heldout scores.",
+  "discovery": "Examine prior statements and executed methods separately for (1) identifying the informative shape parameter and its relation to digit groups, (2) designing and running a discriminating test of this explanation, (3) using that model in prediction of unseen measurements. Only credit evidence in arm logs. Numerical coordinator probes do not count as agent discoveries. Descriptive trial, one agent path per instruction."
+}

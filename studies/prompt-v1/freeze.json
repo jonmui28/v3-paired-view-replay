@@ -1,0 +1,10 @@
+{
+  "protocol.json": "acff64e82a22c0aa83ff7a6eaee494a39be933534e54b3d328b3534ed3174490",
+  "baseline.json": "6f637ea021195bb962550d15b4526b2d355de88abf0c43ea6edd8b0f6592d117",
+  "worker.py": "53b3b931da1dd80b18d4f7a461e276c69c9cc53adb4d16e6e900b0e03e9ddee8",
+  "methods.py": "316b889a6fd8ca844f19a19b2b0f183b837fe064d5980c99ed987679169d9a37",
+  "method_designer.md": "5bb6e5f002f4a3d4d9a904cff52c7e56d0ea155209d0dce77c136ce2f3caf087",
+  "measurement.py": "d50cf08513aeb31eca7b4802922fe727b61a472e540faf698eb3f92a693f227e",
+  "source": "db5ba7267b05f12dfd8a2f4702cd537eb0650866",
+  "development": "b803b8e034340fb897eae5f40e00c567e516654073e00351a961d0a1befe3b06"
+}

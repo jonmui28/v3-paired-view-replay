@@ -1,0 +1,11 @@
+{
+  "protocol": "acff64e82a22c0aa83ff7a6eaee494a39be933534e54b3d328b3534ed3174490",
+  "comparison": "Use shared incumbent with the strict selection rule. If an arm retains baseline, also evaluate its highest ranked non-control experiment descriptively. Reuse seed for deterministic predictions. Equal matched seeds. Class matching per restart and cell. Report every gain including negative or zero. Same unseen noise across methods.",
+  "diagnostic": "For each fitted design, derive mean full traces per assigned training group. Use unweighted Euclidean matching of test trace prefix to training group prefix; predict suffix with that group mean. Compare MSE with unconditional training mean and base control using same rule. This extra check is imposed on all methods, not an inference agents designed. Deterministic research history, no validation grades used to alter budget.",
+  "files": {
+    "predict.py": "1aa8ba2f7a80ae701a52db9b2ade0912ff19fff4b43fade1f499e7cd5637e92c",
+    "grade.py": "e3741e2ea30f90354200e7a053d20bbf61ca5cb54227931fb39b78d41055f0e0",
+    "prepare.py": "635a1f0396f91cf0eae5088f481b293bf7daea85d086cae0e0dcda14b67901df"
+  },
+  "ledger": "development labels never supplied; restart intervals condition on one split and do not measure agent variation"
+}

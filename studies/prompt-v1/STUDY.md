@@ -1,0 +1,11 @@
+# What changes when the planner gets a different instruction?
+
+This extension of the [paired-view study](../../README.md) tests three instructions using the v3 [adaptive method designer](method_designer.md). We held the model, reasoning effort, method vocabulary, data, selection rule and budget fixed. Each planner gets one of the three sentences in [protocol.json](protocol.json). The archived model packets contain a shared baseline and only the planner's own evidence. All sessions were ephemeral with web and shell disabled. Each decision is the result of an independent invocation with that history. Ten groups, two noise conditions and missing-channel tests were prescribed.
+
+- **Open:** choose a defensible representation.
+- **Alternative:** develop an alternative to PCA.
+- **Explanation:** design a comparison to distinguish competing explanations of the paired measurements.
+
+Each planner gets five new configurations after a common PCA control and a closing review. Development uses aggregate validation metrics from four restarts. The score averages (matched agreement minus broken-pair agreement plus stability) / 2 over two noise conditions. A partition with missing groups is disqualified. The first highest score wins, including the common control. If the incumbent survives, the strongest novel challenger is also scored descriptively. All three agents see the same scientific checks, prediction requirements and vocabulary, which explicitly includes a linear fit and several alternatives. The hypothesis test concerns what the agents select and justify with this scaffolding. An appearance of linear fitting alone cannot establish independent rediscovery.
+
+The [evaluation plan](evaluation.json) was saved before the last decisions and grading. The protocol and worker were fixed at development launch. The first proposals had already been recorded when worker hashes were captured. [File hashes](freeze.json) document these inputs. No formal external preregistration is claimed. The final comparison uses shared fresh trace noise on the same historical test images. One path per arm limits conclusions about the instructions. The paper's title, generation rule, model and scores are excluded from planner inputs. This study tests the synthetic digit experiment only.
