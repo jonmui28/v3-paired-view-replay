@@ -1,0 +1,6 @@
+{
+  "prior_results_seen": true,
+  "data": "fa0a19a0bea12d0829fa8ea0983bd8945b881470708cf9ae8728a665bd10cf6f",
+  "worker": "1de53c6f58888e0ed052c3c5d8d9a1d016eeb6af7be46f5e4e8feb53d1f6d010",
+  "protocol": "Exploratory only. No agent or selection changes. Reuse fixed training and test rows, same noise, quiet and noisy each, ten restart IDs. Linear CCA adapted from Wang 2015 with original images and synthetic trace, ridge 1e-4, L=10, k=10, spectral on first view; K-means 20 random starts per seed. Raw trace and through-origin slope alone: K-means++ four starts per seed, cap 100. Compare means of matched accuracy after post hoc Hungarian assignment, including image-only after joint fitting. No label-driven tuning."
+}
