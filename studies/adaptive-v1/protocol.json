@@ -1,0 +1,39 @@
+{
+  "goal": "Recover ten unlabeled digit groups from paired 28x28 images and 20-sample traces with two noise settings. Support joint and single-channel inference. Find an alternative representation using validation only. Avoid assuming any physical law or category ordering.",
+  "baseline": {
+    "image": "pca",
+    "trace": "raw",
+    "trace_weight": 1,
+    "fusion": "concat"
+  },
+  "rounds": 5,
+  "options": {
+    "image": [
+      "pca",
+      "white",
+      "spherical",
+      "wide",
+      "gradient"
+    ],
+    "trace": [
+      "raw",
+      "smooth"
+    ],
+    "trace_weight": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "fusion": [
+      "concat",
+      "canonical"
+    ]
+  },
+  "descriptions": "Image: centered 32 PCs; white = whiten; spherical = unit length; wide = 64 PCs; gradient = augment with spatial differences before PCA. Trace: raw or 5 block means. Each view centered and RMS-normalized. Fusion: weighted concatenation directly or after ridge CCA on training pairs (6 directions scaled by correlations). K-means 10 centroids. Compare missing modalities via projected centroids. Weight multiplies trace before clustering.",
+  "rule": "Mean across noise settings of 0.5 * (agreement minus shuffled) + 0.5 * stability. Agreement = fraction of paired validation rows assigned to same centroid by each separate view; shuffled breaks training pairs and refits. Stability = mean adjusted Rand index between restarts across both and each view. Disqualify a collapsed joint partition with fewer than 10 occupied validation clusters on any restart. Strict gains only; ties retain incumbent. No validation labels. Four seeds 0:3.",
+  "evaluation": "Ten matched seeds 0:9. Compare winner to baseline on joint mean across two noise levels on same MNIST test images with new independent Gaussian draws (seed 883107, standard deviations .1 and sqrt(.5)). Hungarian per setting/restart. Secondary: missing views and six-cell mean. Fixed original split. Development replay; historical test images reused.",
+  "worker": "762b68d7c13646857d72a8adee07893ec94ca5054f20e0bec3648ce540452eed"
+}

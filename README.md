@@ -40,3 +40,7 @@ Use Linux with NumPy, SciPy, scikit-learn and threadpoolctl. [Worker receipts](j
 4. For the archived run, copy coordinator/grading.npz here and run `python grade.py` to regenerate the full bootstrap. [Scores](scores.json) include per-restart outcomes. The plan and hashes document local ordering, without an external preregistration timestamp. Two dry-run array errors were corrected before predictions. The [grading repair](grading-fix.json) moved the label-vector shape check after prediction lock. The original grader is archived.
 
 The original source data and fitted transforms are excluded. The prediction archives contain group assignments and per-example residual sums for the transfer analysis.
+
+## Follow-up study
+
+[Five-round adaptive representation study](studies/adaptive-v1/STUDY.md) with a separate protocol, decision history and evaluation.

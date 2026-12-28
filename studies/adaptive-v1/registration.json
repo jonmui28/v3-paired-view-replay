@@ -1,0 +1,35 @@
+{
+  "factory": "db5ba7267b05f12dfd8a2f4702cd537eb0650866",
+  "roles": {
+    "adaptive_planner": {
+      "id": "adaptive_planner",
+      "version": 2,
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "high",
+      "input_schema": "adaptive-input.v1",
+      "output_schema": "adaptive-decision.v1"
+    },
+    "results_analyst": {
+      "id": "results_analyst",
+      "version": 8,
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "high",
+      "input_schema": "research-analysis-input.v2",
+      "output_schema": "research-analysis.v2"
+    },
+    "results_analysis_reviewer": {
+      "id": "results_analysis_reviewer",
+      "version": 8,
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "reasoning_effort": "high",
+      "input_schema": "research-analysis-review-input.v1",
+      "output_schema": "research-analysis-review.v1"
+    }
+  },
+  "protocol": "42c1aadec82d7980487717bdfbdcc39c5ed7f723bcfca30996aed5b086065234",
+  "controller": "51836f0cd4a2a73b77e826b07811723e7e551709f8014201c3f612ab2ef38cf9",
+  "training": "b803b8e034340fb897eae5f40e00c567e516654073e00351a961d0a1befe3b06"
+}
