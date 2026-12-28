@@ -1,0 +1,26 @@
+{
+  "model_quiet": [
+    19,
+    14,
+    14,
+    13
+  ],
+  "model_quiet_broken": [
+    42,
+    57,
+    41,
+    97
+  ],
+  "model_noisy": [
+    26,
+    36,
+    13,
+    11
+  ],
+  "model_noisy_broken": [
+    42,
+    100,
+    41,
+    100
+  ]
+}

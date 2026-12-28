@@ -1,0 +1,14 @@
+{
+  "model_quiet": {
+    "agreement": 0.7810833333333334,
+    "shuffled": 0.07329166666666667,
+    "stability": 0.9281461451647802,
+    "groups": 10
+  },
+  "model_noisy": {
+    "agreement": 0.7045833333333333,
+    "shuffled": 0.07716666666666666,
+    "stability": 0.7906466039914427,
+    "groups": 10
+  }
+}

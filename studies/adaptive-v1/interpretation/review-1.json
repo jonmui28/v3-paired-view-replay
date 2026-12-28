@@ -1,0 +1,885 @@
+{
+  "input": {
+    "snapshot": {
+      "schema_version": 1,
+      "source": "replay",
+      "question": "Did the method chosen through label-free adaptive rounds improve joint clustering on held-out observations compared with the original method? How did the measurements guide iteration?",
+      "remaining_measurements": 0,
+      "actions": [],
+      "context": {
+        "study": {
+          "goal": "Recover ten unlabeled digit groups from paired 28x28 images and 20-sample traces with two noise settings. Support joint and single-channel inference. Find an alternative representation using validation only. Avoid assuming any physical law or category ordering.",
+          "baseline": {
+            "image": "pca",
+            "trace": "raw",
+            "trace_weight": 1,
+            "fusion": "concat"
+          },
+          "rounds": 5,
+          "options": {
+            "image": [
+              "pca",
+              "white",
+              "spherical",
+              "wide",
+              "gradient"
+            ],
+            "trace": [
+              "raw",
+              "smooth"
+            ],
+            "trace_weight": [
+              0.25,
+              0.5,
+              1.0,
+              2.0,
+              4.0,
+              8.0
+            ],
+            "fusion": [
+              "concat",
+              "canonical"
+            ]
+          },
+          "descriptions": "Image: centered 32 PCs; white = whiten; spherical = unit length; wide = 64 PCs; gradient = augment with spatial differences before PCA. Trace: raw or 5 block means. Each view centered and RMS-normalized. Fusion: weighted concatenation directly or after ridge CCA on training pairs (6 directions scaled by correlations). K-means 10 centroids. Compare missing modalities via projected centroids. Weight multiplies trace before clustering.",
+          "rule": "Mean across noise settings of 0.5 * (agreement minus shuffled) + 0.5 * stability. Agreement = fraction of paired validation rows assigned to same centroid by each separate view; shuffled breaks training pairs and refits. Stability = mean adjusted Rand index between restarts across both and each view. Disqualify a collapsed joint partition with fewer than 10 occupied validation clusters on any restart. Strict gains only; ties retain incumbent. No validation labels. Four seeds 0:3.",
+          "evaluation": "Ten matched seeds 0:9. Compare winner to baseline on joint mean across two noise levels on same MNIST test images with new independent Gaussian draws (seed 883107, standard deviations .1 and sqrt(.5)). Hungarian per setting/restart. Secondary: missing views and six-cell mean. Fixed original split. Development replay; historical test images reused.",
+          "worker": "762b68d7c13646857d72a8adee07893ec94ca5054f20e0bec3648ce540452eed"
+        },
+        "instruction": "Use only supplied evidence. Report matched differences in percentage points, single-channel tradeoffs, why a prediction changed, uncertainty and limitations. No tuning or outside methods. No claims of independent materials discovery."
+      },
+      "evidence": [
+        {
+          "id": "rounds",
+          "kind": "comparison",
+          "details": {
+            "history": [
+              {
+                "design": "pca|raw|1.0|concat",
+                "score": 0.709906142938605,
+                "validation": {
+                  "quiet_agreement": 0.7016249999999999,
+                  "quiet_shuffled": 0.06987499999999999,
+                  "quiet_stability": 0.7527007420732572,
+                  "quiet_groups": 10,
+                  "noisy_agreement": 0.7075833333333333,
+                  "noisy_shuffled": 0.07870833333333334,
+                  "noisy_stability": 0.8262988296811629,
+                  "noisy_groups": 10
+                },
+                "prediction": "baseline"
+              },
+              {
+                "design": "pca|raw|1.0|canonical",
+                "score": 0.43711098154905514,
+                "validation": {
+                  "quiet_agreement": 0.24175000000000002,
+                  "quiet_shuffled": 0.10525,
+                  "quiet_stability": 0.6971064779828028,
+                  "quiet_groups": 10,
+                  "noisy_agreement": 0.21787499999999999,
+                  "noisy_shuffled": 0.091375,
+                  "noisy_stability": 0.7883374482134179,
+                  "noisy_groups": 10
+                },
+                "prediction": "Relative to the baseline, predict higher quiet and noisy shuffled-adjusted agreement than 0.631750 and 0.628875, respectively, with quiet stability above 0.752701 and noisy stability approximately maintained or improved. Expect ten occupied groups throughout and a composite score above 0.709906."
+              },
+              {
+                "design": "pca|smooth|1.0|concat",
+                "score": 0.70687824485575,
+                "validation": {
+                  "quiet_agreement": 0.7197083333333334,
+                  "quiet_shuffled": 0.0695,
+                  "quiet_stability": 0.7409757070798242,
+                  "quiet_groups": 10,
+                  "noisy_agreement": 0.7068749999999999,
+                  "noisy_shuffled": 0.08875,
+                  "noisy_stability": 0.8182039390098423,
+                  "noisy_groups": 10
+                },
+                "prediction": "Against the incumbent, predict quiet shuffled-adjusted agreement above 0.631750 and noisy adjusted agreement above 0.628875, with a larger gain in the noisy setting. Predict quiet stability above 0.752701, noisy stability approximately maintained or improved from 0.826299, ten occupied groups throughout and a score above 0.709906."
+              },
+              {
+                "design": "spherical|raw|1.0|concat",
+                "score": 0.7059006118910828,
+                "validation": {
+                  "quiet_agreement": 0.7318333333333333,
+                  "quiet_shuffled": 0.08633333333333333,
+                  "quiet_stability": 0.8824072967393375,
+                  "quiet_groups": 10,
+                  "noisy_agreement": 0.68075,
+                  "noisy_shuffled": 0.15258333333333332,
+                  "noisy_stability": 0.7675284841583271,
+                  "noisy_groups": 10
+                },
+                "prediction": "Relative to the incumbent, predict quiet stability above 0.752701 and noisy stability above 0.826299, with a larger improvement in quiet stability. Predict quiet/noisy shuffled-adjusted agreement above 0.631750/0.628875, ten occupied joint groups throughout and a composite above 0.709906."
+              },
+              {
+                "design": "spherical|raw|0.5|concat",
+                "score": 0.668058046018545,
+                "validation": {
+                  "quiet_agreement": 0.6232916666666666,
+                  "quiet_shuffled": 0.07745833333333332,
+                  "quiet_stability": 0.8311373015295658,
+                  "quiet_groups": 10,
+                  "noisy_agreement": 0.5478333333333334,
+                  "noisy_shuffled": 0.06904166666666667,
+                  "noisy_stability": 0.8164698825446143,
+                  "noisy_groups": 10
+                },
+                "prediction": "Relative to spherical|raw|1.0|concat, predict noisy adjusted agreement above 0.528167, noisy shuffled agreement below 0.152583 and noisy stability above 0.767528. Expect a small decline in quiet stability from 0.882407 while remaining above the incumbent's 0.752701, with quiet adjusted agreement near 0.645500. Predict ten occupied groups throughout and a composite above 0.709906, although noisy adjusted agreement may remain below the incumbent's 0.628875."
+              },
+              {
+                "design": "spherical|raw|2.0|concat",
+                "score": 0.763500270622389,
+                "validation": {
+                  "quiet_agreement": 0.7810833333333334,
+                  "quiet_shuffled": 0.07329166666666667,
+                  "quiet_stability": 0.9281461451647802,
+                  "quiet_groups": 10,
+                  "noisy_agreement": 0.7045833333333333,
+                  "noisy_shuffled": 0.07716666666666666,
+                  "noisy_stability": 0.7906466039914427,
+                  "noisy_groups": 10
+                },
+                "prediction": "Relative to spherical|raw|1.0|concat, predict noisy adjusted agreement above 0.528167 and quiet adjusted agreement above 0.645500. Expect quiet stability to decline modestly from 0.882407 and noisy stability to remain near 0.767528. Predict ten occupied joint groups throughout and a composite above 0.709906, with low confidence in the composite gain."
+              }
+            ],
+            "selected": {
+              "image": "spherical",
+              "trace": "raw",
+              "trace_weight": 2.0,
+              "fusion": "concat"
+            }
+          }
+        },
+        {
+          "id": "grades",
+          "kind": "comparison",
+          "details": {
+            "scores": {
+              "base_quiet_joint": {
+                "mean": 0.85283,
+                "seeds": [
+                  0.8253,
+                  0.8345,
+                  0.6875,
+                  0.8291,
+                  0.825,
+                  0.9587,
+                  0.9591,
+                  0.8247,
+                  0.8253,
+                  0.9591
+                ],
+                "restart_interval": [
+                  0.79908,
+                  0.9053999999999999
+                ]
+              },
+              "base_quiet_image": {
+                "mean": 0.71204,
+                "seeds": [
+                  0.6864,
+                  0.7051,
+                  0.5748,
+                  0.6898,
+                  0.6858,
+                  0.8021,
+                  0.8022,
+                  0.6859,
+                  0.6859,
+                  0.8024
+                ],
+                "restart_interval": [
+                  0.66725875,
+                  0.7557802500000002
+                ]
+              },
+              "base_quiet_trace": {
+                "mean": 0.91304,
+                "seeds": [
+                  0.8937,
+                  0.9025,
+                  0.7606,
+                  0.8924,
+                  0.8937,
+                  1.0,
+                  1.0,
+                  0.8939,
+                  0.8936,
+                  1.0
+                ],
+                "restart_interval": [
+                  0.8669665,
+                  0.9565732499999998
+                ]
+              },
+              "base_noisy_joint": {
+                "mean": 0.8864700000000001,
+                "seeds": [
+                  0.8267,
+                  0.9517,
+                  0.8162,
+                  0.9522,
+                  0.9516,
+                  0.8248,
+                  0.9513,
+                  0.8043,
+                  0.8341,
+                  0.9518
+                ],
+                "restart_interval": [
+                  0.84581925,
+                  0.9264300000000001
+                ]
+              },
+              "base_noisy_image": {
+                "mean": 0.74861,
+                "seeds": [
+                  0.6883,
+                  0.8008,
+                  0.6848,
+                  0.8006,
+                  0.8006,
+                  0.7013,
+                  0.8006,
+                  0.6924,
+                  0.7159,
+                  0.8008
+                ],
+                "restart_interval": [
+                  0.71577,
+                  0.78061
+                ]
+              },
+              "base_noisy_trace": {
+                "mean": 0.8631399999999999,
+                "seeds": [
+                  0.8135,
+                  0.9407,
+                  0.8078,
+                  0.9407,
+                  0.9409,
+                  0.7698,
+                  0.9408,
+                  0.767,
+                  0.7696,
+                  0.9406
+                ],
+                "restart_interval": [
+                  0.8147995,
+                  0.9108999999999998
+                ]
+              },
+              "winner_quiet_joint": {
+                "mean": 0.9433199999999999,
+                "seeds": [
+                  0.9975,
+                  0.9975,
+                  0.9975,
+                  0.8614,
+                  0.9975,
+                  0.9974,
+                  0.9975,
+                  0.8573,
+                  0.8661,
+                  0.8635
+                ],
+                "restart_interval": [
+                  0.90236,
+                  0.9840800000000002
+                ]
+              },
+              "winner_quiet_image": {
+                "mean": 0.7733000000000001,
+                "seeds": [
+                  0.8125,
+                  0.8128,
+                  0.8124,
+                  0.7047,
+                  0.8123,
+                  0.8129,
+                  0.8128,
+                  0.7173,
+                  0.7192,
+                  0.7161
+                ],
+                "restart_interval": [
+                  0.7432797499999999,
+                  0.80306
+                ]
+              },
+              "winner_quiet_trace": {
+                "mean": 0.9447099999999999,
+                "seeds": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  0.8621,
+                  1.0,
+                  1.0,
+                  1.0,
+                  0.8584,
+                  0.8621,
+                  0.8645
+                ],
+                "restart_interval": [
+                  0.9030799999999999,
+                  0.98621
+                ]
+              },
+              "winner_noisy_joint": {
+                "mean": 0.90358,
+                "seeds": [
+                  0.8413,
+                  0.8507,
+                  0.9864,
+                  0.848,
+                  0.9863,
+                  0.9863,
+                  0.8416,
+                  0.8521,
+                  0.8569,
+                  0.9862
+                ],
+                "restart_interval": [
+                  0.8622397499999999,
+                  0.9454699999999999
+                ]
+              },
+              "winner_noisy_image": {
+                "mean": 0.74501,
+                "seeds": [
+                  0.6928,
+                  0.6988,
+                  0.8098,
+                  0.7021,
+                  0.8097,
+                  0.8096,
+                  0.6933,
+                  0.7167,
+                  0.7074,
+                  0.8099
+                ],
+                "restart_interval": [
+                  0.71269875,
+                  0.7780299999999999
+                ]
+              },
+              "winner_noisy_trace": {
+                "mean": 0.8597699999999999,
+                "seeds": [
+                  0.7972,
+                  0.8104,
+                  0.9426,
+                  0.7976,
+                  0.9426,
+                  0.9426,
+                  0.7977,
+                  0.8114,
+                  0.813,
+                  0.9426
+                ],
+                "restart_interval": [
+                  0.81808875,
+                  0.9019199999999999
+                ]
+              },
+              "base_joint": {
+                "mean": 0.86965,
+                "seeds": [
+                  0.8260000000000001,
+                  0.8931,
+                  0.75185,
+                  0.8906499999999999,
+                  0.8883,
+                  0.89175,
+                  0.9552,
+                  0.8145,
+                  0.8297,
+                  0.9554499999999999
+                ],
+                "restart_interval": [
+                  0.8306791250000001,
+                  0.9046403749999999
+                ]
+              },
+              "base_image": {
+                "mean": 0.7303249999999999,
+                "seeds": [
+                  0.68735,
+                  0.75295,
+                  0.6297999999999999,
+                  0.7452,
+                  0.7432,
+                  0.7517,
+                  0.8014,
+                  0.6891499999999999,
+                  0.7009,
+                  0.8016
+                ],
+                "restart_interval": [
+                  0.698229625,
+                  0.760591375
+                ]
+              },
+              "base_trace": {
+                "mean": 0.88809,
+                "seeds": [
+                  0.8536,
+                  0.9216,
+                  0.7842,
+                  0.91655,
+                  0.9173,
+                  0.8849,
+                  0.9703999999999999,
+                  0.83045,
+                  0.8315999999999999,
+                  0.9702999999999999
+                ],
+                "restart_interval": [
+                  0.8514626249999999,
+                  0.9241754999999999
+                ]
+              },
+              "base_all": {
+                "mean": 0.829355,
+                "seeds": [
+                  0.7889833333333334,
+                  0.8558833333333333,
+                  0.72195,
+                  0.8508,
+                  0.8496,
+                  0.8427833333333333,
+                  0.9090000000000001,
+                  0.7780333333333332,
+                  0.7873999999999999,
+                  0.9091166666666667
+                ],
+                "restart_interval": [
+                  0.79302775,
+                  0.8627700833333334
+                ]
+              },
+              "winner_joint": {
+                "mean": 0.9234499999999999,
+                "seeds": [
+                  0.9194,
+                  0.9241,
+                  0.9919500000000001,
+                  0.8547,
+                  0.9919,
+                  0.9918499999999999,
+                  0.9195500000000001,
+                  0.8547,
+                  0.8614999999999999,
+                  0.92485
+                ],
+                "restart_interval": [
+                  0.8906798749999999,
+                  0.956995
+                ]
+              },
+              "winner_image": {
+                "mean": 0.759155,
+                "seeds": [
+                  0.75265,
+                  0.7558,
+                  0.8110999999999999,
+                  0.7034,
+                  0.8109999999999999,
+                  0.81125,
+                  0.75305,
+                  0.7170000000000001,
+                  0.7133,
+                  0.7629999999999999
+                ],
+                "restart_interval": [
+                  0.7358586250000001,
+                  0.783905625
+                ]
+              },
+              "winner_trace": {
+                "mean": 0.9022400000000002,
+                "seeds": [
+                  0.8986000000000001,
+                  0.9052,
+                  0.9713,
+                  0.82985,
+                  0.9713,
+                  0.9713,
+                  0.8988499999999999,
+                  0.8349,
+                  0.83755,
+                  0.9035500000000001
+                ],
+                "restart_interval": [
+                  0.8688543750000002,
+                  0.93627
+                ]
+              },
+              "winner_all": {
+                "mean": 0.8616149999999999,
+                "seeds": [
+                  0.8568833333333333,
+                  0.8616999999999999,
+                  0.9247833333333334,
+                  0.7959833333333334,
+                  0.9247333333333333,
+                  0.9248,
+                  0.85715,
+                  0.8022,
+                  0.8041166666666667,
+                  0.8638
+                ],
+                "restart_interval": [
+                  0.8318116249999999,
+                  0.8923900416666667
+                ]
+              },
+              "change_quiet_joint": {
+                "mean": 0.09049000000000003,
+                "seeds": [
+                  0.17220000000000002,
+                  0.16300000000000003,
+                  0.31000000000000005,
+                  0.032300000000000106,
+                  0.1725000000000001,
+                  0.03869999999999996,
+                  0.0384000000000001,
+                  0.03259999999999996,
+                  0.04079999999999995,
+                  -0.09559999999999991
+                ],
+                "restart_interval": [
+                  0.02417000000000008,
+                  0.15855025000000006
+                ]
+              },
+              "change_quiet_image": {
+                "mean": 0.06126,
+                "seeds": [
+                  0.1261,
+                  0.10770000000000002,
+                  0.23760000000000003,
+                  0.014900000000000024,
+                  0.12650000000000006,
+                  0.01079999999999992,
+                  0.010599999999999943,
+                  0.031400000000000095,
+                  0.033299999999999996,
+                  -0.08630000000000004
+                ],
+                "restart_interval": [
+                  0.010499749999999966,
+                  0.11526
+                ]
+              },
+              "change_quiet_trace": {
+                "mean": 0.03167,
+                "seeds": [
+                  0.10629999999999995,
+                  0.09750000000000003,
+                  0.23939999999999995,
+                  -0.030299999999999994,
+                  0.10629999999999995,
+                  0.0,
+                  0.0,
+                  -0.035499999999999976,
+                  -0.03149999999999997,
+                  -0.13549999999999995
+                ],
+                "restart_interval": [
+                  -0.02708099999999998,
+                  0.09614249999999994
+                ]
+              },
+              "change_noisy_joint": {
+                "mean": 0.017109999999999993,
+                "seeds": [
+                  0.014600000000000057,
+                  -0.10099999999999998,
+                  0.17020000000000002,
+                  -0.10420000000000007,
+                  0.03469999999999995,
+                  0.16149999999999998,
+                  -0.10970000000000002,
+                  0.047799999999999954,
+                  0.022800000000000042,
+                  0.034399999999999986
+                ],
+                "restart_interval": [
+                  -0.0387305,
+                  0.07415049999999997
+                ]
+              },
+              "change_noisy_image": {
+                "mean": -0.0036000000000000034,
+                "seeds": [
+                  0.0044999999999999485,
+                  -0.10199999999999998,
+                  0.125,
+                  -0.09850000000000003,
+                  0.009099999999999997,
+                  0.10829999999999995,
+                  -0.10729999999999995,
+                  0.02429999999999999,
+                  -0.008499999999999952,
+                  0.009099999999999997
+                ],
+                "restart_interval": [
+                  -0.048919999999999984,
+                  0.043431249999999984
+                ]
+              },
+              "change_noisy_trace": {
+                "mean": -0.0033699999999999954,
+                "seeds": [
+                  -0.01629999999999998,
+                  -0.13029999999999997,
+                  0.13480000000000003,
+                  -0.1431,
+                  0.0017000000000000348,
+                  0.17279999999999995,
+                  -0.1431,
+                  0.044399999999999995,
+                  0.043399999999999994,
+                  0.0020000000000000018
+                ],
+                "restart_interval": [
+                  -0.06694024999999998,
+                  0.061130499999999977
+                ]
+              },
+              "change_joint": {
+                "mean": 0.0538,
+                "seeds": [
+                  0.09339999999999993,
+                  0.031000000000000028,
+                  0.2401000000000001,
+                  -0.035949999999999926,
+                  0.10360000000000003,
+                  0.10009999999999986,
+                  -0.03564999999999996,
+                  0.040200000000000014,
+                  0.03179999999999994,
+                  -0.03059999999999996
+                ],
+                "restart_interval": [
+                  0.007229250000000015,
+                  0.10736512499999998
+                ]
+              },
+              "change_image": {
+                "mean": 0.028830000000000022,
+                "seeds": [
+                  0.06530000000000002,
+                  0.002850000000000019,
+                  0.18130000000000002,
+                  -0.04179999999999995,
+                  0.06779999999999997,
+                  0.05954999999999999,
+                  -0.048350000000000004,
+                  0.027850000000000152,
+                  0.012400000000000078,
+                  -0.03860000000000008
+                ],
+                "restart_interval": [
+                  -0.008230875000000002,
+                  0.07211062500000001
+                ]
+              },
+              "change_trace": {
+                "mean": 0.014150000000000041,
+                "seeds": [
+                  0.04500000000000004,
+                  -0.01639999999999997,
+                  0.18710000000000004,
+                  -0.0867,
+                  0.05400000000000005,
+                  0.08640000000000003,
+                  -0.07155,
+                  0.004449999999999954,
+                  0.005950000000000122,
+                  -0.06674999999999986
+                ],
+                "restart_interval": [
+                  -0.031536249999999974,
+                  0.06489499999999995
+                ]
+              },
+              "change_all": {
+                "mean": 0.03226,
+                "seeds": [
+                  0.06789999999999996,
+                  0.005816666666666581,
+                  0.20283333333333342,
+                  -0.054816666666666625,
+                  0.07513333333333327,
+                  0.08201666666666663,
+                  -0.051850000000000174,
+                  0.02416666666666678,
+                  0.016716666666666824,
+                  -0.04531666666666667
+                ],
+                "restart_interval": [
+                  -0.010576666666666668,
+                  0.08078620833333328
+                ]
+              }
+            },
+            "notes": "Digit categories generate trace slopes. Matching separately optimized on test labels. 95% percentile intervals over 10000 matched seed resamples only, same images and trace noise across seeds. Selection used no labels. No causal comparisons between agent versions."
+          }
+        }
+      ]
+    },
+    "analysis": {
+      "evidence_sufficiency": "adequate",
+      "findings": [
+        {
+          "claim": "The selected method improved mean joint clustering accuracy from 86.965% to 92.345%, a matched gain of 5.380 percentage points (95% restart interval +0.723 to +10.737). It improved on 7 of 10 matched seeds. This is the primary outcome, averaged equally across the two noise settings.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "grades",
+            "rounds"
+          ]
+        },
+        {
+          "claim": "The comparison used the fixed original split, the same historical MNIST test images, matched restart seeds 0\u20139, and shared fresh Gaussian noise draws generated with seed 883107 at standard deviations 0.1 and \u221a0.5. Both methods used ten centroids and Hungarian matching separately optimized on test labels for each setting and restart. The returned measurements cover both methods equally across all six evaluation cells.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "grades",
+            "rounds"
+          ]
+        },
+        {
+          "claim": "Quiet joint accuracy increased from 85.283% to 94.332%, a gain of 9.049 percentage points (95% restart interval +2.417 to +15.855). Noisy joint accuracy increased from 88.647% to 90.358%, a gain of 1.711 points (\u22123.873 to +7.415).",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "grades"
+          ]
+        },
+        {
+          "claim": "Image-only accuracy averaged across noise settings increased from 73.033% to 75.916%, a gain of 2.883 percentage points (95% restart interval \u22120.823 to +7.211). Quiet image-only accuracy increased from 71.204% to 77.330%, a gain of 6.126 points (+1.050 to +11.526). Noisy image-only accuracy decreased from 74.861% to 74.501%, a change of \u22120.360 points (\u22124.892 to +4.343).",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "grades"
+          ]
+        },
+        {
+          "claim": "Trace-only accuracy averaged across noise settings increased from 88.809% to 90.224%, a gain of 1.415 percentage points (95% restart interval \u22123.154 to +6.489). Quiet trace-only accuracy increased from 91.304% to 94.471%, a gain of 3.167 points (\u22122.708 to +9.614). Noisy trace-only accuracy decreased from 86.314% to 85.977%, a change of \u22120.337 points (\u22126.694 to +6.113).",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "grades"
+          ]
+        },
+        {
+          "claim": "The equally weighted six-cell mean increased from 82.9355% to 86.1615%, a gain of 3.226 percentage points (95% restart interval \u22121.058 to +8.079).",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "grades"
+          ]
+        },
+        {
+          "claim": "The primary joint improvement is supported within this replay. The larger observed gain occurred under quiet conditions. The noisy joint result, both pooled single-channel results and the six-cell result remain compatible with gains or losses under restart variation. The small noisy single-channel declines are observed estimates and do not establish degradation.",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "grades"
+          ]
+        },
+        {
+          "claim": "Selection used four validation seeds, 0\u20133, without validation labels. The score equally weighted shuffled-adjusted cross-view agreement and restart stability, averaged across noise settings. All six recorded designs reported ten occupied validation groups in both settings. The baseline score was 0.709906, and only the final candidate exceeded it under the strict-gain rule.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "rounds"
+          ]
+        },
+        {
+          "claim": "Canonical fusion contradicted its prediction of better agreement. Quiet/noisy shuffled-adjusted agreement fell from the baseline's 0.631750/0.628875 to 0.136500/0.126500, and stability also declined. Its score was 0.437111. Trace smoothing improved quiet adjusted agreement to 0.650208 but reduced noisy adjusted agreement to 0.618125 and reduced both stability measures, yielding 0.706878.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "rounds"
+          ]
+        },
+        {
+          "claim": "Unit-length image normalization at trace weight 1 raised quiet stability from 0.752701 to 0.882407 and quiet adjusted agreement to 0.645500. Noisy stability fell from 0.826299 to 0.767528, while noisy adjusted agreement fell to 0.528167 and noisy shuffled agreement rose to 0.152583. The composite score was 0.705901, below the incumbent.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "rounds"
+          ]
+        },
+        {
+          "claim": "The next prediction targeted the noisy weakness by halving trace weight. Noisy shuffled agreement fell to 0.069042 and stability rose to 0.816470 as predicted, but observed paired agreement also fell from 0.680750 to 0.547833. Consequently noisy adjusted agreement fell further to 0.478792. Quiet adjusted agreement fell to 0.545833 and the score to 0.668058.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "rounds"
+          ]
+        },
+        {
+          "claim": "The failed lower-weight prediction provided a reason to reverse direction. Reducing shuffled agreement had also reduced genuine paired agreement enough to worsen the objective. The final prediction therefore tested greater trace weight, expecting better adjusted agreement in both settings relative to spherical normalization at weight 1, with low confidence in a composite gain.",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "rounds"
+          ]
+        },
+        {
+          "claim": "The selected design used unit-length 32-PC image representations, raw traces, trace weight 2 and direct concatenation. Quiet/noisy adjusted agreement reached 0.707792/0.627417 and stability reached 0.928146/0.790647. Quiet stability increased despite the predicted decline. Its composite was 0.763500, exceeding baseline by 0.053594. Noisy adjusted agreement and stability remained slightly below their respective baseline values.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "rounds"
+          ]
+        },
+        {
+          "claim": "The recorded score calculation is consistent with subtracting shuffled agreement from paired agreement in each setting, adding the two stability values and dividing the resulting sum by four. The primary test difference likewise equals the average of the quiet and noisy matched differences. These checks support the reported selection and aggregation arithmetic. The validation criterion measures agreement and stability, while the test comparison measures digit recovery after label matching.",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "rounds",
+            "grades"
+          ]
+        }
+      ],
+      "uncertainties": [
+        "The reported 95% percentile intervals use 10,000 matched seed resamples over ten restarts only. Images and realized trace noise were fixed across restarts. Uncertainty over new images, new noise draws and repeated adaptive searches is unmeasured (grades).",
+        "Historical test images were reused in this development replay. Fresh noise draws provide a new noise realization, but performance on a genuinely untouched image population remains unresolved (grades).",
+        "Separate Hungarian optimization on test labels measures recoverability up to a permutation. Performance with a fixed label mapping learned elsewhere is unmeasured (grades).",
+        "The validation history covers the baseline and five adaptive alternatives. Other declared representations and weight combinations lack measurements, so global optimality is unresolved (rounds).",
+        "The winner changed image normalization and trace weight together relative to baseline. Their individual contributions to test accuracy and their interaction cannot be isolated from the supplied test measurements (rounds, grades).",
+        "Digit categories generated the trace slopes. The experiment does not establish independent materials discovery, a physical law, category ordering or causal differences between agent versions (grades).",
+        "No analysis script, executable worker source, per-restart validation occupancy records or bootstrap resample indices were supplied. The aggregate arithmetic can be checked, but implementation details, exception handling, potentially swallowed errors, complete occupancy enforcement and exact interval reproduction cannot be independently audited (rounds, grades)."
+      ],
+      "competing_explanations": [
+        "Unit-length image normalization may have contributed to the quiet-condition gain through the improved partition stability observed during validation. Its isolated test effect is unknown (rounds, grades).",
+        "Greater trace weight may have improved recovery by emphasizing the category-dependent synthetic trace signal, whose usefulness can vary with noise level (rounds, grades).",
+        "An interaction between normalization and weighting may explain the improvement. Neither lower trace weight nor spherical normalization at the original weight improved the validation composite (rounds).",
+        "Differences in clustering restart outcomes may account for part of the observed variation, particularly under noisy conditions where the matched intervals span zero (grades)."
+      ]
+    }
+  },
+  "response": {
+    "verdict": "accept",
+    "issues": [],
+    "requested_changes": [],
+    "unresolved_questions": [
+      "Would the observed joint improvement persist on previously unused images and independent trace-noise realizations? The reported intervals quantify restart variation only (grades).",
+      "How much of the test improvement comes from image normalization, increased trace weight, or their interaction? The supplied test comparisons cannot separate these effects (rounds, grades).",
+      "Did every validation restart satisfy the ten-cluster occupancy requirement? Verification requires per-restart occupancy records or the worker implementation (rounds)."
+    ]
+  },
+  "trace": {
+    "historical": true,
+    "role_id": "results_analysis_reviewer",
+    "status": "valid",
+    "id": "results_analysis_reviewer",
+    "version": 8,
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "high",
+    "input_schema": "research-analysis-review-input.v1",
+    "output_schema": "research-analysis-review.v1",
+    "role_sha256": "db8316e14324fa19e678a4dc239e6dd3f5cd901d610fbe1544a65476d736b025",
+    "web_search": "disabled",
+    "input_sha256": "a3321c5d6da54b61878754255ec94b65b0269b145f9233ecd30996184b195ca0",
+    "exit_code": 0
+  }
+}

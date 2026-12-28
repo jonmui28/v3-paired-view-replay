@@ -1,0 +1,22 @@
+{
+  "job": "196824",
+  "files": {
+    "locked.npz": "0f04bd2fba5e94174d395af98950d5dca4b2a2bc75a5b27d182428f40be708d2",
+    "iterations.json": "338b2f5e72191e9ef1fa39666c144f6db84e5ebf4053310a95814dd860cd5361"
+  },
+  "config": {
+    "base": {
+      "image": "pca",
+      "trace": "raw",
+      "trace_weight": 1,
+      "fusion": "concat"
+    },
+    "winner": {
+      "image": "spherical",
+      "trace": "raw",
+      "trace_weight": 2.0,
+      "fusion": "concat"
+    }
+  },
+  "views": "02430c6fcef3d4cb3fdb84f8570c302d4840629f9021f56b29bd59e766be32a7"
+}
