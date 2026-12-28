@@ -2,6 +2,8 @@
 
 [Seven-page PDF](MNIST-comparison.pdf) · [All 10 high-resolution PNGs and CSV tables](MNIST-figures.zip) · [Prompt experiment](../STUDY.md) · [PIMA paper, pp. 6–8](https://arxiv.org/pdf/2202.03242#page=6)
 
+**[PIMA and v3 side by side](paired/PIMA-v3-side-by-side.pdf)** · [Read the seven comparisons](paired/README.md) · [Download the paired PNGs](paired/PIMA-v3-panels.zip)
+
 This packet follows the image and trace benchmark in Section 3.1. The main v3 example is the agent asked to avoid PCA. It had the highest average joint accuracy among the three selected methods. All plots marked start 0 use the first restart consistently, including when its performance is below average. All reported v3 accuracy values outside the follow-up sweep come from the archived group assignments. Matching assigns a distinct digit to each cluster to maximize test agreement separately for each input condition and restart.
 
 | PIMA panel | v3 comparison | How to read it |
