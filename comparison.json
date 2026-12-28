@@ -1,0 +1,108 @@
+{
+  "quiet_paired_both": {
+    "statistic": "mean",
+    "reference": {
+      "mean": 0.9674,
+      "max": 1.0,
+      "sd": 0.0472
+    },
+    "independent": {
+      "mean": 0.8523400000000001,
+      "sd": 0.08491648446169528,
+      "max": 0.9585,
+      "ci95": [
+        0.8001435,
+        0.9013042499999997
+      ]
+    },
+    "delta_pp": -11.505999999999993,
+    "sensitivity_delta_pp": -11.331000000000003
+  },
+  "quiet_paired_image": {
+    "statistic": "max",
+    "reference": {
+      "max": 0.7962
+    },
+    "independent": {
+      "mean": 0.71204,
+      "sd": 0.0718754354576181,
+      "max": 0.8024,
+      "ci95": [
+        0.6694355000000001,
+        0.7525424999999999
+      ]
+    },
+    "delta_pp": 0.6199999999999983,
+    "sensitivity_delta_pp": 0.6000000000000005
+  },
+  "quiet_paired_trace": {
+    "statistic": "max",
+    "reference": {
+      "max": 0.9998
+    },
+    "independent": {
+      "mean": 0.91354,
+      "sd": 0.07311106011480828,
+      "max": 1.0,
+      "ci95": [
+        0.8687887500000001,
+        0.9546967499999998
+      ]
+    },
+    "delta_pp": 0.019999999999997797,
+    "sensitivity_delta_pp": 0.019999999999997797
+  },
+  "noisy_paired_both": {
+    "statistic": "mean",
+    "reference": {
+      "mean": 0.9315,
+      "max": 0.9853,
+      "sd": 0.0707
+    },
+    "independent": {
+      "mean": 0.88604,
+      "sd": 0.06861459514321036,
+      "max": 0.9508,
+      "ci95": [
+        0.8473512499999999,
+        0.9255604999999999
+      ]
+    },
+    "delta_pp": -4.545999999999994,
+    "sensitivity_delta_pp": -10.929000000000011
+  },
+  "noisy_paired_image": {
+    "statistic": "max",
+    "reference": {
+      "max": 0.8485
+    },
+    "independent": {
+      "mean": 0.74861,
+      "sd": 0.05551098890209836,
+      "max": 0.8008,
+      "ci95": [
+        0.717469,
+        0.7800232500000001
+      ]
+    },
+    "delta_pp": -4.770000000000008,
+    "sensitivity_delta_pp": -4.810000000000003
+  },
+  "noisy_paired_trace": {
+    "statistic": "max",
+    "reference": {
+      "max": 0.7833
+    },
+    "independent": {
+      "mean": 0.86517,
+      "sd": 0.0826535749042015,
+      "max": 0.9424,
+      "ci95": [
+        0.8177277500000001,
+        0.9130832499999999
+      ]
+    },
+    "delta_pp": 15.910000000000002,
+    "sensitivity_delta_pp": 20.79
+  }
+}

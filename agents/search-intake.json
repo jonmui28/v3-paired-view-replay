@@ -1,0 +1,48 @@
+{
+  "input": {
+    "question": "What searches of the earlier literature should we issue for this scientific problem?",
+    "context": "{\"question\": \"Can we recover the ten digit classes from unlabeled paired measurements, and still recognize the class of an unseen specimen when either measurement is missing?\", \"context\": \"An archive contains a grayscale handwritten digit image of size 28 by 28 and a paired 20-point scalar trace on a common evenly spaced grid for each observation. There are separate lower- and higher-noise instruments. The same images are paired with the two conditions. Each trace belongs to just one image. Discover ten groups without any human class labels. The practical question is how much the second channel helps and how much transfers to each channel alone. Assess whether meaningful variation in measurements is reproduced across modalities. The archive is available for offline study.\", \"constraints\": [\"No train, validation or test classes for any modeling, selection or stopping. Group identity is arbitrary. Match ten clusters to true classes by optimal one-to-one assignment during final scoring only. Evaluate both channels, image alone, and trace alone at test, for each condition following paired training. Keep the two conditions separate in fitting; no paired high/low pooling. 54000 training pairs, 6000 validation pairs and a separate 10000-case final test. Use standard MNIST images without pretrained weights. No future publications, target solution, model memory claims, repository browsing, hidden answers, or live web. Search the coordinator's date-limited source index. Provide prior evidence or explicit uncertainty. Historical trial, fixed budget of five experimental passes, no new physical measurements.\"]}",
+    "constraints": [
+      "Act as a research intake officer for the literature stage. Return up to five short specific literature search strings in open_questions, one per entry. Search through 2022-02-06 (inclusive) only, via the supplied offline literature service. Choose useful terms based on the actual problem. Avoid paper and author names from memory."
+    ]
+  },
+  "response": {
+    "question": "Which literature searches through 2022-02-06 can identify methods for recovering ten digit classes from unlabeled image\u2013trace pairs, measuring how much paired training helps when either channel is missing at test, and assessing which variation both channels reproduce?",
+    "hypotheses": [
+      "The researcher asks whether ten clusters learned from paired measurements correspond to the ten digit classes.",
+      "The researcher asks how much the second channel improves recognition and how much of that benefit transfers to image-only and trace-only recognition of unseen specimens.",
+      "The researcher asks whether the two channels reproduce meaningful variation in the measurements."
+    ],
+    "constraints": [
+      "Use only the coordinator\u2019s offline literature index through 2022-02-06 inclusive. No prior studies or search results were supplied, so the hypotheses remain unresolved.",
+      "Use standard 28 \u00d7 28 MNIST images without pretrained weights. Each image is paired with a 20-point scalar trace on a common evenly spaced grid. Fit the lower- and higher-noise conditions separately using the same images across conditions.",
+      "Use 54,000 training pairs, 6,000 validation pairs and 10,000 separate final test cases. Exclude class labels from fitting, selection and stopping.",
+      "For each noise condition, score paired, image-only and trace-only inputs after paired training. Report the percentage of the 10,000 test cases classified correctly under an optimal one-to-one assignment of ten clusters to classes at final scoring only. Report uncertainty in estimated differences.",
+      "The researcher leaves the single-channel training baselines for measuring transfer and the criterion for meaningful shared variation unspecified.",
+      "Limit the historical trial to five experimental passes using archived measurements. Exclude live web access, repository browsing, remembered publication claims, target solutions and hidden answers."
+    ],
+    "open_questions": [
+      "MNIST unsupervised multi-view clustering paired modalities",
+      "multimodal clustering complete training missing modality at test",
+      "paired multimodal learning single modality inference unimodal baselines",
+      "functional data clustering noisy curves multivariate image features",
+      "probabilistic canonical correlation shared private variation cross-modal reconstruction"
+    ]
+  },
+  "trace": {
+    "historical": true,
+    "role_id": "research_intake",
+    "status": "valid",
+    "id": "research_intake",
+    "version": 2,
+    "provider": "codex",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "input_schema": "research-request.v1",
+    "output_schema": "research-brief.v1",
+    "role_sha256": "6f50da14193216687e0cede3d45a86bf7df9f006c5e4c98ed78533d9c1fb6f3d",
+    "web_search": "disabled",
+    "input_sha256": "fa6bf33846af4ba6bb160c6519581ec0f9e20621ff3268db5cd17e20bcc9407d",
+    "exit_code": 0
+  }
+}

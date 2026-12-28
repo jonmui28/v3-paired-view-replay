@@ -1,0 +1,1648 @@
+{
+  "input": {
+    "snapshot": {
+      "schema_version": 1,
+      "source": "replay",
+      "question": "Can we recover the ten digit classes from unlabeled paired measurements, and still recognize the class of an unseen specimen when either measurement is missing?",
+      "remaining_measurements": 0,
+      "evidence": [
+        {
+          "id": "base",
+          "kind": "comparison",
+          "details": {
+            "single_image": {
+              "mean": 0.55241,
+              "max": 0.6035,
+              "sd": 0.0326043,
+              "interval": [
+                0.533168,
+                0.5730763
+              ]
+            },
+            "quiet_single": {
+              "mean": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "interval": [
+                1.0,
+                1.0
+              ]
+            },
+            "quiet_paired_image": {
+              "mean": 0.71204,
+              "max": 0.8024,
+              "sd": 0.0718754,
+              "interval": [
+                0.6694355,
+                0.7525425
+              ]
+            },
+            "quiet_paired_trace": {
+              "mean": 0.91354,
+              "max": 1.0,
+              "sd": 0.0731111,
+              "interval": [
+                0.8687888,
+                0.9546967
+              ]
+            },
+            "quiet_paired_both": {
+              "mean": 0.85234,
+              "max": 0.9585,
+              "sd": 0.0849165,
+              "interval": [
+                0.8001435,
+                0.9013042
+              ]
+            },
+            "quiet_shuffled_image": {
+              "mean": 0.42695,
+              "max": 0.4826,
+              "sd": 0.035335,
+              "interval": [
+                0.406429,
+                0.4495847
+              ]
+            },
+            "quiet_shuffled_trace": {
+              "mean": 0.87567,
+              "max": 1.0,
+              "sd": 0.0689618,
+              "interval": [
+                0.834169,
+                0.9159577
+              ]
+            },
+            "quiet_shuffled_both": {
+              "mean": 0.631,
+              "max": 0.6686,
+              "sd": 0.0304052,
+              "interval": [
+                0.6126097,
+                0.6488805
+              ]
+            },
+            "noisy_single": {
+              "mean": 0.89616,
+              "max": 0.943,
+              "sd": 0.0752934,
+              "interval": [
+                0.8503645,
+                0.9389825
+              ]
+            },
+            "noisy_paired_image": {
+              "mean": 0.74861,
+              "max": 0.8008,
+              "sd": 0.055511,
+              "interval": [
+                0.717469,
+                0.7800233
+              ]
+            },
+            "noisy_paired_trace": {
+              "mean": 0.86517,
+              "max": 0.9424,
+              "sd": 0.0826536,
+              "interval": [
+                0.8177278,
+                0.9130832
+              ]
+            },
+            "noisy_paired_both": {
+              "mean": 0.88604,
+              "max": 0.9508,
+              "sd": 0.0686146,
+              "interval": [
+                0.8473512,
+                0.9255605
+              ]
+            },
+            "noisy_shuffled_image": {
+              "mean": 0.44372,
+              "max": 0.4968,
+              "sd": 0.0315612,
+              "interval": [
+                0.424787,
+                0.463801
+              ]
+            },
+            "noisy_shuffled_trace": {
+              "mean": 0.75161,
+              "max": 0.8271,
+              "sd": 0.0588927,
+              "interval": [
+                0.7168045,
+                0.7853108
+              ]
+            },
+            "noisy_shuffled_both": {
+              "mean": 0.59624,
+              "max": 0.6934,
+              "sd": 0.051924,
+              "interval": [
+                0.5673227,
+                0.6278953
+              ]
+            },
+            "quiet_paired_both_minus_shuffled": {
+              "mean": 0.22134,
+              "max": 0.3332,
+              "sd": 0.0775097,
+              "interval": [
+                0.174399,
+                0.2648425
+              ]
+            },
+            "quiet_paired_image_minus_shuffled": {
+              "mean": 0.28509,
+              "max": 0.4051,
+              "sd": 0.0905322,
+              "interval": [
+                0.2322495,
+                0.335918
+              ]
+            },
+            "quiet_paired_trace_minus_shuffled": {
+              "mean": 0.03787,
+              "max": 0.1813,
+              "sd": 0.1069856,
+              "interval": [
+                -0.0224923,
+                0.0994107
+              ]
+            },
+            "quiet_paired_image_minus_single": {
+              "mean": 0.15963,
+              "max": 0.2858,
+              "sd": 0.0805591,
+              "interval": [
+                0.1140933,
+                0.2065905
+              ]
+            },
+            "quiet_paired_both_minus_image": {
+              "mean": 0.1403,
+              "max": 0.1563,
+              "sd": 0.0135308,
+              "interval": [
+                0.1293498,
+                0.1508703
+              ]
+            },
+            "quiet_paired_image_fixed": {
+              "mean": 0.70269,
+              "max": 0.8024,
+              "sd": 0.0802103,
+              "interval": [
+                0.6550465,
+                0.7484612
+              ]
+            },
+            "quiet_shuffled_image_fixed": {
+              "mean": 0.23173,
+              "max": 0.3908,
+              "sd": 0.1031931,
+              "interval": [
+                0.175188,
+                0.2938422
+              ]
+            },
+            "quiet_paired_gap_image": {
+              "mean": 0.00935,
+              "max": 0.0262,
+              "sd": 0.0092346,
+              "interval": [
+                0.0,
+                0.0148508
+              ]
+            },
+            "quiet_paired_trace_minus_single": {
+              "mean": -0.08646,
+              "max": 0.0,
+              "sd": 0.0731111,
+              "interval": [
+                -0.1312113,
+                -0.0453033
+              ]
+            },
+            "quiet_paired_both_minus_trace": {
+              "mean": -0.0612,
+              "max": -0.0415,
+              "sd": 0.0136827,
+              "interval": [
+                -0.0702902,
+                -0.0521992
+              ]
+            },
+            "quiet_paired_trace_fixed": {
+              "mean": 0.85467,
+              "max": 1.0,
+              "sd": 0.101914,
+              "interval": [
+                0.799674,
+                0.9179525
+              ]
+            },
+            "quiet_shuffled_trace_fixed": {
+              "mean": 0.3055,
+              "max": 0.5003,
+              "sd": 0.1068937,
+              "interval": [
+                0.2388195,
+                0.3702667
+              ]
+            },
+            "quiet_paired_gap_trace": {
+              "mean": 0.05887,
+              "max": 0.0995,
+              "sd": 0.0477594,
+              "interval": [
+                0.0305065,
+                0.0869162
+              ]
+            },
+            "quiet_paired_agreement": {
+              "mean": 0.74028,
+              "max": 0.8024,
+              "sd": 0.0448789,
+              "interval": [
+                0.7138348,
+                0.768252
+              ]
+            },
+            "quiet_paired_i2t": {
+              "mean": 0.5532685,
+              "max": 0.5536983,
+              "sd": 0.0003008,
+              "interval": [
+                0.5411771,
+                0.5651498
+              ]
+            },
+            "quiet_paired_t2i": {
+              "mean": 0.0411093,
+              "max": 0.0411235,
+              "sd": 6.6e-06,
+              "interval": [
+                0.0393901,
+                0.0427977
+              ]
+            },
+            "quiet_shuffled_agreement": {
+              "mean": 0.06803,
+              "max": 0.0926,
+              "sd": 0.0199909,
+              "interval": [
+                0.0557488,
+                0.079233
+              ]
+            },
+            "quiet_shuffled_i2t": {
+              "mean": -0.000863,
+              "max": 0.0064184,
+              "sd": 0.0050044,
+              "interval": [
+                -0.0036966,
+                0.0021585
+              ]
+            },
+            "quiet_shuffled_t2i": {
+              "mean": -0.0001119,
+              "max": 0.0004142,
+              "sd": 0.0004464,
+              "interval": [
+                -0.0003755,
+                0.0001368
+              ]
+            },
+            "quiet_paired_i2t_minus_shuffled": {
+              "mean": 0.5541315,
+              "max": 0.5625806,
+              "sd": 0.0049341,
+              "interval": [
+                0.541631,
+                0.5663601
+              ]
+            },
+            "quiet_paired_t2i_minus_shuffled": {
+              "mean": 0.0412212,
+              "max": 0.0422027,
+              "sd": 0.0004446,
+              "interval": [
+                0.0394639,
+                0.0429102
+              ]
+            },
+            "noisy_paired_both_minus_shuffled": {
+              "mean": 0.2898,
+              "max": 0.4128,
+              "sd": 0.059352,
+              "interval": [
+                0.2577372,
+                0.326005
+              ]
+            },
+            "noisy_paired_image_minus_shuffled": {
+              "mean": 0.30489,
+              "max": 0.4099,
+              "sd": 0.0802434,
+              "interval": [
+                0.2586482,
+                0.3497042
+              ]
+            },
+            "noisy_paired_trace_minus_shuffled": {
+              "mean": 0.11356,
+              "max": 0.2701,
+              "sd": 0.1057494,
+              "interval": [
+                0.0538717,
+                0.1733995
+              ]
+            },
+            "noisy_paired_image_minus_single": {
+              "mean": 0.1962,
+              "max": 0.2842,
+              "sd": 0.0611991,
+              "interval": [
+                0.1601965,
+                0.2301427
+              ]
+            },
+            "noisy_paired_both_minus_image": {
+              "mean": 0.13743,
+              "max": 0.1502,
+              "sd": 0.0149895,
+              "interval": [
+                0.1270897,
+                0.1479615
+              ]
+            },
+            "noisy_paired_image_fixed": {
+              "mean": 0.74713,
+              "max": 0.8008,
+              "sd": 0.0575607,
+              "interval": [
+                0.714054,
+                0.7793822
+              ]
+            },
+            "noisy_shuffled_image_fixed": {
+              "mean": 0.27312,
+              "max": 0.4326,
+              "sd": 0.1178394,
+              "interval": [
+                0.2014267,
+                0.341937
+              ]
+            },
+            "noisy_paired_gap_image": {
+              "mean": 0.00148,
+              "max": 0.0148,
+              "sd": 0.0046802,
+              "interval": [
+                0.0,
+                0.005762
+              ]
+            },
+            "noisy_paired_trace_minus_single": {
+              "mean": -0.03099,
+              "max": 0.1345,
+              "sd": 0.0970896,
+              "interval": [
+                -0.090155,
+                0.0219962
+              ]
+            },
+            "noisy_paired_both_minus_trace": {
+              "mean": 0.02087,
+              "max": 0.0591,
+              "sd": 0.0203222,
+              "interval": [
+                0.0087377,
+                0.0350705
+              ]
+            },
+            "noisy_paired_trace_fixed": {
+              "mean": 0.85385,
+              "max": 0.9424,
+              "sd": 0.0962249,
+              "interval": [
+                0.7957175,
+                0.9091128
+              ]
+            },
+            "noisy_shuffled_trace_fixed": {
+              "mean": 0.27799,
+              "max": 0.4481,
+              "sd": 0.0945958,
+              "interval": [
+                0.227606,
+                0.3404915
+              ]
+            },
+            "noisy_paired_gap_trace": {
+              "mean": 0.01132,
+              "max": 0.0648,
+              "sd": 0.0215515,
+              "interval": [
+                0.001188,
+                0.0316367
+              ]
+            },
+            "noisy_paired_agreement": {
+              "mean": 0.70472,
+              "max": 0.7571,
+              "sd": 0.0609426,
+              "interval": [
+                0.668409,
+                0.7386382
+              ]
+            },
+            "noisy_paired_i2t": {
+              "mean": 0.473762,
+              "max": 0.4741147,
+              "sd": 0.0002581,
+              "interval": [
+                0.4625515,
+                0.4846778
+              ]
+            },
+            "noisy_paired_t2i": {
+              "mean": 0.0405878,
+              "max": 0.0406028,
+              "sd": 6.7e-06,
+              "interval": [
+                0.0388873,
+                0.04228
+              ]
+            },
+            "noisy_shuffled_agreement": {
+              "mean": 0.0795,
+              "max": 0.1989,
+              "sd": 0.0472749,
+              "interval": [
+                0.0558882,
+                0.10939
+              ]
+            },
+            "noisy_shuffled_i2t": {
+              "mean": -0.0004883,
+              "max": 0.0067347,
+              "sd": 0.0045653,
+              "interval": [
+                -0.0030671,
+                0.0022829
+              ]
+            },
+            "noisy_shuffled_t2i": {
+              "mean": -0.0003097,
+              "max": 0.0002728,
+              "sd": 0.0004417,
+              "interval": [
+                -0.0005866,
+                -4.88e-05
+              ]
+            },
+            "noisy_paired_i2t_minus_shuffled": {
+              "mean": 0.4742503,
+              "max": 0.4814139,
+              "sd": 0.004509,
+              "interval": [
+                0.4627118,
+                0.4853913
+              ]
+            },
+            "noisy_paired_t2i_minus_shuffled": {
+              "mean": 0.0408975,
+              "max": 0.0418754,
+              "sd": 0.0004396,
+              "interval": [
+                0.0391631,
+                0.0425245
+              ]
+            },
+            "primary_paired": {
+              "mean": 0.8296233,
+              "max": 0.9090833,
+              "sd": 0.0595044,
+              "interval": [
+                0.7966075,
+                0.8626289
+              ]
+            },
+            "primary_shuffled": {
+              "mean": 0.620865,
+              "max": 0.6502,
+              "sd": 0.016359,
+              "interval": [
+                0.6106393,
+                0.6316116
+              ]
+            },
+            "primary_delta": {
+              "mean": 0.2087583,
+              "max": 0.29735,
+              "sd": 0.0663236,
+              "interval": [
+                0.1721436,
+                0.2462503
+              ]
+            }
+          }
+        },
+        {
+          "id": "sensitivity",
+          "kind": "comparison",
+          "details": {
+            "single_image": {
+              "mean": 0.55241,
+              "max": 0.6035,
+              "sd": 0.0326043,
+              "interval": [
+                0.533168,
+                0.5730763
+              ]
+            },
+            "quiet_sd_single": {
+              "mean": 1.0,
+              "max": 1.0,
+              "sd": 0.0,
+              "interval": [
+                1.0,
+                1.0
+              ]
+            },
+            "quiet_sd_paired_image": {
+              "mean": 0.71454,
+              "max": 0.8022,
+              "sd": 0.0472144,
+              "interval": [
+                0.6895577,
+                0.743912
+              ]
+            },
+            "quiet_sd_paired_trace": {
+              "mean": 0.91746,
+              "max": 1.0,
+              "sd": 0.044666,
+              "interval": [
+                0.8944172,
+                0.9462637
+              ]
+            },
+            "quiet_sd_paired_both": {
+              "mean": 0.85409,
+              "max": 0.9592,
+              "sd": 0.0555635,
+              "interval": [
+                0.82662,
+                0.8913505
+              ]
+            },
+            "quiet_sd_shuffled_image": {
+              "mean": 0.44374,
+              "max": 0.4811,
+              "sd": 0.0239256,
+              "interval": [
+                0.4285867,
+                0.4596105
+              ]
+            },
+            "quiet_sd_shuffled_trace": {
+              "mean": 0.88479,
+              "max": 1.0,
+              "sd": 0.0887964,
+              "interval": [
+                0.8334,
+                0.9326708
+              ]
+            },
+            "quiet_sd_shuffled_both": {
+              "mean": 0.63003,
+              "max": 0.67,
+              "sd": 0.0253192,
+              "interval": [
+                0.6141792,
+                0.6456523
+              ]
+            },
+            "noisy_sd_single": {
+              "mean": 0.90279,
+              "max": 0.9918,
+              "sd": 0.0768257,
+              "interval": [
+                0.8583097,
+                0.9484705
+              ]
+            },
+            "noisy_sd_paired_image": {
+              "mean": 0.70075,
+              "max": 0.8004,
+              "sd": 0.049598,
+              "interval": [
+                0.671024,
+                0.731246
+              ]
+            },
+            "noisy_sd_paired_trace": {
+              "mean": 0.82833,
+              "max": 0.9912,
+              "sd": 0.0643487,
+              "interval": [
+                0.7959797,
+                0.8714403
+              ]
+            },
+            "noisy_sd_paired_both": {
+              "mean": 0.82221,
+              "max": 0.9547,
+              "sd": 0.0675982,
+              "interval": [
+                0.7801183,
+                0.8630605
+              ]
+            },
+            "noisy_sd_shuffled_image": {
+              "mean": 0.4423,
+              "max": 0.5051,
+              "sd": 0.0414126,
+              "interval": [
+                0.419298,
+                0.4679835
+              ]
+            },
+            "noisy_sd_shuffled_trace": {
+              "mean": 0.76208,
+              "max": 0.8986,
+              "sd": 0.0806772,
+              "interval": [
+                0.716078,
+                0.810249
+              ]
+            },
+            "noisy_sd_shuffled_both": {
+              "mean": 0.62035,
+              "max": 0.667,
+              "sd": 0.0357865,
+              "interval": [
+                0.5969175,
+                0.6408603
+              ]
+            },
+            "quiet_sd_paired_both_minus_shuffled": {
+              "mean": 0.22406,
+              "max": 0.3664,
+              "sd": 0.0711651,
+              "interval": [
+                0.1862292,
+                0.2683625
+              ]
+            },
+            "quiet_sd_paired_image_minus_shuffled": {
+              "mean": 0.2708,
+              "max": 0.375,
+              "sd": 0.0585117,
+              "interval": [
+                0.2385452,
+                0.3055428
+              ]
+            },
+            "quiet_sd_paired_trace_minus_shuffled": {
+              "mean": 0.03267,
+              "max": 0.1062,
+              "sd": 0.0816388,
+              "interval": [
+                -0.015832,
+                0.077777
+              ]
+            },
+            "quiet_sd_paired_image_minus_single": {
+              "mean": 0.16213,
+              "max": 0.2856,
+              "sd": 0.067941,
+              "interval": [
+                0.1248288,
+                0.2029967
+              ]
+            },
+            "quiet_sd_paired_both_minus_image": {
+              "mean": 0.13955,
+              "max": 0.1574,
+              "sd": 0.0114053,
+              "interval": [
+                0.1300093,
+                0.148711
+              ]
+            },
+            "quiet_sd_paired_image_fixed": {
+              "mean": 0.70786,
+              "max": 0.8022,
+              "sd": 0.0521076,
+              "interval": [
+                0.6814777,
+                0.7413462
+              ]
+            },
+            "quiet_sd_shuffled_image_fixed": {
+              "mean": 0.24634,
+              "max": 0.4236,
+              "sd": 0.094049,
+              "interval": [
+                0.1977875,
+                0.307281
+              ]
+            },
+            "quiet_sd_paired_gap_image": {
+              "mean": 0.00668,
+              "max": 0.0155,
+              "sd": 0.0074103,
+              "interval": [
+                0.0,
+                0.0113903
+              ]
+            },
+            "quiet_sd_paired_trace_minus_single": {
+              "mean": -0.08254,
+              "max": 0.0,
+              "sd": 0.044666,
+              "interval": [
+                -0.1055828,
+                -0.0537363
+              ]
+            },
+            "quiet_sd_paired_both_minus_trace": {
+              "mean": -0.06337,
+              "max": -0.0408,
+              "sd": 0.0143045,
+              "interval": [
+                -0.0720505,
+                -0.0542175
+              ]
+            },
+            "quiet_sd_paired_trace_fixed": {
+              "mean": 0.85695,
+              "max": 1.0,
+              "sd": 0.083125,
+              "interval": [
+                0.8143995,
+                0.912454
+              ]
+            },
+            "quiet_sd_shuffled_trace_fixed": {
+              "mean": 0.38302,
+              "max": 0.6114,
+              "sd": 0.1485634,
+              "interval": [
+                0.3013555,
+                0.4690215
+              ]
+            },
+            "quiet_sd_paired_gap_trace": {
+              "mean": 0.06051,
+              "max": 0.1135,
+              "sd": 0.047088,
+              "interval": [
+                0.02294,
+                0.0852605
+              ]
+            },
+            "quiet_sd_paired_agreement": {
+              "mean": 0.74164,
+              "max": 0.8022,
+              "sd": 0.0331388,
+              "interval": [
+                0.7230688,
+                0.7624935
+              ]
+            },
+            "quiet_sd_paired_i2t": {
+              "mean": 0.5550985,
+              "max": 0.5555301,
+              "sd": 0.0003011,
+              "interval": [
+                0.5430301,
+                0.5670915
+              ]
+            },
+            "quiet_sd_paired_t2i": {
+              "mean": 0.0410958,
+              "max": 0.0411103,
+              "sd": 6.6e-06,
+              "interval": [
+                0.0393745,
+                0.0427866
+              ]
+            },
+            "quiet_sd_shuffled_agreement": {
+              "mean": 0.09691,
+              "max": 0.2043,
+              "sd": 0.0593977,
+              "interval": [
+                0.0637888,
+                0.1324145
+              ]
+            },
+            "quiet_sd_shuffled_i2t": {
+              "mean": -0.0008424,
+              "max": 0.0064843,
+              "sd": 0.0049975,
+              "interval": [
+                -0.0036732,
+                0.0021804
+              ]
+            },
+            "quiet_sd_shuffled_t2i": {
+              "mean": -9.65e-05,
+              "max": 0.0004293,
+              "sd": 0.0004428,
+              "interval": [
+                -0.00036,
+                0.0001518
+              ]
+            },
+            "quiet_sd_paired_i2t_minus_shuffled": {
+              "mean": 0.5559409,
+              "max": 0.5642935,
+              "sd": 0.0049286,
+              "interval": [
+                0.5434654,
+                0.5681425
+              ]
+            },
+            "quiet_sd_paired_t2i_minus_shuffled": {
+              "mean": 0.0411923,
+              "max": 0.0421748,
+              "sd": 0.000441,
+              "interval": [
+                0.039428,
+                0.0428741
+              ]
+            },
+            "noisy_sd_paired_both_minus_shuffled": {
+              "mean": 0.20186,
+              "max": 0.3116,
+              "sd": 0.0657439,
+              "interval": [
+                0.1634865,
+                0.2408655
+              ]
+            },
+            "noisy_sd_paired_image_minus_shuffled": {
+              "mean": 0.25845,
+              "max": 0.3258,
+              "sd": 0.0539998,
+              "interval": [
+                0.2253725,
+                0.2878137
+              ]
+            },
+            "noisy_sd_paired_trace_minus_shuffled": {
+              "mean": 0.06625,
+              "max": 0.2401,
+              "sd": 0.1066407,
+              "interval": [
+                0.0059463,
+                0.1311617
+              ]
+            },
+            "noisy_sd_paired_image_minus_single": {
+              "mean": 0.14834,
+              "max": 0.2716,
+              "sd": 0.0710205,
+              "interval": [
+                0.1045887,
+                0.1877757
+              ]
+            },
+            "noisy_sd_paired_both_minus_image": {
+              "mean": 0.12146,
+              "max": 0.1543,
+              "sd": 0.0201747,
+              "interval": [
+                0.108009,
+                0.1336912
+              ]
+            },
+            "noisy_sd_paired_image_fixed": {
+              "mean": 0.70002,
+              "max": 0.8004,
+              "sd": 0.0496883,
+              "interval": [
+                0.6628885,
+                0.7304005
+              ]
+            },
+            "noisy_sd_shuffled_image_fixed": {
+              "mean": 0.27897,
+              "max": 0.3735,
+              "sd": 0.0759261,
+              "interval": [
+                0.2330787,
+                0.3234107
+              ]
+            },
+            "noisy_sd_paired_gap_image": {
+              "mean": 0.00073,
+              "max": 0.0028,
+              "sd": 0.0011643,
+              "interval": [
+                0.0,
+                0.0116405
+              ]
+            },
+            "noisy_sd_paired_trace_minus_single": {
+              "mean": -0.07446,
+              "max": 0.1547,
+              "sd": 0.1169257,
+              "interval": [
+                -0.1411047,
+                -0.003256
+              ]
+            },
+            "noisy_sd_paired_both_minus_trace": {
+              "mean": -0.00612,
+              "max": 0.0118,
+              "sd": 0.0235104,
+              "interval": [
+                -0.0225128,
+                0.00689
+              ]
+            },
+            "noisy_sd_paired_trace_fixed": {
+              "mean": 0.80455,
+              "max": 0.9912,
+              "sd": 0.0849615,
+              "interval": [
+                0.75776,
+                0.8569382
+              ]
+            },
+            "noisy_sd_shuffled_trace_fixed": {
+              "mean": 0.26296,
+              "max": 0.5223,
+              "sd": 0.1111246,
+              "interval": [
+                0.2006685,
+                0.3281337
+              ]
+            },
+            "noisy_sd_paired_gap_trace": {
+              "mean": 0.02378,
+              "max": 0.0733,
+              "sd": 0.030319,
+              "interval": [
+                0.0058797,
+                0.0459903
+              ]
+            },
+            "noisy_sd_paired_agreement": {
+              "mean": 0.68204,
+              "max": 0.7937,
+              "sd": 0.0538183,
+              "interval": [
+                0.650846,
+                0.7157325
+              ]
+            },
+            "noisy_sd_paired_i2t": {
+              "mean": 0.51132,
+              "max": 0.5117057,
+              "sd": 0.0002781,
+              "interval": [
+                0.4995934,
+                0.5228029
+              ]
+            },
+            "noisy_sd_paired_t2i": {
+              "mean": 0.0407785,
+              "max": 0.0407934,
+              "sd": 6.7e-06,
+              "interval": [
+                0.0390552,
+                0.0424576
+              ]
+            },
+            "noisy_sd_shuffled_agreement": {
+              "mean": 0.06783,
+              "max": 0.1357,
+              "sd": 0.0275495,
+              "interval": [
+                0.05351,
+                0.0861247
+              ]
+            },
+            "noisy_sd_shuffled_i2t": {
+              "mean": -0.0005836,
+              "max": 0.0069062,
+              "sd": 0.0048285,
+              "interval": [
+                -0.0033269,
+                0.0023223
+              ]
+            },
+            "noisy_sd_shuffled_t2i": {
+              "mean": -0.0002757,
+              "max": 0.0002909,
+              "sd": 0.0004386,
+              "interval": [
+                -0.0005454,
+                -1.99e-05
+              ]
+            },
+            "noisy_sd_paired_i2t_minus_shuffled": {
+              "mean": 0.5119036,
+              "max": 0.5196211,
+              "sd": 0.0047672,
+              "interval": [
+                0.4998174,
+                0.5234853
+              ]
+            },
+            "noisy_sd_paired_t2i_minus_shuffled": {
+              "mean": 0.0410542,
+              "max": 0.0420297,
+              "sd": 0.0004365,
+              "interval": [
+                0.0393043,
+                0.0426979
+              ]
+            },
+            "scale_sensitivity_paired": {
+              "mean": 0.80623,
+              "max": 0.8657333,
+              "sd": 0.0387452,
+              "interval": [
+                0.7837811,
+                0.8285484
+              ]
+            },
+            "scale_sensitivity_shuffled": {
+              "mean": 0.6305483,
+              "max": 0.6632167,
+              "sd": 0.0197527,
+              "interval": [
+                0.6186829,
+                0.6428387
+              ]
+            },
+            "scale_sensitivity_delta": {
+              "mean": 0.1756817,
+              "max": 0.2425667,
+              "sd": 0.0425917,
+              "interval": [
+                0.1530507,
+                0.2017524
+              ]
+            }
+          }
+        },
+        {
+          "id": "integrity",
+          "kind": "diagnostic",
+          "details": {
+            "archive": "Synthetic pairing of MNIST with another measurement. Blinded audit AFTER freezing the role design confirms that the second channel was fabricated from the numerical categories with added independent noise. This is a data provenance caveat. Model fitting never read any class vector. Fitting and optimal label assignment were separate jobs. Inputs were matched across ablations and conditions, test indices fixed. The two alternatives use the same standardized random perturbations at two different scales.",
+            "metrics": "Values except directional transfer are FRACTIONS with maximum, mean and sample SD on 10 restarts separately; CI from 2000 paired bootstrap draws over test specimens and seeds, conditional on one training set. Both means paired training + paired inference. Image and trace denote missing-input inference with paired training. Single means same-view clustering trained just on that modality. Fixed uses the paired test-to-class permutation for single-view predictions. i2t and t2i are variance explained by ridge on transformed retained spaces for image to trace and reverse. Values marked shuffled train with the pairing destroyed, intact test. Joint assignment is the mean of the two distances to a common center. A method reaching the cap may not have converged. No labels for tuning.",
+            "runs": [
+              {
+                "seed": "0",
+                "iteration_max": 92,
+                "iteration_limits": [],
+                "validation": {
+                  "single_image": 0.6594204122810902,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.6894324548484898,
+                  "quiet_paired_trace": 0.00932193935942858,
+                  "quiet_paired_both": 0.3652248735105505,
+                  "quiet_shuffled_image": 0.7921711105095203,
+                  "quiet_shuffled_trace": 0.03124427534383389,
+                  "quiet_shuffled_both": 0.4798020430879149,
+                  "noisy_single": 0.1508404407604439,
+                  "noisy_paired_image": 0.7003040981258415,
+                  "noisy_paired_trace": 0.15140358478048052,
+                  "noisy_paired_both": 0.4413887935669965,
+                  "noisy_shuffled_image": 0.7755395230199529,
+                  "noisy_shuffled_trace": 0.1596631088435452,
+                  "noisy_shuffled_both": 0.5343955292759945,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.68949846976661,
+                  "quiet_sd_paired_trace": 0.005909001640140076,
+                  "quiet_sd_paired_both": 0.36353278939027694,
+                  "quiet_sd_shuffled_image": 0.7932430994693338,
+                  "quiet_sd_shuffled_trace": 0.01895310185537019,
+                  "quiet_sd_shuffled_both": 0.46901588988586795,
+                  "noisy_sd_single": 0.08480428491074078,
+                  "noisy_sd_paired_image": 0.6850678375475542,
+                  "noisy_sd_paired_trace": 0.09709893781451467,
+                  "noisy_sd_paired_both": 0.40693381354189484,
+                  "noisy_sd_shuffled_image": 0.772089372636933,
+                  "noisy_sd_shuffled_trace": 0.0992280607503202,
+                  "noisy_sd_shuffled_both": 0.5171284962022015
+                }
+              },
+              {
+                "seed": "1",
+                "iteration_max": 64,
+                "iteration_limits": [],
+                "validation": {
+                  "single_image": 0.6674217403916277,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.6882889751365204,
+                  "quiet_paired_trace": 0.009979583230810784,
+                  "quiet_paired_both": 0.3681164084630903,
+                  "quiet_shuffled_image": 0.7905782966852539,
+                  "quiet_shuffled_trace": 0.029885796666685557,
+                  "quiet_shuffled_both": 0.4783905517349913,
+                  "noisy_single": 0.14771601965021072,
+                  "noisy_paired_image": 0.6925343088247897,
+                  "noisy_paired_trace": 0.1478084236975075,
+                  "noisy_paired_both": 0.43501529567482944,
+                  "noisy_shuffled_image": 0.7747884905650185,
+                  "noisy_shuffled_trace": 0.15778483618643732,
+                  "noisy_shuffled_both": 0.5545985095157656,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.7077533131683028,
+                  "quiet_sd_paired_trace": 0.006259512733148175,
+                  "quiet_sd_paired_both": 0.3720600865304256,
+                  "quiet_sd_shuffled_image": 0.7868078853862126,
+                  "quiet_sd_shuffled_trace": 0.018798706795498145,
+                  "quiet_sd_shuffled_both": 0.4803019814465299,
+                  "noisy_sd_single": 0.08033728210863444,
+                  "noisy_sd_paired_image": 0.6909850114188753,
+                  "noisy_sd_paired_trace": 0.09915178198563103,
+                  "noisy_sd_paired_both": 0.41382992032167887,
+                  "noisy_sd_shuffled_image": 0.7715783997393485,
+                  "noisy_sd_shuffled_trace": 0.0927222665480237,
+                  "noisy_sd_shuffled_both": 0.5123923324630562
+                }
+              },
+              {
+                "seed": "2",
+                "iteration_max": 78,
+                "iteration_limits": [],
+                "validation": {
+                  "single_image": 0.6594872987934853,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.701085614910411,
+                  "quiet_paired_trace": 0.015437829086591904,
+                  "quiet_paired_both": 0.375738674470833,
+                  "quiet_shuffled_image": 0.7757814111634196,
+                  "quiet_shuffled_trace": 0.02127935598116175,
+                  "quiet_shuffled_both": 0.4901197945056305,
+                  "noisy_single": 0.14771469557496797,
+                  "noisy_paired_image": 0.6889449305263788,
+                  "noisy_paired_trace": 0.15206004193565578,
+                  "noisy_paired_both": 0.4369689035678025,
+                  "noisy_shuffled_image": 0.7518589905696869,
+                  "noisy_shuffled_trace": 0.16467891448093114,
+                  "noisy_shuffled_both": 0.5574622077060711,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.6894677736325584,
+                  "quiet_sd_paired_trace": 0.0059112848294674575,
+                  "quiet_sd_paired_both": 0.36355301952738617,
+                  "quiet_sd_shuffled_image": 0.7870570937263435,
+                  "quiet_sd_shuffled_trace": 0.016279635361515575,
+                  "quiet_sd_shuffled_both": 0.48178904707419323,
+                  "noisy_sd_single": 0.08480089781068294,
+                  "noisy_sd_paired_image": 0.707426999828703,
+                  "noisy_sd_paired_trace": 0.0853912666549956,
+                  "noisy_sd_paired_both": 0.41160744754008877,
+                  "noisy_sd_shuffled_image": 0.7776186461008698,
+                  "noisy_sd_shuffled_trace": 0.09396184679717104,
+                  "noisy_sd_shuffled_both": 0.5256152604909433
+                }
+              },
+              {
+                "seed": "3",
+                "iteration_max": 100,
+                "iteration_limits": [
+                  "noisy_shuffled"
+                ],
+                "validation": {
+                  "single_image": 0.6596503383006717,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.696678393462986,
+                  "quiet_paired_trace": 0.009317343216366318,
+                  "quiet_paired_both": 0.36975523942603605,
+                  "quiet_shuffled_image": 0.7854019973156696,
+                  "quiet_shuffled_trace": 0.03361650102169613,
+                  "quiet_shuffled_both": 0.4846171516441871,
+                  "noisy_single": 0.1477167158388612,
+                  "noisy_paired_image": 0.6925811031165595,
+                  "noisy_paired_trace": 0.14780892280895058,
+                  "noisy_paired_both": 0.4350102891168711,
+                  "noisy_shuffled_image": 0.7581243177989969,
+                  "noisy_shuffled_trace": 0.16344505369145795,
+                  "noisy_shuffled_both": 0.5147659205865657,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.6901183312673156,
+                  "quiet_sd_paired_trace": 0.008169384347853687,
+                  "quiet_sd_paired_both": 0.36895814115972614,
+                  "quiet_sd_shuffled_image": 0.7973808409592836,
+                  "quiet_sd_shuffled_trace": 0.04594853428404019,
+                  "quiet_sd_shuffled_both": 0.4653409474214368,
+                  "noisy_sd_single": 0.08033711084617465,
+                  "noisy_sd_paired_image": 0.6842422879269909,
+                  "noisy_sd_paired_trace": 0.08665250724635204,
+                  "noisy_sd_paired_both": 0.40317041388310637,
+                  "noisy_sd_shuffled_image": 0.7732773967450124,
+                  "noisy_sd_shuffled_trace": 0.09383645245572476,
+                  "noisy_sd_shuffled_both": 0.5166659197759509
+                }
+              },
+              {
+                "seed": "4",
+                "iteration_max": 63,
+                "iteration_limits": [],
+                "validation": {
+                  "single_image": 0.6606072452882447,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.6894739448252161,
+                  "quiet_paired_trace": 0.009321836208984656,
+                  "quiet_paired_both": 0.3652425138553397,
+                  "quiet_shuffled_image": 0.7909982299564378,
+                  "quiet_shuffled_trace": 0.039224337279035404,
+                  "quiet_shuffled_both": 0.4820751694557095,
+                  "noisy_single": 0.14771563177926983,
+                  "noisy_paired_image": 0.6924957210059759,
+                  "noisy_paired_trace": 0.14780629294135403,
+                  "noisy_paired_both": 0.4350007377714696,
+                  "noisy_shuffled_image": 0.7913908960282143,
+                  "noisy_shuffled_trace": 0.15965508094595218,
+                  "noisy_shuffled_both": 0.518986885252068,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.6929690651883614,
+                  "quiet_sd_paired_trace": 0.0001575680608546991,
+                  "quiet_sd_paired_both": 0.3613185001474591,
+                  "quiet_sd_shuffled_image": 0.7727303951424983,
+                  "quiet_sd_shuffled_trace": 0.020325465019013996,
+                  "quiet_sd_shuffled_both": 0.47631584086716916,
+                  "noisy_sd_single": 0.08447870588083793,
+                  "noisy_sd_paired_image": 0.6872931450064824,
+                  "noisy_sd_paired_trace": 0.08659434798991075,
+                  "noisy_sd_paired_both": 0.40489526429243766,
+                  "noisy_sd_shuffled_image": 0.7753830991749359,
+                  "noisy_sd_shuffled_trace": 0.10429964923911776,
+                  "noisy_sd_shuffled_both": 0.5018577870841595
+                }
+              },
+              {
+                "seed": "5",
+                "iteration_max": 100,
+                "iteration_limits": [
+                  "noisy_shuffled",
+                  "quiet_sd_shuffled"
+                ],
+                "validation": {
+                  "single_image": 0.664085373303154,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.6927275019866999,
+                  "quiet_paired_trace": 0.0036039611533275847,
+                  "quiet_paired_both": 0.36292380141180014,
+                  "quiet_shuffled_image": 0.7898368455263156,
+                  "quiet_shuffled_trace": 0.04056945958245336,
+                  "quiet_shuffled_both": 0.46785580539564064,
+                  "noisy_single": 0.14771452814122477,
+                  "noisy_paired_image": 0.6907100267147995,
+                  "noisy_paired_trace": 0.15228917431642391,
+                  "noisy_paired_both": 0.4402405238779464,
+                  "noisy_shuffled_image": 0.7789361031235549,
+                  "noisy_shuffled_trace": 0.15780082268526474,
+                  "noisy_shuffled_both": 0.541915913926774,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.6844923769026363,
+                  "quiet_sd_paired_trace": 0.008339525490513165,
+                  "quiet_sd_paired_both": 0.36402301945808224,
+                  "quiet_sd_shuffled_image": 0.7525573221720229,
+                  "quiet_sd_shuffled_trace": 0.015827148885159303,
+                  "quiet_sd_shuffled_both": 0.4660901979527201,
+                  "noisy_sd_single": 0.08486848981455339,
+                  "noisy_sd_paired_image": 0.6924735783656643,
+                  "noisy_sd_paired_trace": 0.08047793452375535,
+                  "noisy_sd_paired_both": 0.4010059954680197,
+                  "noisy_sd_shuffled_image": 0.7660671792901712,
+                  "noisy_sd_shuffled_trace": 0.10908590701197901,
+                  "noisy_sd_shuffled_both": 0.4959707331914936
+                }
+              },
+              {
+                "seed": "6",
+                "iteration_max": 100,
+                "iteration_limits": [
+                  "single_image",
+                  "noisy_sd_shuffled"
+                ],
+                "validation": {
+                  "single_image": 0.6647724130742543,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.692984754885332,
+                  "quiet_paired_trace": 0.003603244265059582,
+                  "quiet_paired_both": 0.3630306779178996,
+                  "quiet_shuffled_image": 0.7868064165383315,
+                  "quiet_shuffled_trace": 0.021831557977678415,
+                  "quiet_shuffled_both": 0.4843756369271138,
+                  "noisy_single": 0.1477167167128595,
+                  "noisy_paired_image": 0.6925151723352923,
+                  "noisy_paired_trace": 0.14780754961123815,
+                  "noisy_paired_both": 0.4350052721698814,
+                  "noisy_shuffled_image": 0.7515164996382049,
+                  "noisy_shuffled_trace": 0.1632756203372328,
+                  "noisy_shuffled_both": 0.5492813856865753,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.6876507190642439,
+                  "quiet_sd_paired_trace": 0.008382404320570568,
+                  "quiet_sd_paired_both": 0.36586909043030647,
+                  "quiet_sd_shuffled_image": 0.7484759540864033,
+                  "quiet_sd_shuffled_trace": 0.024177080614925642,
+                  "quiet_sd_shuffled_both": 0.4677912140139705,
+                  "noisy_sd_single": 0.08033717802225711,
+                  "noisy_sd_paired_image": 0.6900274743269682,
+                  "noisy_sd_paired_trace": 0.0866078931715829,
+                  "noisy_sd_paired_both": 0.4077851183354498,
+                  "noisy_sd_shuffled_image": 0.7791491204187369,
+                  "noisy_sd_shuffled_trace": 0.09470843896689211,
+                  "noisy_sd_shuffled_both": 0.4960401919622951
+                }
+              },
+              {
+                "seed": "7",
+                "iteration_max": 100,
+                "iteration_limits": [
+                  "quiet_shuffled",
+                  "noisy_shuffled",
+                  "quiet_sd_shuffled"
+                ],
+                "validation": {
+                  "single_image": 0.666932003716912,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.6894636030947526,
+                  "quiet_paired_trace": 0.009324449569362514,
+                  "quiet_paired_both": 0.36522268435228217,
+                  "quiet_shuffled_image": 0.8110497190318197,
+                  "quiet_shuffled_trace": 0.021900014951252805,
+                  "quiet_shuffled_both": 0.4694865735131986,
+                  "noisy_single": 0.15078414178123853,
+                  "noisy_paired_image": 0.6849242090724145,
+                  "noisy_paired_trace": 0.16251736128644434,
+                  "noisy_paired_both": 0.44006641725630047,
+                  "noisy_shuffled_image": 0.7501228814014514,
+                  "noisy_shuffled_trace": 0.15892231471013288,
+                  "noisy_shuffled_both": 0.5462334491518089,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.6926209926194479,
+                  "quiet_sd_paired_trace": 0.0059504552578392425,
+                  "quiet_sd_paired_both": 0.3652402252958802,
+                  "quiet_sd_shuffled_image": 0.7907205886671411,
+                  "quiet_sd_shuffled_trace": 0.0292976964460091,
+                  "quiet_sd_shuffled_both": 0.4559721169749511,
+                  "noisy_sd_single": 0.08478543185133651,
+                  "noisy_sd_paired_image": 0.6872091760685112,
+                  "noisy_sd_paired_trace": 0.08664439538080175,
+                  "noisy_sd_paired_both": 0.4048586248131249,
+                  "noisy_sd_shuffled_image": 0.752424602398018,
+                  "noisy_sd_shuffled_trace": 0.09398398103970561,
+                  "noisy_sd_shuffled_both": 0.49635635969952013
+                }
+              },
+              {
+                "seed": "8",
+                "iteration_max": 68,
+                "iteration_limits": [],
+                "validation": {
+                  "single_image": 0.6601582275501281,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.6894453789362791,
+                  "quiet_paired_trace": 0.009321561845043728,
+                  "quiet_paired_both": 0.36521215988876105,
+                  "quiet_shuffled_image": 0.7470024915280865,
+                  "quiet_shuffled_trace": 0.032093757288674495,
+                  "quiet_shuffled_both": 0.46741147865299876,
+                  "noisy_single": 0.14771477475453132,
+                  "noisy_paired_image": 0.6927079132734594,
+                  "noisy_paired_trace": 0.152314248319273,
+                  "noisy_paired_both": 0.4405784207876993,
+                  "noisy_shuffled_image": 0.7626505612885605,
+                  "noisy_shuffled_trace": 0.1655626196818956,
+                  "noisy_shuffled_both": 0.5425894192491361,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.6926154456415498,
+                  "quiet_sd_paired_trace": 0.005952087033110919,
+                  "quiet_sd_paired_both": 0.3652491525746689,
+                  "quiet_sd_shuffled_image": 0.7767293367423979,
+                  "quiet_sd_shuffled_trace": 0.03968222311335971,
+                  "quiet_sd_shuffled_both": 0.47327029632655415,
+                  "noisy_sd_single": 0.08033746839551642,
+                  "noisy_sd_paired_image": 0.6930010286610155,
+                  "noisy_sd_paired_trace": 0.08666800319470477,
+                  "noisy_sd_paired_both": 0.40728859121583155,
+                  "noisy_sd_shuffled_image": 0.75361178740375,
+                  "noisy_sd_shuffled_trace": 0.09400370292620364,
+                  "noisy_sd_shuffled_both": 0.5100642821882622
+                }
+              },
+              {
+                "seed": "9",
+                "iteration_max": 100,
+                "iteration_limits": [
+                  "noisy_sd_shuffled"
+                ],
+                "validation": {
+                  "single_image": 0.660262574719609,
+                  "quiet_single": 0.00348238409222118,
+                  "quiet_paired_image": 0.6930194438604756,
+                  "quiet_paired_trace": 0.003602521599476353,
+                  "quiet_paired_both": 0.3630469930248482,
+                  "quiet_shuffled_image": 0.795988913491088,
+                  "quiet_shuffled_trace": 0.017298303043160882,
+                  "quiet_shuffled_both": 0.462398937860065,
+                  "noisy_single": 0.15038569061362983,
+                  "noisy_paired_image": 0.6925817465790804,
+                  "noisy_paired_trace": 0.147808416458246,
+                  "noisy_paired_both": 0.435028578958345,
+                  "noisy_shuffled_image": 0.7756815896936856,
+                  "noisy_shuffled_trace": 0.16489894135556238,
+                  "noisy_shuffled_both": 0.5324496460872097,
+                  "quiet_sd_single": 3.4942963523044586e-05,
+                  "quiet_sd_paired_image": 0.6930305835262034,
+                  "quiet_sd_paired_trace": 0.00015825826327655896,
+                  "quiet_sd_paired_both": 0.3613431232649614,
+                  "quiet_sd_shuffled_image": 0.8054533267671192,
+                  "quiet_sd_shuffled_trace": 0.02591343500867018,
+                  "quiet_sd_shuffled_both": 0.46610219475446524,
+                  "noisy_sd_single": 0.0853774780781641,
+                  "noisy_sd_paired_image": 0.6881848115848364,
+                  "noisy_sd_paired_trace": 0.09696436336076893,
+                  "noisy_sd_paired_both": 0.408710637595664,
+                  "noisy_sd_shuffled_image": 0.7545511955177497,
+                  "noisy_sd_shuffled_trace": 0.10753968122570833,
+                  "noisy_sd_shuffled_both": 0.5006612875701422
+                }
+              }
+            ],
+            "checks": "All ten starts were retained. No cross-partition identical images; no repeated specimen index, trace permutations had no fixed points. Two implementation errors in transfer computation and one reference-shape assertion were fixed before any scoring. The model remained fixed. No external generalization test or physical data collection."
+          }
+        }
+      ],
+      "actions": [],
+      "context": {
+        "study": {
+          "methods": [
+            "Randomized principal component analysis",
+            "K-means++ initialization with Lloyd iterations",
+            "Bidirectional ridge regression",
+            "Training-pair derangement",
+            "Optimal one-to-one assignment",
+            "Paired bootstrap"
+          ],
+          "controls": [
+            "All methods are proposed and untested. The available-method list is empty. The factory and researcher retain execution setup and approval. Confirm package support, grader capabilities and accounting before execution. Use CPU-only Python, NumPy, SciPy and scikit-learn with one thread, 2 GB and eight CPU minutes per condition-by-seed replicate. Runtime and peak memory remain unverified. Use no pretrained weights, torch, network access or new physical measurements.",
+            "The supplied corpus through 2022-02-06 contains six abstracts with local IDs. L1 motivates comparing single-view use after multi-view training with independent single-view learning. L2 motivates checking which views training and inference require. L3 motivates examining shared versus view-specific variation. L4 motivates separate noise analyses. L5 supplies precedent for unsupervised single-view clustering, and L6 motivates checking whether missing-view inference requires other test cases. The proposed numerical procedure is original. The excerpts establish neither its performance nor the archive's provenance. The coordinator's searchable index and official source IDs are missing, so historical coverage remains unverified.",
+            "Before fitting, verify specimen IDs, row alignment, split sizes, duplicate or overlapping specimens, common condition membership, finite 28 \u00d7 28 image values and 20 trace values on the common grid. Use the same 54,000 training, 6,000 validation and 10,000 final specimens across conditions. Fit each condition separately. Exclude category fields, filenames, row indices and specimen IDs from features. The grader alone holds classes. Record partition reuse, duplicate checks, trace provenance and any suspicious ordering, quantization or repeated trace patterns. Request a blinded provenance audit for direct numerical class encoding. A predictive association alone cannot establish how traces were generated.",
+            "Pass 1 fits the paired model for seeds 0 through 9 in both conditions. Flatten images, subtract training means and project onto 32 randomized principal components using the restart seed, 10 oversamples and 4 power iterations. Center traces by training coordinate means and keep all 20 coordinates. Divide each transformed view by its training root-mean-square Euclidean norm, substituting 1 for zero. Save means, projection and scales for reuse across all passes within that condition and seed. Fit ten centers on concatenated views each weighted by 1/\u221a2. Use k-means++, one initialization per seed, Lloyd iterations, maximum 100 iterations and tolerance 0.0001. Multiply each fitted center block by \u221a2 to recover unweighted coordinates. Record convergence and occupied clusters.",
+            "For a new image alone, flatten it, subtract the saved training image mean, multiply by the saved component matrix transpose, divide by the saved image scale and choose the nearest unweighted image center block by squared Euclidean distance. For trace alone, subtract the training trace mean, divide by the trace scale and use trace blocks. With both views minimize the mean of the two squared distances to the same center index. Break ties by lowest index. Each prediction uses only the available observations of that specimen. Verify that withholding the unused input gives the same single-view prediction as removing it entirely.",
+            "The fixed paired strategy suffices for this design. Record mean nearest-center squared validation distance using the applicable prediction distance, weighting all six settings and ten restarts equally. Minimize this continuous proxy if comparing eligible paired candidates. Only one candidate is specified, so retain all ten restarts. Exclude independent and shuffled controls from selection. Reuse of validation can bias exploratory comparisons, and lower distance need not imply higher class accuracy. Freeze all predictions, transformations and analysis choices before the grader releases scores.",
+            "Pass 2 fits two independent ten-center models per condition and seed, one on the saved image features and one on the saved trace features, with identical k-means settings and matched seeds. Original H1 compares paired image-only accuracy minus independent image accuracy and paired trace-only accuracy minus independent trace accuracy separately within each condition. Original H2 compares both-view accuracy minus each single-view accuracy of the paired model within each condition. Use identical test specimens for all contrasts. Zero or negative observed differences challenge the corresponding directional hypothesis. Retain the independent models as fixed comparators in any subsequent study of view weighting.",
+            "Pass 3 shuffles only training traces. For each restart s, use NumPy default_rng(10000+s) to draw permutations of the 54,000 aligned specimen positions until none maps a position to itself. Apply the same permutation across conditions and verify bijection, zero fixed points and preserved marginal observations. Refit paired clustering with matched transforms and seeds. Keep validation and test pairs intact. Original H3 compares intact minus shuffled accuracy separately in all six settings. A negligible or reversed contrast challenges the value of correct pairing for this procedure. If that occurs, the next study should compare independent representations with an explicitly shared representation under the same destruction control. Such a follow-up requires a new frozen plan after grading.",
+            "In passes 1 and 3 fit both transfer directions within condition on the corresponding transformed training pairs. For source X and destination Y, solve (X\u1d40X/54000 + 0.001 I)B = X\u1d40Y/54000 and predict XB. On intact test pairs report 1 \u2212 \u03a3\u1d62\u2016y\u1d62 \u2212 x\u1d62B\u2016\u00b2/\u03a3\u1d62\u2016y\u1d62 \u2212 \u0233train\u2016\u00b2 by direction, condition and restart. Flag zero denominators as undefined. Original H4 predicts positive transfer relative to the training mean. Also report intact minus shuffled transfer. Weak or reversed transfer challenges a shared linear signal and would motivate examining view-specific variation in a subsequent experiment. Transfer concerns normalized retained features, including only 32 image components. It does not identify digit-specific information.",
+            "For the grader's final evaluation, check exactly 10,000 predictions per setting and restart, valid cluster indices, complete class records and count-table totals. Maximize the diagonal sum of each 10 \u00d7 10 cluster-by-class table independently by one-to-one assignment. Report all six fractions and their equal-weight mean per restart, then average over ten matched restarts. Also report each independent baseline, each shuffled setting and every prespecified paired contrast. As a label-free diagnostic of consistent cluster identity, report the fraction of paired test specimens receiving the same image-only and trace-only index from the paired model per condition. Separate optimal mappings can conceal disagreement, and shared nuisance variation can produce agreement.",
+            "Proposed uncertainty analysis for estimates and directional contrasts uses 2,000 paired percentile bootstrap draws with NumPy default_rng(20220206). Draw 10,000 specimen positions and ten restart positions with replacement, sharing indices across conditions, settings and methods. The grader recomputes each optimal assignment within each draw. Recompute transfer ratios from resampled errors. Report the 2.5th and 97.5th percentiles for accuracies, their mean, transfer and paired differences. These pointwise intervals describe specimen and restart uncertainty conditional on the fixed training and validation partitions. They supply no adoption cutoff or simultaneous guarantee. If grader resampling is unavailable, report observed estimates, paired differences and restart dispersion, and identify specimen uncertainty as unresolved.",
+            "The proposed budget counts a full two-condition, ten-restart contrast as one measurement. Pass 1 includes 20 paired clustering fits, 20 PCA fits and 40 directional ridge fits. Pass 2 includes 20 image and 20 trace clustering fits. Pass 3 includes 20 shuffled clustering fits and 40 directional ridge fits. Total work is 60 condition-by-seed replicates containing 80 clustering, 20 PCA and 80 ridge fits, with scoring and resampling included. Confirm that both independent models count together and that embedded transfer and grader resampling fit the pass definition. Counting the independent arms separately would use four passes. Resolve any accounting conflict before execution."
+          ],
+          "primary_metric": "Equal-weight mean of six held-out clustering accuracies across two separately fitted noise conditions and three observation configurations, averaged across ten matched restarts. Each accuracy is the grader's maximum one-to-one matched count divided by 10,000, in units of fraction of held-out specimens. Maximize this quantity as the scientific objective. Use only unlabeled validation distance for model selection. Report all six estimates and uncertainty. No success threshold was supplied. Class recovery, pairing benefit and transfer remain unresolved pending measurement.",
+          "measurement_budget": 5,
+          "stopping_rule": "Complete the three prespecified passes under the stated accounting, then stop. The ceiling is five full passes including any separately charged baseline or necessary validity rerun. Reserve spare capacity for correcting documented execution or validity failures before grading. Freeze predictions together and grade once. Never use class scores for selection, stopping or further passes. If split overlap, misalignment, category leakage into modeling, incorrect missing-view inputs, a faulty derangement or scoring errors compromise an estimate, withhold the affected estimate until corrected within budget. If the cap or resource envelope prevents correction, mark it unresolved. Missing provenance, an unavailable encoding audit, incomplete historical records or unavailable bootstrap support leave stronger claims unresolved while permitting valid observed archive fractions and contrasts with explicit limitations. If split independence cannot be verified, describe scores as fractions on the designated test rows and flag uncertainty about generalization to new specimens. Evidence of encoded traces limits interpretation as independent instrument evidence. Report all directional outcomes without a pass/fail threshold. Any changes motivated by final contrasts belong to a subsequent experiment."
+        },
+        "instruction": "State the prespecified mean over six configurations. Summarize both conditions, matching, uncertainty and whether each directional hypothesis survived. Give numerical evidence that can contradict your preferred interpretation. Discuss what changed with unpairing and caveats of manufactured proxies. Distinguish what can be learned about scientific mechanisms. Do not retrieve, guess or cite a target paper or infer any outside results. No new experiments authorized; stop when all requested outcomes are graded. Keep findings concise; aim for 450 words."
+      }
+    },
+    "analysis": {
+      "evidence_sufficiency": "adequate",
+      "findings": [
+        {
+          "claim": "The prespecified accuracy was 0.82962 [0.79661, 0.86263]. Each of six configurations contributed equally. The grader maximized one-to-one cluster-to-digit matches separately for each configuration, divided by 10,000 held-out specimens, and averaged across ten matched restarts. Brackets give pointwise 95% intervals from 2,000 paired specimen-and-restart bootstrap draws, conditional on the fixed training partition.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "base",
+            "integrity"
+          ]
+        },
+        {
+          "claim": "With intact paired training, quiet-condition accuracies for image alone, trace alone, and both were 0.712 [0.669, 0.753], 0.914 [0.869, 0.955], and 0.852 [0.800, 0.901]. Noisy-condition accuracies in the same order were 0.749 [0.717, 0.780], 0.865 [0.818, 0.913], and 0.886 [0.847, 0.926]. Inputs and test indices matched across comparisons. All ten starts were retained, and fitting and grading ran separately.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "base",
+            "integrity"
+          ]
+        },
+        {
+          "claim": "H1 held for images in both conditions. Relative to independent image accuracy of 0.552, paired-training gains were +0.160 quiet and +0.196 noisy. H1 reversed for traces. Independent trace accuracies were 1.000 and 0.896, giving paired-training differences of \u22120.086 [\u22120.131, \u22120.045] and \u22120.031 [\u22120.090, 0.022]. The noisy trace direction remains uncertain.",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "base"
+          ]
+        },
+        {
+          "claim": "H2 held against image alone in quiet and noisy conditions, with both-view gains of +0.140 and +0.137. Against trace alone, it reversed in quiet, \u22120.061 [\u22120.070, \u22120.052], and held in noisy, +0.021 [0.009, 0.035]. At the alternative noise scale, the noisy both-minus-trace difference changed sign to \u22120.006 [\u22120.023, 0.007].",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "base",
+            "sensitivity"
+          ]
+        },
+        {
+          "claim": "H3 held in all six observed means. Deranging training pairs while keeping test pairs intact gave image, trace, and both-view accuracies of 0.427, 0.876, and 0.631 in quiet and 0.444, 0.752, and 0.596 in noisy. Intact-minus-shuffled gains were respectively +0.285, +0.038, +0.221 and +0.305, +0.114, +0.290. Only quiet trace included zero [\u22120.022, 0.099]. The shuffled mean was 0.62087 [0.61064, 0.63161], a paired difference of +0.20876 [0.17214, 0.24625]. At the alternative scale, intact and shuffled means were 0.80623 and 0.63055, a difference of +0.17568 [0.15305, 0.20175].",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "base",
+            "sensitivity",
+            "integrity"
+          ]
+        },
+        {
+          "claim": "H4 held in both directions. Image-to-trace variance explained was 0.553 [0.541, 0.565] quiet and 0.474 [0.463, 0.485] noisy. Trace-to-image values were 0.041 [0.039, 0.043] and 0.041 [0.039, 0.042] on the 32 retained image components. All four shuffled means were within 0.001 of zero. Same-specimen agreement between image-only and trace-only cluster indices fell with shuffling from 0.740 to 0.068 quiet and from 0.705 to 0.080 noisy.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "base",
+            "integrity"
+          ]
+        },
+        {
+          "claim": "Either view supported partial digit-class recovery on these held-out rows. A common digit mapping matters for recognition across missing-view settings. Applying the both-view mapping to quiet trace predictions reduced accuracy from 0.914 to 0.855. The blinded audit established that the traces were manufactured from numerical digit categories plus noise, although model fitting never read the class vector.",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "base",
+            "integrity"
+          ]
+        }
+      ],
+      "uncertainties": [
+        "No success cutoff was supplied. Digit naming for future specimens with a mapping calibrated before testing, performance on new training partitions, and recovery from independent physical measurements remain unmeasured.",
+        "The two noise scales reused standardized perturbations, limiting independent replication. Transfer measures linear predictability in the retained features. The data cannot identify a physical mechanism.",
+        "The integrity record reports two transfer errors and a reference-shape assertion corrected before scoring. Some shuffled fits and one independent image fit reached 100 iterations. Their scores describe the capped procedure. No analysis script, raw count tables, or executed pass and resource ledger was supplied to verify error handling, assignment checks, or budget compliance independently."
+      ],
+      "competing_explanations": [
+        "The category-derived trace can directly account for strong trace clustering and can help organize image clusters during paired training.",
+        "A common-center assignment can introduce image variation into the decision for a quiet trace that already distinguishes digits, consistent with the observed loss when adding the image.",
+        "Restart-dependent center placement and capped convergence could contribute to the size of the intact-versus-shuffled contrast."
+      ]
+    }
+  },
+  "answer": {
+    "verdict": "revise",
+    "issues": [
+      {
+        "category": "missing_comparison",
+        "severity": "major",
+        "explanation": "The answer gives one quiet-trace example of reusing the both-view digit mapping. It omits what happens to that mapping after unpairing, which matters for recognizing a digit when either input is missing. For example, shuffled quiet traces still score 0.876 with their own optimal mapping, but only 0.306 with the both-view mapping. The reported cluster-index agreement measures a related quantity, but does not give digit accuracy.",
+        "evidence_ids": [
+          "base",
+          "integrity"
+        ]
+      },
+      {
+        "category": "missing_comparison",
+        "severity": "minor",
+        "explanation": "The positive intact transfer estimates support H4. The reviewed design also requests the intact-minus-shuffled transfer contrasts. Saying all shuffled means were within 0.001 of zero conveys their size but omits the paired estimates and their uncertainty.",
+        "evidence_ids": [
+          "base"
+        ]
+      },
+      {
+        "category": "unreported_uncertainty",
+        "severity": "minor",
+        "explanation": "The noisy trace H1 result depends on the noise scale. The reported interval for paired minus independent trace accuracy spans zero at the primary scale. At the alternative scale the difference is \u22120.07446 [\u22120.14110, \u22120.00326]. The answer reports the H2 sensitivity result but leaves this change in the evidence for H1 implicit.",
+        "evidence_ids": [
+          "base",
+          "sensitivity",
+          "integrity"
+        ]
+      }
+    ],
+    "requested_changes": [
+      "Retain the verified six-setting mean of 0.82962 [0.79661, 0.86263]. Complete the missing-view comparison using the both-view test mapping. In image-only and trace-only order, quiet accuracies are 0.703 and 0.855 with intact training versus 0.232 and 0.306 with shuffled training. Noisy accuracies are 0.747 and 0.854 versus 0.273 and 0.278. Identify these as test-calibrated accuracies.",
+      "Report the paired transfer differences. Image-to-trace gains are 0.554 [0.542, 0.566] quiet and 0.474 [0.463, 0.485] noisy. Trace-to-image gains are 0.0412 [0.0395, 0.0429] quiet and 0.0409 [0.0392, 0.0425] noisy.",
+      "Scope the uncertain noisy-trace H1 direction to the primary scale and give the alternative-scale contrast alongside it. Keep the caveat that both scales reuse the same standardized perturbations."
+    ],
+    "unresolved_questions": [
+      "How accurately would either single view name future digits with a mapping fixed before testing? Both mapping analyses use held-out class labels for calibration. Settling this requires a mapping calibrated separately from the specimens used to score recognition. [base, integrity]",
+      "Would the observed gains persist across training partitions or with an independently measured second channel? The intervals condition on one training partition, and the provenance audit establishes that the trace was fabricated from the digit category. The snapshot contains neither independent-partition results nor physical measurements. [integrity]"
+    ]
+  },
+  "trace": {
+    "historical": true,
+    "role_id": "results_analysis_reviewer",
+    "status": "valid",
+    "id": "results_analysis_reviewer",
+    "version": 7,
+    "provider": "codex",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "high",
+    "input_schema": "research-analysis-review-input.v1",
+    "output_schema": "research-analysis-review.v1",
+    "role_sha256": "22bbb8a39ce1d3d2b8a3025b2f44bea6b9ce5759c0cbd1266a5c475692bbc758",
+    "web_search": "disabled",
+    "input_sha256": "9a8115c932771bc3965c343372b69191f002ff65b06a2bf916f78f25eb9c7e5f",
+    "exit_code": 0
+  }
+}

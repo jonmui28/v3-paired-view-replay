@@ -1,0 +1,48 @@
+{
+  "input": {
+    "question": "Can we recover the ten digit classes from unlabeled paired measurements, and still recognize the class of an unseen specimen when either measurement is missing?",
+    "context": "An archive contains a grayscale handwritten digit image of size 28 by 28 and a paired 20-point scalar trace on a common evenly spaced grid for each observation. There are separate lower- and higher-noise instruments. The same images are paired with the two conditions. Each trace belongs to just one image. Discover ten groups without any human class labels. The practical question is how much the second channel helps and how much transfers to each channel alone. Assess whether meaningful variation in measurements is reproduced across modalities. The archive is available for offline study.",
+    "constraints": [
+      "No train, validation or test classes for any modeling, selection or stopping. Group identity is arbitrary. Match ten clusters to true classes by optimal one-to-one assignment during final scoring only. Evaluate both channels, image alone, and trace alone at test, for each condition following paired training. Keep the two conditions separate in fitting; no paired high/low pooling. 54000 training pairs, 6000 validation pairs and a separate 10000-case final test. Use standard MNIST images without pretrained weights. No future publications, target solution, model memory claims, repository browsing, hidden answers, or live web. Search the coordinator's date-limited source index. Provide prior evidence or explicit uncertainty. Historical trial, fixed budget of five experimental passes, no new physical measurements."
+    ]
+  },
+  "response": {
+    "question": "For each noise condition separately, how accurately can a model trained on unlabeled image\u2013trace pairs recover the ten digit classes on 10,000 unseen test cases when given both channels, the image alone, or the trace alone? How much does each channel add to the other at test time, and what meaningful variation do the two modalities reproduce?",
+    "hypotheses": [
+      "The researcher asks whether ten groups learned from paired measurements correspond to the ten digit classes and whether either channel alone supports recognition after paired training. No expected accuracy or direction of effect was supplied.",
+      "The researcher asks whether the modalities reproduce meaningful variation. What counts as meaningful variation remains undefined."
+    ],
+    "constraints": [
+      "Fit the lower- and higher-noise conditions separately. The same images appear in both conditions. Each 28 \u00d7 28 grayscale MNIST image has a paired 20-point scalar trace on a common evenly spaced grid within each condition. Each trace belongs to one image.",
+      "Use 54,000 training pairs, 6,000 validation pairs, and a separate 10,000-case final test. Use standard MNIST images without pretrained weights. Exclude class labels from modeling, selection, and stopping across all splits.",
+      "After paired training, evaluate all three input configurations in each noise condition. Treat cluster identities as arbitrary. Match ten clusters to ten true classes by optimal one-to-one assignment during final scoring only.",
+      "Measure class recovery as the percentage of all 10,000 test cases correctly classified after matching. Within each noise condition, report the paired-input accuracy minus each single-channel accuracy in percentage points. Report uncertainty for each accuracy and paired difference, accounting for reuse of the same cases.",
+      "The historical trial allows five experimental passes and uses the offline archive. Collect no new physical measurements.",
+      "Limit the prior-method search to the coordinator\u2019s date-limited source index. Use only evidence supplied in this run, cite source IDs, and copy cited titles and URLs exactly. Exclude future publications, target solutions, model-memory claims, repository browsing, hidden answers, and live web searches. No prior-method sources or experimental results were supplied."
+    ],
+    "open_questions": [
+      "Should final scoring optimize the cluster-to-class assignment separately for each input configuration, or reuse the paired-input assignment to measure whether cluster identities transfer when a channel is missing?",
+      "Does the intended benefit of the second channel include the effect of paired training itself? The specified comparisons measure the effect of channel availability at test time. Estimating a training benefit would require single-channel training comparisons.",
+      "Which variation should count as meaningful across modalities, and what measure should quantify its reproduction?",
+      "What evidence would qualify as successful recovery or recognition? No accuracy cutoff or minimum improvement was supplied.",
+      "What counts as one experimental pass, and how should the five passes cover both noise conditions and any repeated fits?",
+      "What is the historical cutoff date, and where is the coordinator\u2019s source index? Prior methods and their reported outcomes remain unverified."
+    ]
+  },
+  "trace": {
+    "historical": true,
+    "role_id": "research_intake",
+    "status": "valid",
+    "id": "research_intake",
+    "version": 2,
+    "provider": "codex",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "input_schema": "research-request.v1",
+    "output_schema": "research-brief.v1",
+    "role_sha256": "6f50da14193216687e0cede3d45a86bf7df9f006c5e4c98ed78533d9c1fb6f3d",
+    "web_search": "disabled",
+    "input_sha256": "66cd44fc7fc6334ca6c397f075e64d94ae2673b4211be0472fa65a1803cc0cbe",
+    "exit_code": 0
+  }
+}

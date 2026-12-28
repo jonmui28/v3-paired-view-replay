@@ -1,0 +1,4 @@
+{
+  "definition": "[project]\nexperiment_id = \"two-instruments\"\n[scientific_goal]\ntarget = \"Can one recover the same ten classes from two paired instruments, and recognize new specimens with either view missing?\"\nunit = \"fraction of held-out examples\"\ncriterion = \"Maximize average clustering accuracy across two noise conditions and three observation configurations, using no categories for model building or selection. Also examine transfer and challenge whether the pairing carries useful evidence.\"\n",
+  "framework": "fecfed288f17c1de971ef620ec58b005bdfc2091"
+}

@@ -1,0 +1,30 @@
+{
+  "solver": "11864577c1eeb152625f76f0cd06178a77d075c8cf085c721ec624a2efd3a72c",
+  "design": "3c4786cc18e558a7f3df568bab9570f46810bc096c02a060d6fbcadc3e6b99e2",
+  "data": {
+    "views.npz": "951185bd777e967d64d822b1f4872b91182608b3cec30d33e479bc195e1e3a04",
+    "grading.npz": "eef31c7dc27a7ed0d75a513afea589b1ca7025709b96a5c69353f4a38291170e"
+  },
+  "restart": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "main": [
+    "quiet",
+    "noisy"
+  ],
+  "supplement": [
+    "quiet_sd",
+    "noisy_sd"
+  ],
+  "confidence": "2000 paired draws. Never select by grading. Versions and seeds shared across a condition pair. Count diagnostic sensitivity as passes four and five.",
+  "papers": "Screened evidence through 2022-02-06. Historical role packet isolation."
+}

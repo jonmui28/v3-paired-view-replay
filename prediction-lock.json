@@ -1,0 +1,42 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "worker": "45790f05fea8aaa6c4adb5fa7a95346354d7a293c60233d03096982102fc7951",
+  "grader": "eb72ffe38c592baf2ed633a5b50278d64e4773d36fcb5f79fce8f517ff79af43",
+  "files": {
+    "pred0.npz": "7444c47c9bef5bc2d66212af2cebab42de0e8567772367be1079213adc52fac7",
+    "pred1.npz": "0f581563cd83ab547edea9ef63858015a0f76e564dd8c65a43f73ccc05373702",
+    "pred2.npz": "2a9f4adb3ac4376b4efd6099f8fac091b5c604e0f55b22fc730daa308d764f38",
+    "pred3.npz": "c82326478d7742ab1956ccba9c4634e47af6022a7f9a42f8a629777e57761f6b",
+    "pred4.npz": "f7875806e16340f6afb4adcf6aa6acbddf7bf5b0bef2ac472eb25823d38ea480",
+    "pred5.npz": "1b07320ed3d8783d8c2f721d413871c9f2cbeaf3c46e250192fb94c2730ec030",
+    "pred6.npz": "3c58bd21930239b7bcdbd90646a1c1806ca7def3c9b9bcfa5c7b73c23474237e",
+    "pred7.npz": "7db2a833dfb89bfb5978c9dff6821f94d6fb489de10ecfd41a306b4b6afa28dd",
+    "pred8.npz": "4e90180a47d0eeaf2db337096f651c07a2763312619fe891ea29ed95252bc847",
+    "pred9.npz": "954eceff9dcbd5c0ac8e7c689c0c1218ad005e736a5169be4505400e86dea88d"
+  },
+  "truth": "eef31c7dc27a7ed0d75a513afea589b1ca7025709b96a5c69353f4a38291170e",
+  "view_file": "951185bd777e967d64d822b1f4872b91182608b3cec30d33e479bc195e1e3a04",
+  "primary": [
+    "quiet",
+    "noisy"
+  ],
+  "alternative": [
+    "quiet_sd",
+    "noisy_sd"
+  ],
+  "validation": 6000,
+  "train": 54000,
+  "holdout": 10000,
+  "comparisons": "Average across 10 restarts per condition and 3 missing-view configurations. Independent maximum alignment per restart. Pairing placebo, standalone and fixed mappings reported. No changes after score access."
+}

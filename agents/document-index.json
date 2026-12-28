@@ -1,0 +1,407 @@
+{
+  "mode": "historical",
+  "policy": {
+    "target": {
+      "first_public": "2022-02-07",
+      "title": "Unsupervised physics-informed disentanglement of multimodal data for high-throughput scientific discovery",
+      "url": "https://arxiv.org/abs/2202.03242",
+      "alternate_titles": [
+        "Unsupervised physics-informed disentanglement of multimodal materials data",
+        "Unsupervised physics-informed disentanglement of multimodal data"
+      ],
+      "alternate_urls": [
+        "https://doi.org/10.1016/j.mattod.2024.06.010",
+        "https://doi.org/10.3934/fods.2024019"
+      ]
+    }
+  },
+  "policy_sha256": "af81156bc7d7ce928ea436a1de54e58377dd5db2bca19f200adf72be62e7483a",
+  "corpus_sha256": "5643475c953b100ba67f65d690dd37efade41a8cef1dd98669c3660982e51560",
+  "queries": [
+    "MNIST unsupervised multi-view clustering paired modalities",
+    "multimodal clustering complete training missing modality at test",
+    "paired multimodal learning single modality inference unimodal baselines",
+    "functional data clustering noisy curves multivariate image features",
+    "probabilistic canonical correlation shared private variation cross-modal reconstruction"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1505.07717v1",
+      "title": "Exploring multimodal data fusion through joint decompositions with flexible couplings",
+      "published": "2015-05-28",
+      "version_date": "2015-05-28",
+      "date_source": "https://arxiv.org/abs/1505.07717v1",
+      "index": 0,
+      "sha256": "676fcd2d14ad2cf6d4ac3f50b02a2b7038c8c7701f0e08ded388d049f8956977",
+      "cited_as": [],
+      "sent_to": [],
+      "matching_terms": [
+        "data",
+        "multimodal"
+      ],
+      "decision": "input_limit"
+    },
+    {
+      "url": "https://arxiv.org/abs/1511.06335v1",
+      "title": "Unsupervised Deep Embedding for Clustering Analysis",
+      "published": "2015-11-19",
+      "version_date": "2015-11-19",
+      "date_source": "https://arxiv.org/abs/1511.06335v1",
+      "index": 1,
+      "sha256": "cc8076217561c5b9ca5d7c9412762d5ae93278ac85e8c3e976343b7a6930f21c",
+      "cited_as": [],
+      "sent_to": [],
+      "matching_terms": [
+        "clustering",
+        "data",
+        "image",
+        "learning",
+        "unsupervised"
+      ],
+      "decision": "input_limit"
+    },
+    {
+      "url": "https://arxiv.org/abs/1602.01024v1",
+      "title": "On Deep Multi-View Representation Learning: Objectives and Optimization",
+      "published": "2016-02-02",
+      "version_date": "2016-02-02",
+      "date_source": "https://arxiv.org/abs/1602.01024v1",
+      "index": 2,
+      "sha256": "eed99f19edbe7ba880318f56224ce8b77bda60dce493270f1b037de581faa5a7",
+      "cited_as": [
+        "L1"
+      ],
+      "sent_to": [
+        "literature_researcher",
+        "experimental_designer",
+        "plan_reviewer"
+      ],
+      "matching_terms": [
+        "correlation",
+        "data",
+        "features",
+        "image",
+        "learning",
+        "multi",
+        "paired",
+        "reconstruction",
+        "view"
+      ],
+      "decision": "admitted"
+    },
+    {
+      "url": "https://arxiv.org/abs/1610.03454v1",
+      "title": "Deep Variational Canonical Correlation Analysis",
+      "published": "2016-10-11",
+      "version_date": "2016-10-11",
+      "date_source": "https://arxiv.org/abs/1610.03454v1",
+      "index": 3,
+      "sha256": "983b6f82ae6407c293d8212be16edbca373da51ae39ad9e587610341b46b1967",
+      "cited_as": [
+        "L3"
+      ],
+      "sent_to": [
+        "literature_researcher",
+        "experimental_designer",
+        "plan_reviewer"
+      ],
+      "matching_terms": [
+        "canonical",
+        "correlation",
+        "data",
+        "inference",
+        "learning",
+        "multi",
+        "private",
+        "shared",
+        "view"
+      ],
+      "decision": "admitted"
+    },
+    {
+      "url": "https://arxiv.org/abs/1611.00481v1",
+      "title": "Online Multi-view Clustering with Incomplete Views",
+      "published": "2016-11-02",
+      "version_date": "2016-11-02",
+      "date_source": "https://arxiv.org/abs/1611.00481v1",
+      "index": 4,
+      "sha256": "fa3b166894e2dac63d8ce6fe143b8f83ea1b3be2069778491c719e298c762183",
+      "cited_as": [],
+      "sent_to": [],
+      "matching_terms": [
+        "clustering",
+        "data",
+        "missing",
+        "modalities",
+        "multi",
+        "view"
+      ],
+      "decision": "input_limit"
+    },
+    {
+      "url": "https://arxiv.org/abs/1611.02648v1",
+      "title": "Deep Unsupervised Clustering with Gaussian Mixture Variational Autoencoders",
+      "published": "2016-11-08",
+      "version_date": "2016-11-08",
+      "date_source": "https://arxiv.org/abs/1611.02648v1",
+      "index": 5,
+      "sha256": "4cc043f22faf614c23602350c6ea641d3253b6c1b36387caee9008d0f95685fc",
+      "cited_as": [],
+      "sent_to": [],
+      "matching_terms": [
+        "clustering",
+        "data",
+        "mnist",
+        "unsupervised"
+      ],
+      "decision": "input_limit"
+    },
+    {
+      "url": "https://arxiv.org/abs/1611.05148v1",
+      "title": "Variational Deep Embedding: A Generative Approach to Clustering",
+      "published": "2016-11-16",
+      "version_date": "2016-11-16",
+      "date_source": "https://arxiv.org/abs/1611.05148v1",
+      "index": 6,
+      "sha256": "65d40c8b53d41410263ebf909bf992d516904429925e06b9299e51832fc7bc31",
+      "cited_as": [
+        "L5"
+      ],
+      "sent_to": [
+        "literature_researcher",
+        "experimental_designer",
+        "plan_reviewer"
+      ],
+      "matching_terms": [
+        "baselines",
+        "clustering",
+        "data",
+        "inference",
+        "learning",
+        "modalities",
+        "training",
+        "unsupervised"
+      ],
+      "decision": "admitted"
+    },
+    {
+      "url": "https://arxiv.org/abs/1802.05335v1",
+      "title": "Multimodal Generative Models for Scalable Weakly-Supervised Learning",
+      "published": "2018-02-14",
+      "version_date": "2018-02-14",
+      "date_source": "https://arxiv.org/abs/1802.05335v1",
+      "index": 7,
+      "sha256": "6e3c1b8c0cf795b8abda14d58646f22c9fd3edf68d0778fae790846b847e5dd8",
+      "cited_as": [
+        "L2"
+      ],
+      "sent_to": [
+        "literature_researcher",
+        "experimental_designer",
+        "plan_reviewer"
+      ],
+      "matching_terms": [
+        "data",
+        "image",
+        "inference",
+        "learning",
+        "missing",
+        "modal",
+        "modalities",
+        "multi",
+        "multimodal",
+        "training"
+      ],
+      "decision": "admitted"
+    },
+    {
+      "url": "https://arxiv.org/abs/1904.01775v1",
+      "title": "Multimodal Representation Learning using Deep Multiset Canonical Correlation",
+      "published": "2019-04-03",
+      "version_date": "2019-04-03",
+      "date_source": "https://arxiv.org/abs/1904.01775v1",
+      "index": 8,
+      "sha256": "5b16be7ef509bc025947f931866d70129c0a9a1a86a2314a20458e7b2cf27d37",
+      "cited_as": [
+        "L4"
+      ],
+      "sent_to": [
+        "literature_researcher",
+        "experimental_designer",
+        "plan_reviewer"
+      ],
+      "matching_terms": [
+        "canonical",
+        "correlation",
+        "data",
+        "learning",
+        "modalities",
+        "modality",
+        "multimodal",
+        "noisy",
+        "shared"
+      ],
+      "decision": "admitted"
+    },
+    {
+      "url": "https://arxiv.org/abs/1907.07739v1",
+      "title": "Deep Multi-View Learning via Task-Optimal CCA",
+      "published": "2019-07-17",
+      "version_date": "2019-07-17",
+      "date_source": "https://arxiv.org/abs/1907.07739v1",
+      "index": 9,
+      "sha256": "9127d81e5779fcfc8c8889625f33142118d6ffaa0e8f39985872860559e4174a",
+      "cited_as": [],
+      "sent_to": [
+        "literature_researcher"
+      ],
+      "matching_terms": [
+        "canonical",
+        "correlation",
+        "cross",
+        "data",
+        "learning",
+        "multi",
+        "multimodal",
+        "shared",
+        "view"
+      ],
+      "decision": "admitted"
+    },
+    {
+      "url": "https://arxiv.org/abs/1911.03393v1",
+      "title": "Variational Mixture-of-Experts Autoencoders for Multi-Modal Deep Generative Models",
+      "published": "2019-11-08",
+      "version_date": "2019-11-08",
+      "date_source": "https://arxiv.org/abs/1911.03393v1",
+      "index": 10,
+      "sha256": "6876389465e1dd4d7b8c3b438075fc1c1a6202463e9a49f9dc13695aed8923ad",
+      "cited_as": [],
+      "sent_to": [
+        "literature_researcher"
+      ],
+      "matching_terms": [
+        "cross",
+        "data",
+        "image",
+        "learning",
+        "modal",
+        "modalities",
+        "multi",
+        "multimodal",
+        "private",
+        "shared"
+      ],
+      "decision": "admitted"
+    },
+    {
+      "url": "https://arxiv.org/abs/2004.04386v1",
+      "title": "Spectral Discovery of Jointly Smooth Features for Multimodal Data",
+      "published": "2020-04-09",
+      "version_date": "2020-04-09",
+      "date_source": "https://arxiv.org/abs/2004.04386v1",
+      "index": 11,
+      "sha256": "a1ac3a1d0061efb894d869c40f32c5a6e73b3061022c5df1e7fa36837c2657ce",
+      "cited_as": [],
+      "sent_to": [],
+      "matching_terms": [
+        "canonical",
+        "correlation",
+        "data",
+        "features",
+        "multimodal",
+        "unsupervised"
+      ],
+      "decision": "input_limit"
+    },
+    {
+      "url": "https://arxiv.org/abs/2103.15069v1",
+      "title": "Self-supervised Discriminative Feature Learning for Multi-view Clustering",
+      "published": "2021-03-28",
+      "version_date": "2021-03-28",
+      "date_source": "https://arxiv.org/abs/2103.15069v1",
+      "index": 12,
+      "sha256": "cccc186cee448756644e3654a61544047e137b53ff1b7043e5c3c16493ccc2b5",
+      "cited_as": [],
+      "sent_to": [],
+      "matching_terms": [
+        "clustering",
+        "features",
+        "learning",
+        "multi",
+        "view"
+      ],
+      "decision": "input_limit"
+    },
+    {
+      "url": "https://arxiv.org/abs/2112.00739v1",
+      "title": "Incomplete Multi-view Clustering via Cross-view Relation Transfer",
+      "published": "2021-12-01",
+      "version_date": "2021-12-01",
+      "date_source": "https://arxiv.org/abs/2112.00739v1",
+      "index": 13,
+      "sha256": "7405f7ce5ffb57363ee1a62d478b17d4ea37eb6094c0c492c5f7fb5b7d0bd916",
+      "cited_as": [
+        "L6"
+      ],
+      "sent_to": [
+        "literature_researcher",
+        "experimental_designer",
+        "plan_reviewer"
+      ],
+      "matching_terms": [
+        "clustering",
+        "complete",
+        "cross",
+        "data",
+        "learning",
+        "missing",
+        "multi",
+        "view"
+      ],
+      "decision": "admitted"
+    }
+  ],
+  "admitted_order": [
+    "https://arxiv.org/abs/1802.05335v1",
+    "https://arxiv.org/abs/1911.03393v1",
+    "https://arxiv.org/abs/1602.01024v1",
+    "https://arxiv.org/abs/1610.03454v1",
+    "https://arxiv.org/abs/1904.01775v1",
+    "https://arxiv.org/abs/1907.07739v1",
+    "https://arxiv.org/abs/1611.05148v1",
+    "https://arxiv.org/abs/2112.00739v1"
+  ],
+  "reported_citations": [
+    {
+      "id": "L1",
+      "title": "On Deep Multi-View Representation Learning: Objectives and Optimization",
+      "url": "https://arxiv.org/abs/1602.01024v1"
+    },
+    {
+      "id": "L2",
+      "title": "Multimodal Generative Models for Scalable Weakly-Supervised Learning",
+      "url": "https://arxiv.org/abs/1802.05335v1"
+    },
+    {
+      "id": "L3",
+      "title": "Deep Variational Canonical Correlation Analysis",
+      "url": "https://arxiv.org/abs/1610.03454v1"
+    },
+    {
+      "id": "L4",
+      "title": "Multimodal Representation Learning using Deep Multiset Canonical Correlation",
+      "url": "https://arxiv.org/abs/1904.01775v1"
+    },
+    {
+      "id": "L5",
+      "title": "Variational Deep Embedding: A Generative Approach to Clustering",
+      "url": "https://arxiv.org/abs/1611.05148v1"
+    },
+    {
+      "id": "L6",
+      "title": "Incomplete Multi-view Clustering via Cross-view Relation Transfer",
+      "url": "https://arxiv.org/abs/2112.00739v1"
+    }
+  ]
+}

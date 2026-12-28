@@ -1,0 +1,5 @@
+{
+  "solver": "45790f05fea8aaa6c4adb5fa7a95346354d7a293c60233d03096982102fc7951",
+  "prior": "a6dddd946f147ba6fe1e8c6c9b03294a6b48a4a3998a5e7c0826eed6569e465a",
+  "note": "The second dry run exposed mismatched axes in the training-mean denominator. Use the training destination view for that mean. Before any grade and before receipt of any prediction file. Identical agent design and controls."
+}

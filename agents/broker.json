@@ -1,0 +1,13 @@
+{
+  "queries": [
+    "MNIST unsupervised multi-view clustering paired modalities",
+    "multimodal clustering complete training missing modality at test",
+    "paired multimodal learning single modality inference unimodal baselines",
+    "functional data clustering noisy curves multivariate image features",
+    "probabilistic canonical correlation shared private variation cross-modal reconstruction"
+  ],
+  "as_of": "2022-02-06",
+  "queries_from": "v3 role research intake, independent second packet",
+  "universe": "Coordinator-built historical index of first-version arXiv abstracts downloaded for this study. Title filter for 14 eligible candidate records. V3 ranks by overlap with the intake agent\u2019s queries. Only ranked abstracts and supplied records available. Raw corpus not redistributed. The titles, URLs, dates, hashes, decisions and citation IDs are in document-index.json.",
+  "indexed": 66
+}

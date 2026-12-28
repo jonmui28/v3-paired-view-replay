@@ -1,0 +1,217 @@
+{
+  "status": "ready_for_review",
+  "question": {
+    "question": "Can we recover the ten digit classes from unlabeled paired measurements, and still recognize the class of an unseen specimen when either measurement is missing?",
+    "context": "An archive contains a grayscale handwritten digit image of size 28 by 28 and a paired 20-point scalar trace on a common evenly spaced grid for each observation. There are separate lower- and higher-noise instruments. The same images are paired with the two conditions. Each trace belongs to just one image. Discover ten groups without any human class labels. The practical question is how much the second channel helps and how much transfers to each channel alone. Assess whether meaningful variation in measurements is reproduced across modalities. The archive is available for offline study.",
+    "constraints": [
+      "Problem-defined scientific goal: {\"target\":\"Can one recover the same ten classes from two paired instruments, and recognize new specimens with either view missing?\",\"unit\":\"fraction of held-out examples\",\"criterion\":\"Maximize average clustering accuracy across two noise conditions and three observation configurations, using no categories for model building or selection. Also examine transfer and challenge whether the pairing carries useful evidence.\"}",
+      "No train, validation or test classes for any modeling, selection or stopping. Group identity is arbitrary. Match ten clusters to true classes by optimal one-to-one assignment during final scoring only. Evaluate both channels, image alone, and trace alone at test, for each condition following paired training. Keep the two conditions separate in fitting; no paired high/low pooling. 54000 training pairs, 6000 validation pairs and a separate 10000-case final test. Use standard MNIST images without pretrained weights. No future publications, target solution, model memory claims, repository browsing, hidden answers, or live web. Search the coordinator's date-limited source index. Provide prior evidence or explicit uncertainty. Historical trial, fixed budget of five experimental passes, no new physical measurements.",
+      "Historical cutoff: only sources public through 2022-02-06, based on the supplied source corpus. No other literature claims. Predeclare an exact independent comparison with image-only and trace-only baselines. The grader holds all numeric classes. Score each configuration's cluster accuracy separately. Use continuous proxies for model selection, record leakage concerns. Each experimental pass is a full deterministic evaluation over two noise regimes and ten matched independent restarts or explicitly specified contrasts, at most five passes. It is OK to finish with fewer once all questions are answered. The same fixed unlabeled validation partition is reused. No choosing by accuracy. The computing envelope is CPU only, Python NumPy, SciPy, scikit-learn, on a single CPU thread per replicate, 2 GB per job, 8 CPU minutes per replicate. No torch or network on the worker. Propose a concrete, concise executable numerical approach a fresh engineer can implement with available packages. Include the exact step for scoring new images when the other instrument is missing, and a pairing-destruction test. Ignore memorized results. Citation IDs required for supplied prior methods.",
+      "The archive comes with these telemetry facts. The test score is optimal one-to-one group matching separately per setting. Measure transfer across channels as a secondary endpoint. No access to classes for selecting a hyperparameter. Do not assume the archive contains direct numerical codes unless tested. Use only supplied information.",
+      "Use at most 5 measurements."
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "L1",
+        "title": "On Deep Multi-View Representation Learning: Objectives and Optimization",
+        "url": "https://arxiv.org/abs/1602.01024v1",
+        "access": "abstract",
+        "finding": "The authors trained on multiple unlabeled views and used one view for downstream tasks. They report that deep canonically correlated autoencoders (DCCAE) achieved the best results on most image, speech, and text tasks they evaluated.",
+        "applicability": "This study directly addresses single-view use after multi-view training. For clustering, compare DCCAE features with features learned from the available view alone, using the same clustering procedure. The excerpt leaves the clustering performance of both approaches open."
+      },
+      {
+        "id": "L2",
+        "title": "Multimodal Generative Models for Scalable Weakly-Supervised Learning",
+        "url": "https://arxiv.org/abs/1802.05335v1",
+        "access": "abstract",
+        "finding": "The authors combine product-of-experts inference, parameter sharing, and subsampled training to handle combinations of missing modalities. They report strong weakly supervised results on four datasets.",
+        "applicability": "The inference network is a candidate for estimating a shared representation from whichever modality is available at test time. Check whether training included single-modality subsets and whether the model retains clustering accuracy when training uses complete pairs exclusively."
+      },
+      {
+        "id": "L3",
+        "title": "Deep Variational Canonical Correlation Analysis",
+        "url": "https://arxiv.org/abs/1610.03454v1",
+        "access": "abstract",
+        "finding": "The authors extend the latent-variable interpretation of linear CCA to nonlinear observation models. They report that VCCA-private can separate common and view-specific information without direct supervision of that separation.",
+        "applicability": "VCCA-private provides a way to investigate whether digit identity and variation specific to a curve or image occupy different latent subspaces. Check which variables can be inferred from one view and how the model handles the missing view\u2019s private variation during cross-modal reconstruction."
+      },
+      {
+        "id": "L4",
+        "title": "Multimodal Representation Learning using Deep Multiset Canonical Correlation",
+        "url": "https://arxiv.org/abs/1904.01775v1",
+        "access": "abstract",
+        "finding": "The authors report recovery of a common signal under additive and multiplicative noise in synthetic experiments. They also report results on noisy handwritten datasets and examine sensitivity to minibatch size and embedding dimension.",
+        "applicability": "The synthetic experiments motivate testing how noise affects shared features. The method targets more than two modalities. Its applicability to paired curves and images requires checking the number of views, the noise process, and the evaluation task. The excerpt gives no dataset names."
+      },
+      {
+        "id": "L5",
+        "title": "Variational Deep Embedding: A Generative Approach to Clustering",
+        "url": "https://arxiv.org/abs/1611.05148v1",
+        "access": "abstract",
+        "finding": "VaDE uses a Gaussian mixture to generate latent embeddings and a neural network to decode them into observations. The authors report improvements over clustering baselines on four benchmarks.",
+        "applicability": "VaDE supplies a candidate unsupervised baseline for each modality separately. Combining its mixture model with multi-view inference would be an original extension. The excerpt gives no evidence on cluster assignment from a single view after paired training."
+      },
+      {
+        "id": "L6",
+        "title": "Incomplete Multi-view Clustering via Cross-view Relation Transfer",
+        "url": "https://arxiv.org/abs/2112.00739v1",
+        "access": "abstract",
+        "finding": "The authors transfer inter-instance relationships across views to construct a graph for recovering missing data. They use attention to fuse view-specific representations and jointly optimize recovery and clustering.",
+        "applicability": "This method directly addresses clustering with missing views. Check whether its graph can accommodate a new test instance with only one observed view, which other instances it needs at inference, and whether the reported experiments used complete training pairs."
+      }
+    ],
+    "limitations": [
+      "The review was restricted to the supplied excerpts. All six cited sources were read at abstract level. The packet supplied URLs but no source IDs, so L1\u2013L6 are local identifiers.",
+      "No supplied excerpt identifies a paired MNIST curve\u2013image dataset or documents how pairs were formed. The handwritten datasets in L4 remain unnamed. No official dataset record was supplied.",
+      "The excerpts leave open whether any study combined fully paired, unlabeled training with single-view clustering on previously unseen test instances. For L2, the distinction between complete source records and subsampled training inputs matters. For L6, the graph\u2019s access to test instances matters.",
+      "No supplied excerpt directly evaluates functional clustering of noisy curves paired with multivariate image features. Curve sampling, smoothing, alignment, and the relationship between simulated noise and observed variation remain unverified.",
+      "Original hypothesis for testing: clustering the shared variables from L3 may improve agreement between curve-only and image-only assignments when noise is specific to one view. Compare against shared-plus-private features and separate L5 models on identical held-out pairs.",
+      "Experimental inference to check: agreement between views can arise from shared nuisance variation. Evaluate cluster agreement separately from digit-label recovery and cross-modal reconstruction, reserving digit labels for evaluation. The excerpts provide no results for this comparison."
+    ]
+  },
+  "brief": {
+    "question": "After unlabeled paired training within each noise condition, how accurately can ten clusters recover the ten digit classes of unseen specimens when both instruments, the image alone, or the trace alone are available? The search objective is to maximize the equal-weight mean of six held-out accuracies. The scientific questions are how much paired training helps each instrument, whether correct pairing contributes useful evidence, and how much variation transfers between instruments. The supplied evidence leaves these outcomes unresolved.",
+    "hypotheses": [
+      "Original hypothesis H1. Paired training improves image-only and trace-only accuracy over the corresponding independently trained single-instrument baselines. Evaluate each contrast separately in each noise condition.",
+      "Original hypothesis H2. Observing both instruments improves accuracy over each single-view configuration of the same paired model in each noise condition.",
+      "Original hypothesis H3. Correctly paired training yields higher accuracy than training with randomly reassigned traces. Compare all six settings, preserving the marginal observations.",
+      "Original hypothesis H4. Each instrument predicts some held-out variation in the other beyond a training-mean predictor. The strength of transfer may differ by direction and noise condition.",
+      "Experimental inference. No scores, transfer estimates, or pairing-control results were supplied. The archive description alone establishes neither class recovery nor direct numerical encoding in the traces."
+    ],
+    "constraints": [
+      "Problem-defined scientific goal: {\"target\":\"Can one recover the same ten classes from two paired instruments, and recognize new specimens with either view missing?\",\"unit\":\"fraction of held-out examples\",\"criterion\":\"Maximize average clustering accuracy across two noise conditions and three observation configurations, using no categories for model building or selection. Also examine transfer and challenge whether the pairing carries useful evidence.\"}",
+      "No train, validation or test classes for any modeling, selection or stopping. Group identity is arbitrary. Match ten clusters to true classes by optimal one-to-one assignment during final scoring only. Evaluate both channels, image alone, and trace alone at test, for each condition following paired training. Keep the two conditions separate in fitting; no paired high/low pooling. 54000 training pairs, 6000 validation pairs and a separate 10000-case final test. Use standard MNIST images without pretrained weights. No future publications, target solution, model memory claims, repository browsing, hidden answers, or live web. Search the coordinator's date-limited source index. Provide prior evidence or explicit uncertainty. Historical trial, fixed budget of five experimental passes, no new physical measurements.",
+      "Historical cutoff: only sources public through 2022-02-06, based on the supplied source corpus. No other literature claims. Predeclare an exact independent comparison with image-only and trace-only baselines. The grader holds all numeric classes. Score each configuration's cluster accuracy separately. Use continuous proxies for model selection, record leakage concerns. Each experimental pass is a full deterministic evaluation over two noise regimes and ten matched independent restarts or explicitly specified contrasts, at most five passes. It is OK to finish with fewer once all questions are answered. The same fixed unlabeled validation partition is reused. No choosing by accuracy. The computing envelope is CPU only, Python NumPy, SciPy, scikit-learn, on a single CPU thread per replicate, 2 GB per job, 8 CPU minutes per replicate. No torch or network on the worker. Propose a concrete, concise executable numerical approach a fresh engineer can implement with available packages. Include the exact step for scoring new images when the other instrument is missing, and a pairing-destruction test. Ignore memorized results. Citation IDs required for supplied prior methods.",
+      "The archive comes with these telemetry facts. The test score is optimal one-to-one group matching separately per setting. Measure transfer across channels as a secondary endpoint. No access to classes for selecting a hyperparameter. Do not assume the archive contains direct numerical codes unless tested. Use only supplied information.",
+      "Use at most 5 measurements.",
+      "Use the same specimen split across conditions. Fit each condition separately on 54,000 pairs, reuse the fixed 6,000-pair validation partition, and reserve 10,000 separate specimens for final scoring. Use standard 28 \u00d7 28 MNIST images and paired 20-point traces on the common grid. Use no pretrained weights or new physical measurements.",
+      "The grader alone holds numeric classes. Exclude all train, validation, and test categories from fitting, selection, and stopping. For each restart and setting, the grader maximizes the diagonal sum of the 10 \u00d7 10 cluster-by-class count table by one-to-one assignment and divides by 10,000. Report all six fractions, their equal-weight mean, and averages across ten matched restarts. Matching occurs only at final scoring. This measures cluster recovery with a separate mapping per setting. No success threshold was supplied.",
+      "Proposed procedure, original and untested. Within each condition, flatten images, subtract training means, and retain 32 image principal components using randomized PCA. Center traces and retain all 20 coordinates. Divide each view by its training root-mean-square Euclidean norm, using 1 for a zero norm. Fit ten centers by k-means++ and Lloyd iterations on concatenated views scaled by 1/\u221a2 each. Use one initialization per seed 0\u20139, at most 100 iterations, and tolerance 0.0001. Store each center\u2019s two blocks in the corresponding unweighted coordinates.",
+      "For a new image alone, subtract the training image mean, project onto the saved components, divide by the saved image scale, and return the index of the nearest image center block by squared Euclidean distance. Apply the corresponding trace transform and trace blocks for trace alone. With both views, minimize the mean of the two squared distances. Break ties by lowest cluster index.",
+      "Predeclare three full passes using both conditions and ten matched seeds per pass. Pass 1 fits the paired model. Pass 2 fits independent ten-cluster image-only and trace-only models using exactly the same respective transforms, seeds, and k-means settings. Compare each with its paired-model single-view counterpart on identical specimens. Pass 3 applies a seeded random derangement of training trace rows within each condition before paired fitting, using the same permutation across conditions per restart. Keep validation and test pairs intact. Cap all work at five passes.",
+      "Use mean validation squared distance to the nearest center, averaged equally over the six settings and ten restarts, as the continuous paired-model selection criterion to minimize. Keep controls out of selection. Freeze predictions before grading. Record repeated validation use, possible specimen overlap across splits, and any evidence of trace encoding as leakage concerns.",
+      "For secondary transfer, fit a linear ridge regression in each direction on the transformed training pairs, minimizing mean squared Euclidean error plus 0.001 times the squared Frobenius norm of the coefficient matrix. On held-out pairs report one minus total squared prediction error divided by total squared error of the training-mean predictor, separately by direction and condition. Flag zero denominators as undefined. Repeat with the shuffled training pairs.",
+      "Report paired differences in accuracy and transfer with 95% bootstrap intervals. Resample specimen indices jointly across settings and matched seeds jointly across methods, recomputing optimal assignments within each resample at the grader. These intervals condition on the fixed training and validation partitions.",
+      "Use CPU-only Python with NumPy, SciPy, and scikit-learn, one thread per replicate, 2 GB and eight CPU minutes per replicate. Runtime and memory feasibility remain unverified. Workers have no network or torch access.",
+      "Restrict prior-method evidence to the coordinator\u2019s supplied index of sources public through 2022-02-06. No source records, IDs, titles, or URLs were supplied here. The proposed procedure has no verified historical attribution. Exclude live web searches, repositories, later publications, target solutions, hidden answers, and recalled results."
+    ],
+    "open_questions": [
+      "Where is the coordinator\u2019s date-limited source index, including source IDs, exact titles, URLs, and public dates? Historical method claims remain unverified pending access.",
+      "Do specimen identifiers confirm that the same images occupy corresponding splits in both conditions and that no specimen crosses partitions?",
+      "How were the traces generated, and what provenance or blinded grader checks are available to test for direct numerical class encoding?",
+      "Can the grader recompute assignments for bootstrap samples and return paired uncertainty estimates within the measurement budget?",
+      "Does the five-measurement limit count the two independent baselines together as one contrast pass, and can transfer scoring run within each corresponding fit?"
+    ]
+  },
+  "design": {
+    "methods": [
+      "Randomized principal component analysis",
+      "K-means++ initialization with Lloyd iterations",
+      "Bidirectional ridge regression",
+      "Training-pair derangement",
+      "Optimal one-to-one assignment",
+      "Paired bootstrap"
+    ],
+    "controls": [
+      "All methods are proposed and untested. The available-method list is empty. The factory and researcher retain execution setup and approval. Confirm package support, grader capabilities and accounting before execution. Use CPU-only Python, NumPy, SciPy and scikit-learn with one thread, 2 GB and eight CPU minutes per condition-by-seed replicate. Runtime and peak memory remain unverified. Use no pretrained weights, torch, network access or new physical measurements.",
+      "The supplied corpus through 2022-02-06 contains six abstracts with local IDs. L1 motivates comparing single-view use after multi-view training with independent single-view learning. L2 motivates checking which views training and inference require. L3 motivates examining shared versus view-specific variation. L4 motivates separate noise analyses. L5 supplies precedent for unsupervised single-view clustering, and L6 motivates checking whether missing-view inference requires other test cases. The proposed numerical procedure is original. The excerpts establish neither its performance nor the archive's provenance. The coordinator's searchable index and official source IDs are missing, so historical coverage remains unverified.",
+      "Before fitting, verify specimen IDs, row alignment, split sizes, duplicate or overlapping specimens, common condition membership, finite 28 \u00d7 28 image values and 20 trace values on the common grid. Use the same 54,000 training, 6,000 validation and 10,000 final specimens across conditions. Fit each condition separately. Exclude category fields, filenames, row indices and specimen IDs from features. The grader alone holds classes. Record partition reuse, duplicate checks, trace provenance and any suspicious ordering, quantization or repeated trace patterns. Request a blinded provenance audit for direct numerical class encoding. A predictive association alone cannot establish how traces were generated.",
+      "Pass 1 fits the paired model for seeds 0 through 9 in both conditions. Flatten images, subtract training means and project onto 32 randomized principal components using the restart seed, 10 oversamples and 4 power iterations. Center traces by training coordinate means and keep all 20 coordinates. Divide each transformed view by its training root-mean-square Euclidean norm, substituting 1 for zero. Save means, projection and scales for reuse across all passes within that condition and seed. Fit ten centers on concatenated views each weighted by 1/\u221a2. Use k-means++, one initialization per seed, Lloyd iterations, maximum 100 iterations and tolerance 0.0001. Multiply each fitted center block by \u221a2 to recover unweighted coordinates. Record convergence and occupied clusters.",
+      "For a new image alone, flatten it, subtract the saved training image mean, multiply by the saved component matrix transpose, divide by the saved image scale and choose the nearest unweighted image center block by squared Euclidean distance. For trace alone, subtract the training trace mean, divide by the trace scale and use trace blocks. With both views minimize the mean of the two squared distances to the same center index. Break ties by lowest index. Each prediction uses only the available observations of that specimen. Verify that withholding the unused input gives the same single-view prediction as removing it entirely.",
+      "The fixed paired strategy suffices for this design. Record mean nearest-center squared validation distance using the applicable prediction distance, weighting all six settings and ten restarts equally. Minimize this continuous proxy if comparing eligible paired candidates. Only one candidate is specified, so retain all ten restarts. Exclude independent and shuffled controls from selection. Reuse of validation can bias exploratory comparisons, and lower distance need not imply higher class accuracy. Freeze all predictions, transformations and analysis choices before the grader releases scores.",
+      "Pass 2 fits two independent ten-center models per condition and seed, one on the saved image features and one on the saved trace features, with identical k-means settings and matched seeds. Original H1 compares paired image-only accuracy minus independent image accuracy and paired trace-only accuracy minus independent trace accuracy separately within each condition. Original H2 compares both-view accuracy minus each single-view accuracy of the paired model within each condition. Use identical test specimens for all contrasts. Zero or negative observed differences challenge the corresponding directional hypothesis. Retain the independent models as fixed comparators in any subsequent study of view weighting.",
+      "Pass 3 shuffles only training traces. For each restart s, use NumPy default_rng(10000+s) to draw permutations of the 54,000 aligned specimen positions until none maps a position to itself. Apply the same permutation across conditions and verify bijection, zero fixed points and preserved marginal observations. Refit paired clustering with matched transforms and seeds. Keep validation and test pairs intact. Original H3 compares intact minus shuffled accuracy separately in all six settings. A negligible or reversed contrast challenges the value of correct pairing for this procedure. If that occurs, the next study should compare independent representations with an explicitly shared representation under the same destruction control. Such a follow-up requires a new frozen plan after grading.",
+      "In passes 1 and 3 fit both transfer directions within condition on the corresponding transformed training pairs. For source X and destination Y, solve (X\u1d40X/54000 + 0.001 I)B = X\u1d40Y/54000 and predict XB. On intact test pairs report 1 \u2212 \u03a3\u1d62\u2016y\u1d62 \u2212 x\u1d62B\u2016\u00b2/\u03a3\u1d62\u2016y\u1d62 \u2212 \u0233train\u2016\u00b2 by direction, condition and restart. Flag zero denominators as undefined. Original H4 predicts positive transfer relative to the training mean. Also report intact minus shuffled transfer. Weak or reversed transfer challenges a shared linear signal and would motivate examining view-specific variation in a subsequent experiment. Transfer concerns normalized retained features, including only 32 image components. It does not identify digit-specific information.",
+      "For the grader's final evaluation, check exactly 10,000 predictions per setting and restart, valid cluster indices, complete class records and count-table totals. Maximize the diagonal sum of each 10 \u00d7 10 cluster-by-class table independently by one-to-one assignment. Report all six fractions and their equal-weight mean per restart, then average over ten matched restarts. Also report each independent baseline, each shuffled setting and every prespecified paired contrast. As a label-free diagnostic of consistent cluster identity, report the fraction of paired test specimens receiving the same image-only and trace-only index from the paired model per condition. Separate optimal mappings can conceal disagreement, and shared nuisance variation can produce agreement.",
+      "Proposed uncertainty analysis for estimates and directional contrasts uses 2,000 paired percentile bootstrap draws with NumPy default_rng(20220206). Draw 10,000 specimen positions and ten restart positions with replacement, sharing indices across conditions, settings and methods. The grader recomputes each optimal assignment within each draw. Recompute transfer ratios from resampled errors. Report the 2.5th and 97.5th percentiles for accuracies, their mean, transfer and paired differences. These pointwise intervals describe specimen and restart uncertainty conditional on the fixed training and validation partitions. They supply no adoption cutoff or simultaneous guarantee. If grader resampling is unavailable, report observed estimates, paired differences and restart dispersion, and identify specimen uncertainty as unresolved.",
+      "The proposed budget counts a full two-condition, ten-restart contrast as one measurement. Pass 1 includes 20 paired clustering fits, 20 PCA fits and 40 directional ridge fits. Pass 2 includes 20 image and 20 trace clustering fits. Pass 3 includes 20 shuffled clustering fits and 40 directional ridge fits. Total work is 60 condition-by-seed replicates containing 80 clustering, 20 PCA and 80 ridge fits, with scoring and resampling included. Confirm that both independent models count together and that embedded transfer and grader resampling fit the pass definition. Counting the independent arms separately would use four passes. Resolve any accounting conflict before execution."
+    ],
+    "primary_metric": "Equal-weight mean of six held-out clustering accuracies across two separately fitted noise conditions and three observation configurations, averaged across ten matched restarts. Each accuracy is the grader's maximum one-to-one matched count divided by 10,000, in units of fraction of held-out specimens. Maximize this quantity as the scientific objective. Use only unlabeled validation distance for model selection. Report all six estimates and uncertainty. No success threshold was supplied. Class recovery, pairing benefit and transfer remain unresolved pending measurement.",
+    "measurement_budget": 5,
+    "stopping_rule": "Complete the three prespecified passes under the stated accounting, then stop. The ceiling is five full passes including any separately charged baseline or necessary validity rerun. Reserve spare capacity for correcting documented execution or validity failures before grading. Freeze predictions together and grade once. Never use class scores for selection, stopping or further passes. If split overlap, misalignment, category leakage into modeling, incorrect missing-view inputs, a faulty derangement or scoring errors compromise an estimate, withhold the affected estimate until corrected within budget. If the cap or resource envelope prevents correction, mark it unresolved. Missing provenance, an unavailable encoding audit, incomplete historical records or unavailable bootstrap support leave stronger claims unresolved while permitting valid observed archive fractions and contrasts with explicit limitations. If split independence cannot be verified, describe scores as fractions on the designated test rows and flag uncertainty about generalization to new specimens. Evidence of encoded traces limits interpretation as independent instrument evidence. Report all directional outcomes without a pass/fail threshold. Any changes motivated by final contrasts belong to a subsequent experiment."
+  },
+  "review": {
+    "verdict": "ready",
+    "findings": [
+      "The primary estimate answers the stated question. For each restart, the grader independently matches ten clusters to ten classes in each setting and divides the matched count by 10,000 specimens. Equal weighting across the six settings and ten restarts preserves the objective. The fixed strategy needs no model selection. Validation distance supplies a label-free diagnostic, and the bootstrap intervals quantify uncertainty without adding a success threshold.",
+      "The comparisons isolate distinct questions. Paired and independent single-view models use the same features, seeds and test specimens. The training derangement preserves each instrument\u2019s observations while breaking specimen correspondence and leaving test pairs intact. For missing-view inference, removing the unavailable input must give the same prediction as withholding it. Separate optimal class mappings can conceal disagreement between views, which the same-specimen cluster-index agreement diagnostic addresses.",
+      "Validity checks apply to the claims they support. A faulty derangement invalidates the pairing contrast while leaving an otherwise valid intact-model score reportable. Incorrect missing-view inputs invalidate the affected setting and any six-setting mean that uses it. Unverified split independence limits reporting to fractions on the designated test rows. A new-specimen interpretation requires evidence of disjoint specimens, and an independent-instrument interpretation requires trace provenance or a blinded encoding audit.",
+      "The supplied abstracts L1\u2013L6 motivate the comparisons but supply no performance estimate for this archive. Class recovery, pairing benefit and directional transfer remain unmeasured. The ridge endpoint measures predictable variation in the retained features. Even positive transfer would require additional evidence to attribute that variation to digit identity.",
+      "The three planned passes fit the five-pass ceiling under the stated accounting. Charging the independent baselines separately would use four. Runtime and peak memory still require verification on the specified worker. If the grader cannot recompute assignments on resampled specimens, the observed fractions and paired differences remain reportable with restart dispersion, while specimen-level uncertainty remains unresolved."
+    ],
+    "requested_changes": [],
+    "unresolved_questions": []
+  },
+  "traces": [
+    {
+      "iteration": null,
+      "historical": true,
+      "role_id": "literature_researcher",
+      "status": "valid",
+      "id": "literature_researcher",
+      "version": 3,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "input_schema": "literature-request.v2",
+      "output_schema": "literature-review.v1",
+      "role_sha256": "93e55425188799f702312d61e9ef020e08b515a63dbb25d3ae744a7a8dfc8d55",
+      "web_search": "disabled",
+      "input_sha256": "67fabc3d9928c15e1eb931f95c2fb25d9d4aa9cf57fd066f6c675a00855e71db",
+      "exit_code": 0
+    },
+    {
+      "iteration": null,
+      "historical": true,
+      "role_id": "research_intake",
+      "status": "valid",
+      "id": "research_intake",
+      "version": 2,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "low",
+      "input_schema": "research-request.v1",
+      "output_schema": "research-brief.v1",
+      "role_sha256": "6f50da14193216687e0cede3d45a86bf7df9f006c5e4c98ed78533d9c1fb6f3d",
+      "web_search": "disabled",
+      "input_sha256": "e7d866b1bbcf31a78644008c7534d51216626e2d8d8f107a5d36c4c1ddc56a86",
+      "exit_code": 0
+    },
+    {
+      "iteration": 1,
+      "historical": true,
+      "role_id": "experimental_designer",
+      "status": "valid",
+      "id": "experimental_designer",
+      "version": 8,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "input_schema": "design-input.v3",
+      "output_schema": "draft-design.v1",
+      "role_sha256": "91e42da587783aba2fb9bfc523c45f67d1300569ac3bccff57e34f84309e1cb5",
+      "web_search": "disabled",
+      "input_sha256": "10ae14f327c77b59e5c50b8d4045cc323dfd361f1fd0bcadeaa62271418f3f34",
+      "exit_code": 0
+    },
+    {
+      "iteration": 1,
+      "historical": true,
+      "role_id": "plan_reviewer",
+      "status": "valid",
+      "id": "plan_reviewer",
+      "version": 8,
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "input_schema": "design-review-input.v3",
+      "output_schema": "design-review.v2",
+      "role_sha256": "7656aa64f51e04cf955b040b8c5bcf548e09720da91d66f39a7b5ac3b525c2ef",
+      "web_search": "disabled",
+      "input_sha256": "a68ce5b763c3edcdef9e7914ebf529b948c7854658954715e45210b51a1f02c1",
+      "exit_code": 0
+    }
+  ]
+}
