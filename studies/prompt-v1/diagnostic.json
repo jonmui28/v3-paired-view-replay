@@ -1,0 +1,42 @@
+{
+  "baseline_quiet": {
+    "mse": 0.03588415827883561,
+    "training_mean_mse": 5.084784517412566,
+    "skill": 0.9929428359931572
+  },
+  "baseline_noisy": {
+    "mse": 0.8906289755583174,
+    "training_mean_mse": 5.5737582044353635,
+    "skill": 0.8402103315408279
+  },
+  "open_quiet": {
+    "mse": 0.03283373517026564,
+    "training_mean_mse": 5.084784517412566,
+    "skill": 0.9935427479654588
+  },
+  "open_noisy": {
+    "mse": 0.893721625990388,
+    "training_mean_mse": 5.5737582044353635,
+    "skill": 0.8396554724460058
+  },
+  "alternative_quiet": {
+    "mse": 0.029258879994696185,
+    "training_mean_mse": 5.084784517412566,
+    "skill": 0.9942457974581812
+  },
+  "alternative_noisy": {
+    "mse": 0.8923194246705222,
+    "training_mean_mse": 5.5737582044353635,
+    "skill": 0.8399070444138659
+  },
+  "explanation_quiet": {
+    "mse": 0.03777248734851575,
+    "training_mean_mse": 5.084784517412566,
+    "skill": 0.9925714674399344
+  },
+  "explanation_noisy": {
+    "mse": 0.8854609929250911,
+    "training_mean_mse": 5.5737582044353635,
+    "skill": 0.841137530469033
+  }
+}

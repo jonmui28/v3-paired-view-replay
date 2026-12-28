@@ -1,0 +1,1164 @@
+{
+  "input": {
+    "snapshot": {
+      "schema_version": 1,
+      "source": "replay",
+      "question": "How do three independent design paths differ in scientific explanation, clustering and prediction? Did anyone test an adequate quantitative relationship between the two channels and the groups?",
+      "remaining_measurements": 0,
+      "actions": [],
+      "context": {
+        "study": "Paired digit images and 20 measurements under two conditions. Ten groups. Five candidates after identical control. Independent model contexts. No test feedback. One trajectory per instruction. Noisy synthetic traces. Agents knew a generic catalog including smoothed blocks, line with free intercept, polynomial and single basis t**p coefficient fit through origin as well as nonlinear methods. All had to specify hypotheses and predictions. Development used shuffled-adjusted cross-channel agreement plus restart consistency (4 starts). Highest eligible score wins; tie keeps earlier result. Shape of true function and labels withheld. Same held-out image IDs with new noise, label matching by optimal permutation separately per cell and seed. Joint assignment mean is primary across 10 restarts and noise settings. Intervals over restart indices only. No exchange between planners.",
+        "instruction": "Use only the supplied data. Give concise numerical findings, quantify effects versus baseline, distinguish method use from independent scientific discovery and assess whether predictions were disproved by the tests. Common suffix MSE diagnostic uses prototype means in all arms and was coordinator imposed only. Discuss what remains unknown. Do not cite outside results. Limit to 400 words."
+      },
+      "evidence": [
+        {
+          "id": "development",
+          "kind": "comparison",
+          "details": {
+            "arm1": {
+              "selected": 4,
+              "designs": [
+                {
+                  "step": 0,
+                  "config": {
+                    "image": "pca",
+                    "trace": "raw",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.7016249999999999,
+                      "shuffled": 0.06987499999999999,
+                      "stability": 0.7527007420732572,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7075833333333333,
+                      "shuffled": 0.07870833333333334,
+                      "stability": 0.8262988296811629,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.709906142938605
+                },
+                {
+                  "step": 1,
+                  "config": {
+                    "image": "pca",
+                    "trace": "smooth",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.7197083333333334,
+                      "shuffled": 0.0695,
+                      "stability": 0.7409757070798242,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7068749999999999,
+                      "shuffled": 0.08875,
+                      "stability": 0.8182039390098423,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.70687824485575
+                },
+                {
+                  "step": 2,
+                  "config": {
+                    "image": "pca",
+                    "trace": "line",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.6767916666666667,
+                      "shuffled": 0.048791666666666664,
+                      "stability": 0.7589393177011897,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.491625,
+                      "shuffled": 0.08395833333333333,
+                      "stability": 0.6815399936032405,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.6190364944927742
+                },
+                {
+                  "step": 3,
+                  "config": {
+                    "image": "hog",
+                    "trace": "raw",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.7945416666666667,
+                      "shuffled": 0.13120833333333334,
+                      "stability": 0.8136309500326477,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7524583333333335,
+                      "shuffled": 0.10149999999999999,
+                      "stability": 0.7801061095067194,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7270071815515085
+                },
+                {
+                  "step": 4,
+                  "config": {
+                    "image": "hog",
+                    "trace": "raw",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "multi"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.8084166666666667,
+                      "shuffled": 0.1272083333333333,
+                      "stability": 0.9098457561003769,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7465833333333334,
+                      "shuffled": 0.079,
+                      "stability": 0.9039983793231569,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7906589505225502
+                },
+                {
+                  "step": 5,
+                  "config": {
+                    "image": "hog",
+                    "trace": "smooth",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "multi"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.8254583333333333,
+                      "shuffled": 0.09975,
+                      "stability": 0.8799112181617834,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.766625,
+                      "shuffled": 0.09929166666666667,
+                      "stability": 0.8291038070363013,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7755141729661879
+                }
+              ],
+              "forecasts": [
+                {
+                  "previous_prediction_check": "No previous prediction exists. Step 0 establishes the control score of 0.70991.",
+                  "hypothesis": "Original hypothesis: neighboring readings contain redundant shared information, so averaging them will suppress irrelevant variation while preserving transferable structure.",
+                  "rationale": "Five block means test whether fine-scale trace variation is necessary. Keeping every other setting from step 0 fixed isolates the effect of smoothing.",
+                  "prediction": "Compared with step 0, noisy agreement will increase from 0.7076 to at least 0.7200, and the overall score will exceed 0.70991.",
+                  "falsifier": "Noisy agreement at or below 0.7076 falsifies the predicted directional improvement. An overall score at or below 0.70991 fails the incumbent comparison.",
+                  "uncertainty": "Block averaging may erase informative local differences. Changes in clustering geometry could affect agreement independently of class recovery, which remains unobserved."
+                },
+                {
+                  "previous_prediction_check": "Step 1 missed the predicted noisy agreement of 0.7200 by 0.0131. Its score of 0.70688 fell below step 0 by 0.00303, falsifying both directional predictions.",
+                  "hypothesis": "Original hypothesis. A fitted intercept and slope capture the shared trace information more consistently than separate block averages because every reading contributes to the fitted trend.",
+                  "rationale": "Replace the raw trace from step 0 with a straight-line fit while holding image processing, weighting, fusion and solver fixed. Comparing against step 1 also tests whether stronger compression improves noisy transfer.",
+                  "prediction": "Noisy agreement will reach at least 0.7200 and noisy stability will exceed step 1's 0.8182. The overall score will exceed step 0's 0.70991.",
+                  "falsifier": "Noisy agreement at or below 0.70758 falsifies the directional transfer hypothesis. A score at or below 0.70990614 fails the incumbent comparison.",
+                  "uncertainty": "Changing trace dimensionality can alter clustering geometry even after RMS scaling. The shared images and unobserved class assignments limit conclusions about genuine class recovery."
+                },
+                {
+                  "previous_prediction_check": "Step 2 noisy agreement was 0.4916, missing the 0.7200 target by 0.2284. Noisy stability was 0.6815 against 0.8182, and the score of 0.61904 missed step 0 by 0.09087.",
+                  "hypothesis": "Original hypothesis. Local stroke orientations capture image structure that corresponds more consistently to the raw readings than global pixel variation does.",
+                  "rationale": "Replace PCA with local oriented gradient histograms while retaining all other step 0 settings. This isolates the image representation after two unsuccessful attempts to compress the readings.",
+                  "prediction": "Relative to step 0, noisy agreement will increase from 0.7076 to at least 0.7300. The overall score will exceed 0.70991.",
+                  "falsifier": "Noisy agreement at or below 0.70758 falsifies the directional prediction. A score at or below 0.70990614 fails the incumbent comparison.",
+                  "uncertainty": "The image transformation also changes feature dimensionality and distance geometry, potentially affecting clustering independently of stroke information. Agreement and stability cannot establish class accuracy without the unavailable class assignments."
+                },
+                {
+                  "previous_prediction_check": "Step 3 noisy agreement reached 0.75246, exceeding the 0.7300 target by 0.02246. Its score of 0.72701 exceeded step 0 by 0.01710, confirming both predictions.",
+                  "hypothesis": "Original hypothesis. Selecting the lowest-inertia solution from four starts will reduce sensitivity to initialization while preserving the cross-channel association observed in step 3.",
+                  "rationale": "Keep the step 3 representation fixed and change only the solver. This tests whether initialization accounts for the decline in noisy stability.",
+                  "prediction": "Noisy stability will increase from 0.78011 to at least 0.8000, while noisy shuffled-adjusted agreement will remain above 0.6400. The overall score will exceed 0.72700718.",
+                  "falsifier": "Noisy stability at or below 0.78011 falsifies the directional prediction. A score at or below 0.72700718 fails the incumbent comparison.",
+                  "uncertainty": "Lower inertia may favor reproducible partitions that have weak correspondence to the underlying classes. Increased stability alone cannot establish improved class recovery."
+                },
+                {
+                  "previous_prediction_check": "Step 4 noisy stability reached 0.90400, exceeding the 0.8000 target by 0.10400. Noisy adjusted agreement reached 0.66758 against 0.6400, and the score reached 0.79066 against 0.72701, satisfying all predictions.",
+                  "hypothesis": "Original hypothesis. Five block means preserve useful trace variation while suppressing fluctuations, and multiple starts will limit the stability loss observed with smoothing in step 1.",
+                  "rationale": "Smoothing increased quiet adjusted agreement by 0.01846 between steps 0 and 1, although noisy adjusted agreement declined by 0.01075. Changing only the trace representation from step 4 tests whether smoothing benefits the stronger image representation and solver.",
+                  "prediction": "Quiet agreement minus shuffled agreement will increase from 0.68121 to at least 0.69121, while noisy stability will remain above 0.8950. The overall score will exceed step 4's 0.79065895.",
+                  "falsifier": "Quiet adjusted agreement at or below 0.68121 falsifies the directional improvement, and noisy stability at or below 0.8950 rejects the stability prediction. A score at or below 0.79065895 fails the incumbent comparison.",
+                  "uncertainty": "Block averaging changes trace dimensionality and distance geometry, confounding noise suppression with representation changes. Stability and cross-channel agreement remain measurable proxies whose relationship to class recovery is unknown."
+                },
+                {
+                  "previous_prediction_check": "Step 5 quiet adjusted agreement reached 0.72571, exceeding the 0.69121 target. Noisy stability missed 0.8950 by 0.06590, and the score of 0.77551 fell below step 4 by 0.01514.",
+                  "hypothesis": "Original hypothesis. Raw readings preserve variation that helps stabilize joint clustering under noise, while multiple starts reduce sensitivity to initialization.",
+                  "rationale": "Step 4 achieved the highest eligible score of 0.79066 with ten occupied groups in both conditions. Its HOG representation, raw readings, equal weighting, concatenation and multiple starts remain the selected design.",
+                  "prediction": "The shared-structure account predicts that the stability advantage of multiple starts will be smaller with deranged training pairs than with correctly paired observations.",
+                  "falsifier": "A noisy stability gain of at least 0.12389 under deranged pairing would undermine the claim that the observed gain depends on genuine pairing. This comparison remains unmeasured.",
+                  "uncertainty": "Cross-channel agreement, shuffled agreement and restart stability are measurable. Shared images and changes in feature geometry may confound interpretation, and neither joint class accuracy nor missing-channel class accuracy is established."
+                }
+              ]
+            },
+            "arm2": {
+              "selected": 5,
+              "designs": [
+                {
+                  "step": 0,
+                  "config": {
+                    "image": "pca",
+                    "trace": "raw",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.7016249999999999,
+                      "shuffled": 0.06987499999999999,
+                      "stability": 0.7527007420732572,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7075833333333333,
+                      "shuffled": 0.07870833333333334,
+                      "stability": 0.8262988296811629,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.709906142938605
+                },
+                {
+                  "step": 1,
+                  "config": {
+                    "image": "hog",
+                    "trace": "raw",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.7945416666666667,
+                      "shuffled": 0.13120833333333334,
+                      "stability": 0.8136309500326477,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7524583333333335,
+                      "shuffled": 0.10149999999999999,
+                      "stability": 0.7801061095067194,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7270071815515085
+                },
+                {
+                  "step": 2,
+                  "config": {
+                    "image": "hog",
+                    "trace": "smooth",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.8295416666666666,
+                      "shuffled": 0.07774999999999999,
+                      "stability": 0.8727148939949897,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.766625,
+                      "shuffled": 0.12337499999999998,
+                      "stability": 0.8291038070363013,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7742150919244895
+                },
+                {
+                  "step": 3,
+                  "config": {
+                    "image": "hog",
+                    "trace": "line",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.792125,
+                      "shuffled": 0.074375,
+                      "stability": 0.8402754233405784,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.566125,
+                      "shuffled": 0.121625,
+                      "stability": 0.864304720372902,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7167075359283701
+                },
+                {
+                  "step": 4,
+                  "config": {
+                    "image": "hog",
+                    "trace": "smooth",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "multi"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.8254583333333333,
+                      "shuffled": 0.09975,
+                      "stability": 0.8799112181617834,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.766625,
+                      "shuffled": 0.09929166666666667,
+                      "stability": 0.8291038070363013,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7755141729661879
+                },
+                {
+                  "step": 5,
+                  "config": {
+                    "image": "hog",
+                    "trace": "smooth",
+                    "power": 0,
+                    "weight": 1.25,
+                    "fusion": "concat",
+                    "solver": "multi"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.8112083333333333,
+                      "shuffled": 0.12633333333333335,
+                      "stability": 0.9110735383747605,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7299583333333333,
+                      "shuffled": 0.15366666666666667,
+                      "stability": 0.9998252153565674,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7930163550994986
+                }
+              ],
+              "forecasts": [
+                {
+                  "previous_prediction_check": "Step 0 is the shared control, with score 0.7099. No previous prediction exists to evaluate.",
+                  "hypothesis": "Original hypothesis. Local gradient orientations preserve digit shape while reducing sensitivity to pixel intensity, allowing a PCA-free image representation to retain cross-channel agreement.",
+                  "rationale": "Replace PCA with HOG while keeping every other setting from step 0 fixed. This isolates the effect of changing the image representation.",
+                  "prediction": "Mean agreement minus shuffled agreement will exceed step 0's 0.6303, with all ten groups occupied in both conditions.",
+                  "falsifier": "The prediction fails if mean agreement minus shuffled agreement is at most 0.6303 or either condition has fewer than ten occupied groups.",
+                  "uncertainty": "The relationship between the scalar readings and image geometry is unknown. Improved agreement would support transfer, while digit identity remains unverified."
+                },
+                {
+                  "previous_prediction_check": "Step 1 passed. Mean agreement minus shuffled agreement reached 0.6571 versus the predicted threshold of 0.6303, with ten occupied groups in both conditions.",
+                  "hypothesis": "Original hypothesis. Neighboring readings contain redundant signal, so averaging them into five blocks will suppress noise while preserving structure shared with HOG.",
+                  "rationale": "Compare five block means against the raw readings in step 1 while holding everything else fixed. This tests whether a coarser trace representation improves transfer without PCA.",
+                  "prediction": "Noisy agreement minus shuffled agreement will exceed step 1's 0.6510, and the ranking score will exceed 0.7270.",
+                  "falsifier": "The prediction fails if noisy agreement minus shuffled agreement is at most 0.6509583, the score is at most 0.7270072, or either condition loses a group.",
+                  "uncertainty": "Averaging could erase informative local variation. Agreement and stability cannot establish whether the recovered groups represent digit identity."
+                },
+                {
+                  "previous_prediction_check": "The step 2 prediction failed because noisy agreement above shuffled reached 0.64325 against the required 0.6509583. The score improved from 0.7270 to 0.7742, with ten groups retained in both conditions.",
+                  "hypothesis": "Original hypothesis. A fitted intercept and slope capture most transferable trace information while suppressing noise that remains in five block means.",
+                  "rationale": "Replace the five block means from step 2 with a fitted straight line, keeping HOG and all other settings fixed. This tests whether a simpler description of the readings improves transfer without PCA.",
+                  "prediction": "Noisy agreement above shuffled will exceed step 2's 0.64325, and the ranking score will exceed 0.7742151.",
+                  "falsifier": "The prediction fails if noisy agreement above shuffled is at most 0.64325, the score is at most 0.7742151, or either condition has fewer than ten occupied groups.",
+                  "uncertainty": "A straight line could discard informative curvature, and coefficient scaling could change the relative influence of the slope. Validation agreement and stability cannot establish class recovery."
+                },
+                {
+                  "previous_prediction_check": "Step 3 failed. Noisy agreement above shuffled was 0.44450 against 0.64325, and the score was 0.71671 against 0.77422, although both conditions retained ten groups.",
+                  "hypothesis": "Original hypothesis. Some instability in step 2 arises from initialization, and selecting the lowest-inertia solution across four starts will improve reproducibility while preserving cross-channel transfer.",
+                  "rationale": "Keep the PCA-free HOG and smoothed trace representation from incumbent step 2 and change only the solver. This isolates whether better initialization selection improves the existing representation.",
+                  "prediction": "Mean stability will exceed step 2's 0.85091, and the ranking score will exceed 0.7742151 while retaining ten groups in both conditions.",
+                  "falsifier": "The prediction fails if mean stability is at most 0.85091, the score is at most 0.7742151, or either condition loses a group.",
+                  "uncertainty": "Lower inertia could favor reproducible groups driven by a shared nuisance. Agreement above shuffled remains necessary to assess transfer, and class recovery remains unverified."
+                },
+                {
+                  "previous_prediction_check": "Step 4 passed. Mean stability reached 0.85451 versus 0.85091, and the score reached 0.77551 versus 0.77422, with ten groups in both conditions.",
+                  "hypothesis": "Original hypothesis. Moderately increasing the influence of smoothed readings will resolve ambiguous image assignments and improve cross-channel agreement without sacrificing reproducibility.",
+                  "rationale": "Increase trace weight from 1 to 1.25 while retaining every other setting from step 4. This isolates the effect of channel balance in the strongest PCA-free design observed so far.",
+                  "prediction": "Mean agreement above shuffled will exceed step 4's 0.69652, and the ranking score will exceed 0.7755142 while retaining ten groups in both conditions.",
+                  "falsifier": "The prediction fails if mean agreement above shuffled is at most 0.69652, the score is at most 0.7755142, or either condition loses a group.",
+                  "uncertainty": "Greater trace influence could amplify measurement noise or reinforce a shared nuisance. Validation agreement and stability cannot establish digit identity."
+                },
+                {
+                  "previous_prediction_check": "Step 5 failed the transfer prediction because 0.63058 fell below 0.69652. The ranking score improved from 0.77551 to 0.79302, with ten occupied groups in both conditions.",
+                  "hypothesis": "Original hypothesis revised after step 5. Smoothed readings support reproducible partitions, but increasing their influence can reduce agreement between independently assigned channels.",
+                  "rationale": "Step 5 retains the highest score under the unchanged ranking rule. Its PCA-free representation combines HOG, five trace block means, weight 1.25, concatenation and four-start clustering.",
+                  "prediction": "The original prediction that stronger trace weighting would improve mean agreement above shuffled was contradicted. The observed score gain came from increased stability.",
+                  "falsifier": "Mean agreement above shuffled of 0.63058 satisfied the preregistered failure criterion of at most 0.69652. Both quiet and noisy transfer declined relative to step 4.",
+                  "uncertainty": "Validation measures reproducibility and cross-channel agreement, while genuine class recovery remains uncertain. Independent class accuracy would distinguish improved recovery from reproducible nuisance grouping."
+                }
+              ]
+            },
+            "arm3": {
+              "selected": 4,
+              "designs": [
+                {
+                  "step": 0,
+                  "config": {
+                    "image": "pca",
+                    "trace": "raw",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.7016249999999999,
+                      "shuffled": 0.06987499999999999,
+                      "stability": 0.7527007420732572,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7075833333333333,
+                      "shuffled": 0.07870833333333334,
+                      "stability": 0.8262988296811629,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.709906142938605
+                },
+                {
+                  "step": 1,
+                  "config": {
+                    "image": "pca",
+                    "trace": "mean",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.6933333333333334,
+                      "shuffled": 0.08887500000000001,
+                      "stability": 0.6917434329131583,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.6473333333333333,
+                      "shuffled": 0.06779166666666667,
+                      "stability": 0.7729839163582866,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.6621818373178612
+                },
+                {
+                  "step": 2,
+                  "config": {
+                    "image": "pca",
+                    "trace": "smooth",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.7197083333333334,
+                      "shuffled": 0.0695,
+                      "stability": 0.7409757070798242,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7068749999999999,
+                      "shuffled": 0.08875,
+                      "stability": 0.8182039390098423,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.70687824485575
+                },
+                {
+                  "step": 3,
+                  "config": {
+                    "image": "pca",
+                    "trace": "diff",
+                    "power": 0,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.6519166666666667,
+                      "shuffled": 0.08020833333333333,
+                      "stability": 0.6922949197939903,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.14970833333333333,
+                      "shuffled": 0.09429166666666666,
+                      "stability": 0.5702561772911598,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.47241902427128757
+                },
+                {
+                  "step": 4,
+                  "config": {
+                    "image": "pca",
+                    "trace": "basis",
+                    "power": 1,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.7355833333333335,
+                      "shuffled": 0.07141666666666667,
+                      "stability": 0.8017845706837478,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.7253333333333333,
+                      "shuffled": 0.0925,
+                      "stability": 0.9026853949960477,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7503674914199489
+                },
+                {
+                  "step": 5,
+                  "config": {
+                    "image": "pca",
+                    "trace": "basis",
+                    "power": 3,
+                    "weight": 1,
+                    "fusion": "concat",
+                    "solver": "single"
+                  },
+                  "validation": {
+                    "quiet": {
+                      "agreement": 0.7340416666666667,
+                      "shuffled": 0.07870833333333332,
+                      "stability": 0.8264480382071508,
+                      "groups": 10
+                    },
+                    "noisy": {
+                      "agreement": 0.6724166666666667,
+                      "shuffled": 0.09120833333333334,
+                      "stability": 0.7680539062091518,
+                      "groups": 10
+                    }
+                  },
+                  "score": 0.7077609027707423
+                }
+              ],
+              "forecasts": [
+                {
+                  "previous_prediction_check": "No previous prediction exists. Control [0] achieved agreement minus shuffled agreement of 0.6318 quiet and 0.6289 noisy.",
+                  "hypothesis": "Original hypothesis: averaging the readings preserves most shared information while suppressing fluctuations unrelated to image structure.",
+                  "rationale": "Replace only the raw trace in [0] with its mean. This directly tests whether a single scalar can support transfer between measurements.",
+                  "prediction": "Relative to [0], agreement minus shuffled agreement will decrease by less than 0.05 in each condition, remaining above 0.5818 quiet and 0.5789 noisy.",
+                  "falsifier": "A decrease of at least 0.05 in either condition falsifies the predicted preservation of transfer.",
+                  "uncertainty": "Global scaling of a single scalar changes clustering geometry and may confound information loss with assignment changes. Agreement and stability alone cannot establish class recovery."
+                },
+                {
+                  "previous_prediction_check": "Agreement minus shuffled fell by 0.0273 quiet and 0.0493 noisy from [0] to [1]. Both decreases were below 0.05, although noisy passed by only 0.0007.",
+                  "hypothesis": "Original hypothesis: broad changes across the grid encode a specimen property also visible in the image. Five block means should preserve this information while averaging away local fluctuations.",
+                  "rationale": "Replace the scalar mean in [1] with five block means, keeping all other settings fixed. Comparing against both [1] and [0] tests how much shared information survives coarse averaging.",
+                  "prediction": "Relative to [1], agreement minus shuffled will increase by at least 0.015 quiet and 0.025 noisy, reaching at least 0.6195 and 0.6045 respectively.",
+                  "falsifier": "A gain below 0.015 quiet or 0.025 noisy relative to [1] falsifies the predicted recovery.",
+                  "uncertainty": "Changing trace dimensionality alters distances even after RMS scaling. Improved transfer could reflect easier clustering, and the validation measurements cannot establish class recovery."
+                },
+                {
+                  "previous_prediction_check": "Agreement minus shuffled increased by 0.04575 quiet and 0.03858 noisy from [1] to [2], exceeding both predicted gains. Lower stability kept [2] below incumbent [0] in the ranking.",
+                  "hypothesis": "Original hypothesis: overall trace level contributes shared information that cannot be recovered from differences between adjacent readings.",
+                  "rationale": "Replace the raw readings in [0] with first differences, holding everything else fixed. This removes constant offsets while retaining changes across the grid, complementing the mean-only experiment [1].",
+                  "prediction": "Relative to [0], agreement minus shuffled will decrease by at least 0.05 in each condition, reaching at most 0.58179 quiet and 0.57888 noisy.",
+                  "falsifier": "A decrease smaller than 0.05 in either condition falsifies the predicted loss.",
+                  "uncertainty": "Differencing can amplify measurement noise and alter clustering distances. A decline would therefore support the level hypothesis without establishing that lost offsets alone caused it."
+                },
+                {
+                  "previous_prediction_check": "Agreement minus shuffled fell by 0.06004 quiet and 0.57346 noisy from [0] to [3]. Both decreases exceeded the predicted 0.05 minimum.",
+                  "hypothesis": "Original hypothesis: the specimen property shared with the image contributes more strongly toward the upper end of the grid. A linear basis coefficient should capture it better than uniform averaging.",
+                  "rationale": "Replace the mean in [1] with a single linear basis coefficient. Both representations are scalar, allowing a comparison of grid weighting while controlling feature dimensionality.",
+                  "prediction": "Relative to [1], agreement minus shuffled will increase by at least 0.010 quiet and 0.020 noisy, reaching 0.61446 and 0.59954 respectively.",
+                  "falsifier": "A gain below 0.010 quiet or 0.020 noisy relative to [1] falsifies the predicted improvement.",
+                  "uncertainty": "Unequal measurement noise across grid positions could also favor linear weighting. The coefficient remains sensitive to constant offsets, so improvement would not establish the underlying trace shape."
+                },
+                {
+                  "previous_prediction_check": "Agreement minus shuffled increased from [1] to [4] by 0.05971 quiet and 0.05329 noisy, exceeding the predicted gains of 0.010 and 0.020. Both predictions passed.",
+                  "hypothesis": "Original hypothesis: the specimen property visible in the image produces an approximately linear response across the grid. Cubic weighting should discard useful information from intermediate positions and reduce noisy transfer.",
+                  "rationale": "Change only the basis power from 1 in [4] to 3. This preserves scalar dimensionality while testing whether concentrating weight near the endpoint improves or harms transfer.",
+                  "prediction": "Relative to [4], noisy agreement minus shuffled will decrease by at least 0.015, reaching at most 0.61783. Quiet transfer should decline less than noisy transfer.",
+                  "falsifier": "A noisy decrease below 0.015 or a quiet decrease at least as large as the noisy decrease falsifies the joint prediction.",
+                  "uncertainty": "Position-dependent noise and changes in clustering boundaries could mimic a weighting effect. Validation transfer measures shared structure, while recovery of the unknown classes remains unverified."
+                },
+                {
+                  "previous_prediction_check": "From [4] to [5], agreement minus shuffled decreased by 0.05163 noisy and 0.00883 quiet. Both predictions passed because the noisy decrease exceeded 0.015 and the quiet decrease was smaller.",
+                  "hypothesis": "Original hypothesis \u2014 A specimen property visible in the image produces a broadly increasing response across the grid, with intermediate readings contributing useful information.",
+                  "rationale": "Linear weighting [4] outperformed uniform averaging [1] and cubic weighting [5] under the fixed ranking rule. The pronounced noisy decline under cubic weighting suggests that concentrating weight near the endpoint sacrifices useful averaging.",
+                  "prediction": "A distinguishing experiment would measure whether the difference between upper and lower block means predicts image features above a shuffled-pair baseline. The increasing-response hypothesis predicts positive transfer after removing constant offsets.",
+                  "falsifier": "A held-out prediction improvement of zero or less over shuffled pairing in both conditions would falsify the proposed detectable image association with the block contrast.",
+                  "uncertainty": "Position-dependent noise and clustering geometry remain possible confounds. Cross-measurement agreement and restart stability are measurable, while the physical response law and true class recovery remain unverified."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "grades",
+          "kind": "comparison",
+          "details": {
+            "baseline_quiet_joint": {
+              "mean": 0.85252,
+              "interval": [
+                0.79921,
+                0.90504
+              ]
+            },
+            "baseline_quiet_image": {
+              "mean": 0.71204,
+              "interval": [
+                0.66811,
+                0.75574
+              ]
+            },
+            "baseline_quiet_trace": {
+              "mean": 0.91317,
+              "interval": [
+                0.86688,
+                0.95723
+              ]
+            },
+            "baseline_noisy_joint": {
+              "mean": 0.88549,
+              "interval": [
+                0.84523,
+                0.92518
+              ]
+            },
+            "baseline_noisy_image": {
+              "mean": 0.74861,
+              "interval": [
+                0.71593,
+                0.78065
+              ]
+            },
+            "baseline_noisy_trace": {
+              "mean": 0.86575,
+              "interval": [
+                0.81826,
+                0.913
+              ]
+            },
+            "arm1_quiet_joint": {
+              "mean": 0.88505,
+              "interval": [
+                0.8451,
+                0.92592
+              ]
+            },
+            "arm1_quiet_image": {
+              "mean": 0.77736,
+              "interval": [
+                0.73835,
+                0.81695
+              ]
+            },
+            "arm1_quiet_trace": {
+              "mean": 0.89431,
+              "interval": [
+                0.85429,
+                0.94101
+              ]
+            },
+            "arm1_noisy_joint": {
+              "mean": 0.86682,
+              "interval": [
+                0.84042,
+                0.90605
+              ]
+            },
+            "arm1_noisy_image": {
+              "mean": 0.76378,
+              "interval": [
+                0.73752,
+                0.80261
+              ]
+            },
+            "arm1_noisy_trace": {
+              "mean": 0.83163,
+              "interval": [
+                0.8031,
+                0.87305
+              ]
+            },
+            "baseline_joint": {
+              "mean": 0.869005,
+              "interval": [
+                0.82985,
+                0.90366
+              ]
+            },
+            "baseline_image": {
+              "mean": 0.730325,
+              "interval": [
+                0.69784,
+                0.75969
+              ]
+            },
+            "baseline_trace": {
+              "mean": 0.88946,
+              "interval": [
+                0.85267,
+                0.92469
+              ]
+            },
+            "arm1_joint": {
+              "mean": 0.875935,
+              "interval": [
+                0.85595,
+                0.89593
+              ]
+            },
+            "arm1_image": {
+              "mean": 0.77057,
+              "interval": [
+                0.75101,
+                0.79011
+              ]
+            },
+            "arm1_trace": {
+              "mean": 0.86297,
+              "interval": [
+                0.8392,
+                0.88683
+              ]
+            },
+            "arm1_vs_baseline_joint": {
+              "mean": 0.00693,
+              "interval": [
+                -0.02418,
+                0.0392
+              ]
+            },
+            "arm1_vs_baseline_image": {
+              "mean": 0.040245,
+              "interval": [
+                0.01457,
+                0.06704
+              ]
+            },
+            "arm1_vs_baseline_trace": {
+              "mean": -0.02649,
+              "interval": [
+                -0.05713,
+                0.00316
+              ]
+            },
+            "arm1_vs_baseline_quiet_joint": {
+              "mean": 0.03253,
+              "interval": [
+                -0.00961,
+                0.07479
+              ]
+            },
+            "arm1_vs_baseline_noisy_joint": {
+              "mean": -0.01867,
+              "interval": [
+                -0.05841,
+                0.01691
+              ]
+            },
+            "arm2_quiet_joint": {
+              "mean": 0.90512,
+              "interval": [
+                0.86356,
+                0.94716
+              ]
+            },
+            "arm2_quiet_image": {
+              "mean": 0.7916,
+              "interval": [
+                0.75165,
+                0.83192
+              ]
+            },
+            "arm2_quiet_trace": {
+              "mean": 0.91549,
+              "interval": [
+                0.87276,
+                0.96007
+              ]
+            },
+            "arm2_noisy_joint": {
+              "mean": 0.88687,
+              "interval": [
+                0.84585,
+                0.92792
+              ]
+            },
+            "arm2_noisy_image": {
+              "mean": 0.77798,
+              "interval": [
+                0.73839,
+                0.81759
+              ]
+            },
+            "arm2_noisy_trace": {
+              "mean": 0.84348,
+              "interval": [
+                0.80194,
+                0.88507
+              ]
+            },
+            "arm2_joint": {
+              "mean": 0.895995,
+              "interval": [
+                0.86156,
+                0.93072
+              ]
+            },
+            "arm2_image": {
+              "mean": 0.78479,
+              "interval": [
+                0.75209,
+                0.81803
+              ]
+            },
+            "arm2_trace": {
+              "mean": 0.879485,
+              "interval": [
+                0.84566,
+                0.91608
+              ]
+            },
+            "arm2_vs_baseline_joint": {
+              "mean": 0.02699,
+              "interval": [
+                -0.01555,
+                0.07432
+              ]
+            },
+            "arm2_vs_baseline_image": {
+              "mean": 0.054465,
+              "interval": [
+                0.01528,
+                0.09636
+              ]
+            },
+            "arm2_vs_baseline_trace": {
+              "mean": -0.009975,
+              "interval": [
+                -0.05516,
+                0.03922
+              ]
+            },
+            "arm2_vs_baseline_quiet_joint": {
+              "mean": 0.0526,
+              "interval": [
+                -0.01359,
+                0.10927
+              ]
+            },
+            "arm2_vs_baseline_noisy_joint": {
+              "mean": 0.00138,
+              "interval": [
+                -0.05013,
+                0.0515
+              ]
+            },
+            "arm3_quiet_joint": {
+              "mean": 0.86115,
+              "interval": [
+                0.8038,
+                0.91474
+              ]
+            },
+            "arm3_quiet_image": {
+              "mean": 0.72192,
+              "interval": [
+                0.67587,
+                0.76526
+              ]
+            },
+            "arm3_quiet_trace": {
+              "mean": 0.91907,
+              "interval": [
+                0.87023,
+                0.96536
+              ]
+            },
+            "arm3_noisy_joint": {
+              "mean": 0.87378,
+              "interval": [
+                0.83341,
+                0.91436
+              ]
+            },
+            "arm3_noisy_image": {
+              "mean": 0.73603,
+              "interval": [
+                0.70325,
+                0.76909
+              ]
+            },
+            "arm3_noisy_trace": {
+              "mean": 0.86465,
+              "interval": [
+                0.82519,
+                0.90532
+              ]
+            },
+            "arm3_joint": {
+              "mean": 0.867465,
+              "interval": [
+                0.83833,
+                0.89698
+              ]
+            },
+            "arm3_image": {
+              "mean": 0.728975,
+              "interval": [
+                0.70467,
+                0.75354
+              ]
+            },
+            "arm3_trace": {
+              "mean": 0.89186,
+              "interval": [
+                0.86852,
+                0.91675
+              ]
+            },
+            "arm3_vs_baseline_joint": {
+              "mean": -0.00154,
+              "interval": [
+                -0.04804,
+                0.04599
+              ]
+            },
+            "arm3_vs_baseline_image": {
+              "mean": -0.00135,
+              "interval": [
+                -0.03989,
+                0.03812
+              ]
+            },
+            "arm3_vs_baseline_trace": {
+              "mean": 0.0024,
+              "interval": [
+                -0.04044,
+                0.04343
+              ]
+            },
+            "arm3_vs_baseline_quiet_joint": {
+              "mean": 0.00863,
+              "interval": [
+                -0.06688,
+                0.07219
+              ]
+            },
+            "arm3_vs_baseline_noisy_joint": {
+              "mean": -0.01171,
+              "interval": [
+                -0.05574,
+                0.03223
+              ]
+            }
+          }
+        },
+        {
+          "id": "suffix",
+          "kind": "diagnostic",
+          "details": {
+            "baseline_quiet": {
+              "mse": 0.03588415827883561,
+              "training_mean_mse": 5.084784517412566,
+              "skill": 0.9929428359931572
+            },
+            "baseline_noisy": {
+              "mse": 0.8906289755583174,
+              "training_mean_mse": 5.5737582044353635,
+              "skill": 0.8402103315408279
+            },
+            "arm1_quiet": {
+              "mse": 0.03283373517026564,
+              "training_mean_mse": 5.084784517412566,
+              "skill": 0.9935427479654588
+            },
+            "arm1_noisy": {
+              "mse": 0.893721625990388,
+              "training_mean_mse": 5.5737582044353635,
+              "skill": 0.8396554724460058
+            },
+            "arm2_quiet": {
+              "mse": 0.029258879994696185,
+              "training_mean_mse": 5.084784517412566,
+              "skill": 0.9942457974581812
+            },
+            "arm2_noisy": {
+              "mse": 0.8923194246705222,
+              "training_mean_mse": 5.5737582044353635,
+              "skill": 0.8399070444138659
+            },
+            "arm3_quiet": {
+              "mse": 0.03777248734851575,
+              "training_mean_mse": 5.084784517412566,
+              "skill": 0.9925714674399344
+            },
+            "arm3_noisy": {
+              "mse": 0.8854609929250911,
+              "training_mean_mse": 5.5737582044353635,
+              "skill": 0.841137530469033
+            }
+          }
+        }
+      ]
+    },
+    "analysis": {
+      "evidence_sufficiency": "incomplete",
+      "findings": [
+        {
+          "claim": "All paths shared the PCA/raw control (development score 0.70991), five candidates, two noise conditions and ten groups. Selection rewarded shuffled-adjusted agreement and restart stability. Testing used common held-out image IDs, fresh noise and separate optimal label permutations per cell and seed.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "development",
+            "grades"
+          ]
+        },
+        {
+          "claim": "Arm 1 selected HOG, raw traces and multiple starts (0.79066). Predictions 3\u20134 passed. Smoothing and free-intercept line predictions 1\u20132 failed. Step 5 improved quiet adjusted agreement to 0.72571 but missed noisy stability (0.82910 versus >0.895) and score targets.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "development"
+          ]
+        },
+        {
+          "claim": "Arm 2 selected HOG, block means, multiple starts and trace weight 1.25 (0.79302). Predictions 1 and 4 passed. Steps 2, 3 and 5 failed transfer predictions. Increased weighting raised stability but reduced mean adjusted agreement from 0.69652 to 0.63058.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "development"
+          ]
+        },
+        {
+          "claim": "Arm 3 selected PCA and a through-origin linear coefficient (0.75037). All five development predictions passed. Linear versus uniform weighting gained 0.05971 quiet and 0.05329 noisy adjusted agreement. Cubic weighting lost 0.00883 and 0.05163 respectively, satisfying the predicted noisy loss \u22650.015 and smaller quiet loss.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "development"
+          ]
+        },
+        {
+          "claim": "Primary joint assignment averaged 86.9005% at baseline across ten restarts and both noise settings. Arms 1\u20133 achieved 87.5935%, 89.5995%, 86.7465%. Differences in percentage points with restart-only intervals were +0.693 [\u22122.418,3.920], +2.699 [\u22121.555,7.432], \u22120.154 [\u22124.804,4.599]. All include zero.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "grades"
+          ]
+        },
+        {
+          "claim": "Image-only differences were +4.0245, +5.4465 and \u22120.135 percentage points. Only the first two intervals excluded zero. Trace-only differences were \u22122.649, \u22120.9975 and +0.240 points, all intervals spanning zero.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "grades"
+          ]
+        },
+        {
+          "claim": "Coordinator-imposed prototype suffix MSE was 0.03588 quiet and 0.89063 noisy at baseline. Arm 1\u20133 changes respectively were \u22120.00305/+0.00309, \u22120.00663/+0.00169 and +0.00189/\u22120.00517 quiet/noisy.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "suffix"
+          ]
+        },
+        {
+          "claim": "Arm 3 offered the strongest response-shape hypothesis. Its successful weighting predictions support a catalogued method under these conditions. No path demonstrated independent discovery or validated an explicit quantitative relationship linking images, readings and groups. Failed predictions contradict specific proxy forecasts without disproving entire mechanisms.",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "development",
+            "grades",
+            "suffix"
+          ]
+        }
+      ],
+      "uncertainties": [
+        "One trajectory per instruction cannot establish reproducible planner differences. Exact seed matching and calculation error handling cannot be audited from summaries.",
+        "Deranged-pair stability and offset-removed block-contrast predictions remain untested. Suffix uncertainty and an adequacy threshold are absent."
+      ],
+      "competing_explanations": [
+        "Position-dependent noise could favor linear weighting.",
+        "Feature geometry or reproducible nuisance groups could improve validation scores independently of digit recovery."
+      ]
+    }
+  },
+  "response": {
+    "verdict": "accept",
+    "issues": [],
+    "requested_changes": [],
+    "unresolved_questions": [
+      "Does Arm 3\u2019s linear-weighting advantage reflect the proposed increasing response across measurement positions? Position-dependent noise and clustering geometry remain plausible explanations, and the offset-removed block-contrast prediction is untested (development).",
+      "How much of Arm 1\u2019s 0.12389 noisy stability gain depends on genuine pairing? The corresponding deranged-pair comparison is unavailable (development).",
+      "What constitutes adequate quantitative prediction? Even the control reduced suffix MSE relative to the training mean by 99.29% quiet and 84.02% noisy, but the coordinator-imposed diagnostic supplies neither an adequacy criterion nor uncertainty for differences between arms (suffix).",
+      "Would the observed differences persist across independent design trajectories and new samples? The supplied intervals cover restart variability only, and each instruction produced one trajectory (development, grades)."
+    ]
+  },
+  "trace": {
+    "historical": true,
+    "role_id": "results_analysis_reviewer",
+    "status": "valid",
+    "id": "results_analysis_reviewer",
+    "version": 8,
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "high",
+    "input_schema": "research-analysis-review-input.v1",
+    "output_schema": "research-analysis-review.v1",
+    "role_sha256": "db8316e14324fa19e678a4dc239e6dd3f5cd901d610fbe1544a65476d736b025",
+    "web_search": "disabled",
+    "input_sha256": "b3f4a354274b355fd6bcb6638a8377b734a371c0d5de5cb18ee2874ed8569ad4",
+    "exit_code": 0
+  }
+}
