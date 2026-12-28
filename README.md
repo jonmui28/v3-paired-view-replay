@@ -46,3 +46,5 @@ The original source data and fitted transforms are excluded. The prediction arch
 [Five-round adaptive representation study](studies/adaptive-v1/STUDY.md) with a separate protocol, decision history and evaluation.
 
 [Three-instruction study](studies/prompt-v1/STUDY.md) on open exploration, PCA alternatives and scientific explanations.
+
+[MNIST plots for comparison with PIMA Figures 2–5](studies/prompt-v1/figures/README.md) · [PDF](studies/prompt-v1/figures/MNIST-comparison.pdf)

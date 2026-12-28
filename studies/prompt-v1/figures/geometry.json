@@ -1,0 +1,13 @@
+{
+  "job": "197035",
+  "outputs": {
+    "geometry.npz": "057cd67443409daa7be9dc18d00364d909d3c371af0ea745a6a4a38bf5584b82"
+  },
+  "inputs": {
+    "predict.py": "1aa8ba2f7a80ae701a52db9b2ade0912ff19fff4b43fade1f499e7cd5637e92c",
+    "selection.json": "9a812ff825d8350d8d55840be77b377646ae18733cc2a7a3feb228e2d63efc1a",
+    "views.npz": "fa0a19a0bea12d0829fa8ea0983bd8945b881470708cf9ae8728a665bd10cf6f",
+    "locked.npz": "e333a8a397b162c09f5f0a1f65cdac8a67be158b061b5444963ac3ff2ffe23ad",
+    "capture.py": "b0cced14c40b07c14ae59b958ea269120fc611bf6a23fd39aa8109633dffa702"
+  }
+}
